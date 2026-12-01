@@ -19,9 +19,6 @@ import { qrcodegen } from "src/shared/docs/qrcodegen"
 const bodySr = (year: number, programName: string) =>
     `Za aktivan doprinos radu udruženja „Ruska dijaspora u Srbiji“ i programa ${programName} tokom ${year}. godine, odgovornost, inicijativu i podršku zajednici.`
 
-const isHoursReason = (value: string) =>
-    /\b(sati|sat|часов|часа|час|hours?)\b/i.test(value)
-
 const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
     const bytes = new Uint8Array(buffer)
     let binary = ""
@@ -238,27 +235,9 @@ export async function generateAnnualZahvalnicaPdf(params: {
     pdf.setTextColor(20, 35, 60)
     const bodyLines = pdf.splitTextToSize(bodySr(certificate.year, programName), contentW) as string[]
     pdf.text(bodyLines, pageW / 2, y, { align: "center", lineHeightFactor: 1.55 })
-    y += bodyLines.length * 6 + 8
+    y += bodyLines.length * 6 + 18
 
-    const reasonParts = certificate.qualificationReasons.filter((r) => !isHoursReason(r))
-    if (stats.acceptedReports > 0) {
-        const reportsLine = `${stats.acceptedReports} prihvaćenih izveštaja`
-        if (!reasonParts.some((r) => /отчёт|извешт|izveštaj|report/i.test(r))) {
-            reasonParts.unshift(reportsLine)
-        }
-    }
-    const reasons = reasonParts.join(" · ")
-    if (reasons) {
-        pdf.setFontSize(9)
-        pdf.setTextColor(64, 179, 162)
-        const reasonLines = pdf.splitTextToSize(reasons, contentW) as string[]
-        pdf.text(reasonLines, pageW / 2, y, { align: "center" })
-        y += reasonLines.length * 5 + 10
-    }
-
-    y = Math.max(y, pageH - 62)
     const signCenterX = pageW / 2
-
     pdf.setFont("Montserrat-Medium", "normal")
     pdf.setFontSize(10)
     pdf.setTextColor(26, 54, 93)
@@ -303,21 +282,22 @@ export async function generateAnnualZahvalnicaPdf(params: {
 
     const origin = typeof window !== "undefined" ? window.location.origin : "https://portal.russian.rs"
     const verifyUrl = `${origin}/verify/certificate/${certificate.verificationToken}`
-    const qrSize = 18
-    const metaY = pageH - 28
-    drawQr(pdf, verifyUrl, marginX, pageH - 24 - qrSize, qrSize)
+    const qrSize = 22
+    const qrX = marginX
+    const qrY = pageH - 36 - qrSize
+    drawQr(pdf, verifyUrl, qrX, qrY, qrSize)
 
+    const metaX = qrX + qrSize + 6
+    const metaTop = qrY + 4
     pdf.setFont("Montserrat-Medium", "normal")
-    pdf.setFontSize(8)
-    pdf.setTextColor(20, 35, 60)
-    pdf.text("провера", marginX + qrSize / 2, pageH - 20, { align: "center" })
     pdf.setFontSize(9)
-    pdf.text(
-        `У Новом Саду, ${dayjs(certificate.issuedAt).format("DD.MM.YYYY.")}`,
-        marginX + qrSize + 6,
-        metaY
-    )
-    pdf.text(`Број: ${certificate.certificateNumber}`, pageW - marginX, metaY, { align: "right" })
+    pdf.setTextColor(26, 54, 93)
+    pdf.text(`Broj: ${certificate.certificateNumber}`, metaX, metaTop)
+    pdf.text(`Datum: ${dayjs(certificate.issuedAt).format("DD.MM.YYYY.")}`, metaX, metaTop + 5)
+    pdf.setFontSize(8)
+    pdf.setTextColor(90, 110, 130)
+    const verifyLines = pdf.splitTextToSize(`Provera QR / ${verifyUrl}`, pageW - metaX - marginX) as string[]
+    pdf.text(verifyLines, metaX, metaTop + 11)
 
     const blob = pdf.output("blob")
     if (params.download !== false) {
