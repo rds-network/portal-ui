@@ -386,6 +386,9 @@ export const VolunteerHeatmapPage: React.FC = () => {
                         warningCounts={warningCounts}
                         canManageActions={isManager}
                         canOpenReports={isManager}
+                        filterProgramCode={
+                            selectedProgram && selectedProgram !== NO_PROGRAM_CODE ? selectedProgram : null
+                        }
                     />
 
                     <Flex justify="space-between" align="center" mt="md" gap="md" wrap="wrap">

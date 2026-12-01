@@ -7,9 +7,11 @@ import dayjs, { Dayjs } from "dayjs"
 import React, { useMemo, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useNavigate } from "react-router"
+import { usePrograms } from "src/app/providers/ProgramsProvider"
 import { heatmapReportsPath, rememberHeatmapReturn } from "src/pages/heatmap/lib/openWeekReports"
 import { InboxApiService } from "src/shared/api/InboxApiService"
 import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
+import { secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
 import { weekFullyOnLeave } from "src/shared/utils/leaveWeek"
@@ -33,6 +35,8 @@ interface VolunteerRowProps {
     warningCount?: number
     canManageActions?: boolean
     canOpenReports?: boolean
+    /** Active heatmap program filter — to mark people matched via secondary. */
+    filterProgramCode?: string | null
 }
 
 const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
@@ -46,10 +50,12 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
     warningCount = 0,
     canManageActions = true,
     canOpenReports = true,
+    filterProgramCode = null,
 }) => {
     const intl = useIntl()
     const navigate = useNavigate()
     const queryClient = useQueryClient()
+    const programs = usePrograms()
 
     // Map weekNumber -> weekInfo
     const weekByNumber = useMemo(() => {
@@ -99,6 +105,22 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
         if (program) return program
         return ""
     })()
+
+    const secondaryCodes = secondaryProgramCodesOf(volunteer.volunteerInfo)
+    const secondaryLabels = useMemo(
+        () =>
+            secondaryCodes.map((code) => {
+                const program = programs.find((item) => item.code.toUpperCase() === code.toUpperCase())
+                return program ? getLocalizedName(program, intl.locale) : code
+            }),
+        [secondaryCodes, programs, intl.locale]
+    )
+    const primaryCode = volunteer.volunteerInfo.program?.code
+    const matchedViaSecondary =
+        !!filterProgramCode &&
+        filterProgramCode.trim() !== "" &&
+        (!primaryCode || primaryCode.toUpperCase() !== filterProgramCode.toUpperCase()) &&
+        secondaryCodes.some((code) => code.toUpperCase() === filterProgramCode.toUpperCase())
 
     const getVolunteerStatusColor = () => {
         if (volunteer.totalRequired == 0) return "gray"
@@ -278,6 +300,23 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                 </>
                                             )}
                                         </Text>
+                                        {(secondaryLabels.length > 0 || matchedViaSecondary) && (
+                                            <Flex gap={4} wrap="wrap" mt={2} align="center">
+                                                {matchedViaSecondary && (
+                                                    <Badge size="xs" color="teal" variant="filled">
+                                                        <FormattedMessage id={locales.secondaryViaFilter} />
+                                                    </Badge>
+                                                )}
+                                                {secondaryLabels.length > 0 && (
+                                                    <Text size="xs" c="teal">
+                                                        <FormattedMessage
+                                                            id={locales.secondaryPrograms}
+                                                            values={{ programs: secondaryLabels.join(", ") }}
+                                                        />
+                                                    </Text>
+                                                )}
+                                            </Flex>
+                                        )}
                                     </div>
                                 </HoverCard.Target>
 
@@ -292,6 +331,15 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                             <FormattedMessage id={locales.requiredHoursForPeriod} />:{" "}
                                             {volunteer.totalRequired}
                                         </Text>
+
+                                        {secondaryLabels.length > 0 && (
+                                            <Text size="xs" c="teal">
+                                                <FormattedMessage
+                                                    id={locales.secondaryPrograms}
+                                                    values={{ programs: secondaryLabels.join(", ") }}
+                                                />
+                                            </Text>
+                                        )}
 
                                         <Badge size="xs" color={statusColor} variant="light">
                                             {statusText}

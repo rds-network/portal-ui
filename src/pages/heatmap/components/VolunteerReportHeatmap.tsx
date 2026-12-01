@@ -19,6 +19,7 @@ interface Props {
     warningCounts?: Record<string, number>
     canManageActions?: boolean
     canOpenReports?: boolean
+    filterProgramCode?: string | null
 }
 
 export const VolunteerReportHeatmap: React.FC<Props> = ({
@@ -31,6 +32,7 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
     warningCounts = {},
     canManageActions = true,
     canOpenReports = true,
+    filterProgramCode = null,
 }) => {
     const navigate = useNavigate()
     const startDate = dayjs(new Date(year, 1, 1))
@@ -118,6 +120,7 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
                             warningCount={warningCounts[v.volunteerInfo.username] ?? 0}
                             canManageActions={canManageActions}
                             canOpenReports={canOpenReports}
+                            filterProgramCode={filterProgramCode}
                         />
                     ))}
                 </div>

@@ -948,6 +948,8 @@
             "contract-until": "contract until {date}",
             "associated-badge": "Associated",
             "associated-hint": "no mandatory volunteering",
+            "secondary-programs": "Also: {programs}",
+            "secondary-via-filter": "in filter as secondary",
             "warnings": "warnings {count}/3",
             "watchlist": "blacklist",
             "curator": "curator",

@@ -948,6 +948,8 @@
             "contract-until": "договор до {date}",
             "associated-badge": "Ассоциированный",
             "associated-hint": "без обязательного волонтёрства",
+            "secondary-programs": "Доп.: {programs}",
+            "secondary-via-filter": "в фильтре как доп.",
             "warnings": "предупреждения {count}/3",
             "watchlist": "чёрный список",
             "curator": "куратор",
