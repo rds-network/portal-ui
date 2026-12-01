@@ -32,6 +32,7 @@ import {
 import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { MissionVisualCover, MissionVisualMark } from "src/shared/missions/missionVisuals"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
+import { achievementBadgeSrc } from "./achievementBadgeArt"
 import classes from "./AchievementsPage.module.scss"
 
 const CATEGORY_ORDER = ["presence", "onboarding", "reports", "gratitude", "trust", "ranking"] as const
@@ -511,11 +512,22 @@ const AchievementsPage: React.FC = () => {
                         </div>
                         {unlockedBadges.length > 0 && (
                             <div className={classes.badgeStrip}>
-                                {unlockedBadges.map((badge) => (
-                                    <span key={badge.id} className={classes.badgeDot} title={badge.title}>
-                                        <IconCheck size={12} />
-                                    </span>
-                                ))}
+                                {unlockedBadges.map((badge) => {
+                                    const art = achievementBadgeSrc(badge.id)
+                                    return (
+                                        <span
+                                            key={badge.id}
+                                            className={classes.badgeDot}
+                                            title={badge.title}
+                                        >
+                                            {art ? (
+                                                <img src={art} alt="" className={classes.badgeDotArt} />
+                                            ) : (
+                                                <IconCheck size={12} />
+                                            )}
+                                        </span>
+                                    )
+                                })}
                             </div>
                         )}
                         <div className={classes.heroHint}>
@@ -684,44 +696,73 @@ const AchievementsPage: React.FC = () => {
                                 <FormattedMessage id={categoryLabelId(category)} />
                             </div>
                             <div className={classes.grid}>
-                                {items.map((item) => (
-                                    <article
-                                        key={item.id}
-                                        className={`${classes.card} ${
-                                            item.unlocked ? classes.cardUnlocked : classes.cardLocked
-                                        }`}
-                                    >
-                                        {showsAwardPoints(item) && (
-                                            <span className={classes.points}>
-                                                {item.points >= 0 ? `+${item.points}` : item.points}
-                                            </span>
-                                        )}
-                                        <div
-                                            className={`${classes.iconWrap} ${
-                                                item.unlocked ? classes.iconUnlocked : classes.iconLocked
+                                {items.map((item) => {
+                                    const art = achievementBadgeSrc(item.id)
+                                    return (
+                                        <article
+                                            key={item.id}
+                                            className={`${classes.card} ${
+                                                item.unlocked
+                                                    ? classes.cardUnlocked
+                                                    : classes.cardLocked
                                             }`}
                                         >
-                                            {item.unlocked ? (
-                                                <IconCheck size={20} />
-                                            ) : (
-                                                <IconLock size={18} />
+                                            {showsAwardPoints(item) && (
+                                                <span className={classes.points}>
+                                                    {item.points >= 0
+                                                        ? `+${item.points}`
+                                                        : item.points}
+                                                </span>
                                             )}
-                                        </div>
-                                        <div className={classes.cardTitle}>{item.title}</div>
-                                        <div className={classes.cardDesc}>{item.description}</div>
-                                        {item.target != null && item.target > 1 && (
-                                            <div className={classes.progress}>
-                                                <FormattedMessage
-                                                    id="pages.achievements.progress"
-                                                    values={{
-                                                        progress: item.progress ?? 0,
-                                                        target: item.target,
-                                                    }}
-                                                />
+                                            <div className={classes.cardBody}>
+                                                <div
+                                                    className={`${classes.artWrap} ${
+                                                        item.unlocked
+                                                            ? classes.artUnlocked
+                                                            : classes.artLocked
+                                                    }`}
+                                                >
+                                                    {art ? (
+                                                        <img
+                                                            src={art}
+                                                            alt=""
+                                                            className={classes.art}
+                                                            draggable={false}
+                                                        />
+                                                    ) : item.unlocked ? (
+                                                        <IconCheck size={28} />
+                                                    ) : (
+                                                        <IconLock size={24} />
+                                                    )}
+                                                    {!item.unlocked && art && (
+                                                        <span className={classes.lockBadge}>
+                                                            <IconLock size={12} />
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className={classes.cardText}>
+                                                    <div className={classes.cardTitle}>
+                                                        {item.title}
+                                                    </div>
+                                                    <div className={classes.cardDesc}>
+                                                        {item.description}
+                                                    </div>
+                                                    {item.target != null && item.target > 1 && (
+                                                        <div className={classes.progress}>
+                                                            <FormattedMessage
+                                                                id="pages.achievements.progress"
+                                                                values={{
+                                                                    progress: item.progress ?? 0,
+                                                                    target: item.target,
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    )}
+                                                </div>
                                             </div>
-                                        )}
-                                    </article>
-                                ))}
+                                        </article>
+                                    )
+                                })}
                             </div>
                         </section>
                     ))}
