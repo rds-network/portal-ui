@@ -265,7 +265,7 @@ export async function generateAnnualZahvalnicaPdf(params: {
     pdf.setFont("Montserrat-Bold", "bold")
     pdf.setFontSize(12)
     pdf.setTextColor(26, 54, 93)
-    pdf.text("Leonid Stecenko", signCenterX, y, { align: "center" })
+    pdf.text("Leonid Stetsenko", signCenterX, y, { align: "center" })
 
     const stamp = await loadImageElement(DEFAULT_STAMP)
     if (stamp) {

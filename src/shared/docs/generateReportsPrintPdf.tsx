@@ -209,7 +209,7 @@ export const generateReportsPdf = (
     writeSpacer(14)
 
     writeLeft(`Datum: ${dayjs().format("DD.MM.YYYY")}`, BODY_PT, 3)
-    writeLeft("Predsednik LEONID STECENKO:  ______________  ", BODY_PT, 3)
+    writeLeft("Predsednik LEONID STETSENKO:  ______________  ", BODY_PT, 3)
 
     pdf.save(`Nedeljni izveštaji - ${user.fullName} (od ${from} do ${to}).pdf`)
 }
