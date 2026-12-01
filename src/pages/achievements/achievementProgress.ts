@@ -3,23 +3,26 @@ import { AchievementDto } from "src/shared/api/AchievementsApiService"
 /** Points needed to fill one level bar (same currency as ledger balance). */
 export const POINTS_PER_LEVEL = 200
 
+export type ProgressRankTone = "bronze" | "silver" | "gold" | "champion"
+
 export type ProgressRank = {
     id: string
     min: number
     /** i18n key suffix under pages.achievements.progressRanks.* */
     key: string
+    tone: ProgressRankTone
 }
 
 /** Named rank bands by balance — same points, not a second currency. */
 export const PROGRESS_RANKS: ProgressRank[] = [
-    { id: "bronze1", min: 0, key: "bronze1" },
-    { id: "bronze2", min: 150, key: "bronze2" },
-    { id: "bronze3", min: 300, key: "bronze3" },
-    { id: "silver1", min: 500, key: "silver1" },
-    { id: "silver2", min: 750, key: "silver2" },
-    { id: "gold1", min: 1000, key: "gold1" },
-    { id: "gold2", min: 1500, key: "gold2" },
-    { id: "champion", min: 2500, key: "champion" },
+    { id: "bronze1", min: 0, key: "bronze1", tone: "bronze" },
+    { id: "bronze2", min: 150, key: "bronze2", tone: "bronze" },
+    { id: "bronze3", min: 300, key: "bronze3", tone: "bronze" },
+    { id: "silver1", min: 500, key: "silver1", tone: "silver" },
+    { id: "silver2", min: 750, key: "silver2", tone: "silver" },
+    { id: "gold1", min: 1000, key: "gold1", tone: "gold" },
+    { id: "gold2", min: 1500, key: "gold2", tone: "gold" },
+    { id: "champion", min: 2500, key: "champion", tone: "champion" },
 ]
 
 export type BalanceProgress = {

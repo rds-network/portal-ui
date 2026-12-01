@@ -104,8 +104,8 @@
 }
 
 .badgeDot {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -377,12 +377,8 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-
-    @media (max-width: 900px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 
     @media (max-width: 560px) {
         grid-template-columns: 1fr;
@@ -394,11 +390,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 14px 14px 16px;
-    border-radius: 16px;
+    padding: 16px 16px 18px;
+    border-radius: 18px;
     border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
     background: light-dark(#fff, var(--mantine-color-dark-7));
-    min-height: 132px;
+    min-height: 168px;
 }
 
 .cardUnlocked {
@@ -422,19 +418,19 @@
 
 .cardBody {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 16px;
 }
 
 .artWrap {
     position: relative;
-    width: 72px;
-    height: 72px;
+    width: 118px;
+    height: 118px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 16px;
+    border-radius: 22px;
     background: light-dark(#f8fafc, rgba(15, 23, 42, 0.35));
 }
 
@@ -447,14 +443,15 @@
 }
 
 .art {
-    width: 64px;
-    height: 64px;
+    width: 108px;
+    height: 108px;
     object-fit: contain;
     display: block;
+    filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.18));
 }
 
 .artLocked .art {
-    filter: grayscale(1) brightness(0.92);
+    filter: grayscale(1) brightness(0.92) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
     opacity: 0.55;
 }
 
@@ -778,18 +775,18 @@
 }
 
 .levelBadge {
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     flex-shrink: 0;
-    border-radius: 14px;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(145deg, #0f766e, #14b8a6);
     color: #fff;
     font-weight: 800;
-    font-size: 1.25rem;
-    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.28);
+    font-size: 1.55rem;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
 }
 
 .progressLevelMeta {
@@ -826,20 +823,90 @@
 
 .progressRankCard {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.progressRankPill {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    min-height: 52px;
+    padding: 6px 18px 6px 58px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.rankTone_bronze {
+    background: linear-gradient(180deg, #f6e7d0 0%, #ead2b0 100%);
+    border-color: #d4a574;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.rankTone_silver {
+    background: linear-gradient(180deg, #eef2f7 0%, #d7dee8 100%);
+    border-color: #9aa8b8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.rankTone_gold {
+    background: linear-gradient(180deg, #fff3cc 0%, #f5d889 100%);
+    border-color: #e0b84d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.rankTone_champion {
+    background: linear-gradient(180deg, #ffe2b8 0%, #f0b45a 100%);
+    border-color: #d4922e;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .progressRankArt {
-    width: 48px;
-    height: 48px;
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64px;
+    height: 64px;
     object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(120, 72, 24, 0.28));
+}
+
+.progressRankFallback {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.55);
+    color: #b45309;
 }
 
 .progressRankName {
     font-size: 1.05rem;
     font-weight: 800;
-    color: light-dark(#0f172a, #f8fafc);
+    letter-spacing: -0.01em;
+    color: #5b3a1a;
+    white-space: nowrap;
+}
+
+.rankTone_silver .progressRankName {
+    color: #334155;
+}
+
+.rankTone_gold .progressRankName,
+.rankTone_champion .progressRankName {
+    color: #7c4a05;
 }
 
 .progressStats {
@@ -885,9 +952,35 @@
 }
 
 .progressFooterValue {
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+}
+
+.progressFooterRankRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.progressFooterTrophy {
+    flex-shrink: 0;
+    color: #fbbf24;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+}
+
+.rankText_bronze {
+    color: #d6a36a;
+}
+
+.rankText_silver {
+    color: #cbd5e1;
+}
+
+.rankText_gold,
+.rankText_champion {
+    color: #fbbf24;
 }
 
 .progressBarTrackDark {

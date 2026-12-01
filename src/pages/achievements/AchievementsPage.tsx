@@ -240,6 +240,18 @@ const ProgressPanel: React.FC<{
               : achievementBadgeSrc("ranking_bronze")
     const levelPct = Math.min(100, Math.round((prog.intoLevel / prog.levelTarget) * 100))
     const rankPct = Math.min(100, Math.round((prog.rankProgress / Math.max(1, prog.rankTarget)) * 100))
+    const rankToneClass = {
+        bronze: classes.rankTone_bronze,
+        silver: classes.rankTone_silver,
+        gold: classes.rankTone_gold,
+        champion: classes.rankTone_champion,
+    }[prog.rank.tone]
+    const rankTextClass = {
+        bronze: classes.rankText_bronze,
+        silver: classes.rankText_silver,
+        gold: classes.rankText_gold,
+        champion: classes.rankText_champion,
+    }[prog.rank.tone]
 
     return (
         <section className={classes.progressPanel}>
@@ -294,18 +306,22 @@ const ProgressPanel: React.FC<{
                 </div>
 
                 <div className={classes.progressRankCard}>
-                    {rankArt ? (
-                        <img src={rankArt} alt="" className={classes.progressRankArt} />
-                    ) : (
-                        <IconTrophy size={28} />
-                    )}
-                    <div>
-                        <div className={classes.progressLabel}>
-                            <FormattedMessage id="pages.achievements.progressRankLabel" />
-                        </div>
-                        <div className={classes.progressRankName}>
-                            <FormattedMessage id={`pages.achievements.progressRanks.${prog.rank.key}`} />
-                        </div>
+                    <div className={classes.progressLabel}>
+                        <FormattedMessage id="pages.achievements.progressRankLabel" />
+                    </div>
+                    <div className={`${classes.progressRankPill} ${rankToneClass}`}>
+                        {rankArt ? (
+                            <img src={rankArt} alt="" className={classes.progressRankArt} />
+                        ) : (
+                            <span className={classes.progressRankFallback}>
+                                <IconTrophy size={28} />
+                            </span>
+                        )}
+                        <span className={classes.progressRankName}>
+                            <FormattedMessage
+                                id={`pages.achievements.progressRanks.${prog.rank.key}`}
+                            />
+                        </span>
                     </div>
                 </div>
 
@@ -359,26 +375,33 @@ const ProgressPanel: React.FC<{
                     <div className={classes.progressFooterLabel}>
                         <FormattedMessage id="pages.achievements.progressRankLabel" />
                     </div>
-                    <div className={classes.progressFooterValue}>
-                        <FormattedMessage id={`pages.achievements.progressRanks.${prog.rank.key}`} />
+                    <div className={classes.progressFooterRankRow}>
+                        <IconTrophy size={36} className={classes.progressFooterTrophy} />
+                        <div>
+                            <div className={`${classes.progressFooterValue} ${rankTextClass}`}>
+                                <FormattedMessage
+                                    id={`pages.achievements.progressRanks.${prog.rank.key}`}
+                                />
+                            </div>
+                            <div className={classes.progressFooterHint}>
+                                {prog.nextRank ? (
+                                    <FormattedMessage
+                                        id="pages.achievements.progressNextRank"
+                                        values={{
+                                            rank: intl.formatMessage({
+                                                id: `pages.achievements.progressRanks.${prog.nextRank.key}`,
+                                            }),
+                                            points: prog.toNextRank ?? 0,
+                                        }}
+                                    />
+                                ) : (
+                                    <FormattedMessage id="pages.achievements.progressRankMax" />
+                                )}
+                            </div>
+                        </div>
                     </div>
                     <div className={classes.progressBarTrackDark}>
                         <div className={classes.progressBarFillGold} style={{ width: `${rankPct}%` }} />
-                    </div>
-                    <div className={classes.progressFooterHint}>
-                        {prog.nextRank ? (
-                            <FormattedMessage
-                                id="pages.achievements.progressNextRank"
-                                values={{
-                                    rank: intl.formatMessage({
-                                        id: `pages.achievements.progressRanks.${prog.nextRank.key}`,
-                                    }),
-                                    points: prog.toNextRank ?? 0,
-                                }}
-                            />
-                        ) : (
-                            <FormattedMessage id="pages.achievements.progressRankMax" />
-                        )}
                     </div>
                 </div>
                 <div className={classes.progressFooterRecent}>
