@@ -1955,7 +1955,7 @@
             "progressNextRank": "Next rank: {rank} · {points} more",
             "progressRankMax": "Highest rank",
             "progressStatReports": "{count} reports",
-            "progressStatWeeks": "{count} weeks",
+            "progressStatWeeks": "{count, plural, one {# week} other {# weeks}}",
             "progressStatReputation": "+{points} reputation",
             "progressNote": "Level and rank use the same points balance as History — there is no separate XP currency.",
             "progressRanks": {
@@ -1967,7 +1967,16 @@
                 "gold1": "Gold I",
                 "gold2": "Gold II",
                 "champion": "Champion"
-            }
+            },
+            "seasonTitle": "Participation season",
+            "seasonToTop10": "To Top-10: {points} points (cutoff {cutoff})",
+            "seasonInTop10": "You're in Top-10 · place #{rank}",
+            "seasonPathTitle": "Your path this season",
+            "seasonMarkerStart": "Start",
+            "seasonMarkerTop10": "Top-10 · {points}",
+            "seasonCtaGap": "Goal: {points} more points to Top-10",
+            "seasonCtaIn": "You're already in Top-10 · #{rank}",
+            "seasonCtaHint": "Keep submitting reports and claiming missions to climb the season ranking."
         },
         "yearReview": {
             "title": "Year in review",
@@ -1993,9 +2002,9 @@
             "hoursWorked": "⏱ {hours} hours",
             "hoursInCertificate": "{hours} hours this year",
             "presence": "PRESENCE",
-            "weeksOnline": "WEEKS ONLINE",
+            "weeksOnline": "{count, plural, one {WEEK ONLINE} other {WEEKS ONLINE}}",
             "weeksHint": "You visited the portal almost all year",
-            "bestStreak": "Your best streak — {streak} weeks in a row",
+            "bestStreak": "Your best streak — {streak, plural, one {# week} other {# weeks}} in a row",
             "activity": "ACTIVITY",
             "pointsTitle": "POINTS THIS YEAR",
             "acceptedReports": "📋 reports accepted",

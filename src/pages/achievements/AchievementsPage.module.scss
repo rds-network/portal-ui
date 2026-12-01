@@ -1033,3 +1033,176 @@
     font-size: 0.78rem;
     color: light-dark(#64748b, var(--mantine-color-dark-2));
 }
+
+.seasonBanner {
+    position: relative;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 140px;
+    background: #0b3b45;
+}
+
+.seasonBannerImg {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.seasonBannerOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, transparent 20%, rgba(8, 28, 42, 0.72) 100%);
+    flex-wrap: wrap;
+}
+
+.seasonBannerTitle {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.seasonBannerCard {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    max-width: 280px;
+}
+
+.seasonPath {
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#dbeafe, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+}
+
+.seasonPathHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.seasonPathPts {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: light-dark(#0f766e, #5eead4);
+}
+
+.seasonTrack {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    margin: 28px 12px 10px;
+}
+
+.seasonTrackFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f766e, #2dd4bf);
+}
+
+.seasonTrackMedal {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.25));
+}
+
+.seasonTrackMedalBronze {
+    left: 28%;
+}
+
+.seasonTrackMedalSilver {
+    left: 62%;
+}
+
+.seasonTrackMedalGold {
+    left: 100%;
+}
+
+.seasonTrackLabels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+    padding: 0 4px;
+}
+
+.podiumMedal {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin: 0 auto 4px;
+    filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.2));
+}
+
+.podiumCard {
+    text-align: center;
+    align-items: center;
+}
+
+.seasonGrid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 14px;
+    align-items: start;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.seasonMain {
+    min-width: 0;
+}
+
+.seasonCta {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#99f6e4, #0f766e);
+    background: light-dark(#f0fdfa, rgba(15, 118, 110, 0.14));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.seasonCtaArt {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(15, 118, 110, 0.25));
+}
+
+.seasonCtaTitle {
+    font-weight: 800;
+    font-size: 1rem;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.seasonCtaHint {
+    font-size: 0.84rem;
+    color: light-dark(#475569, var(--mantine-color-dark-2));
+    line-height: 1.4;
+}

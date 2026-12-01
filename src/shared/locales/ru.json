@@ -1955,7 +1955,7 @@
             "progressNextRank": "Следующий ранг: {rank} · ещё {points}",
             "progressRankMax": "Максимальный ранг",
             "progressStatReports": "{count} отчётов",
-            "progressStatWeeks": "{count} недель",
+            "progressStatWeeks": "{count, plural, one {# неделя} few {# недели} many {# недель} other {# недель}}",
             "progressStatReputation": "+{points} репутации",
             "progressNote": "Уровень и ранг считаются по тому же балансу баллов, что в истории — отдельной валюты XP нет.",
             "progressRanks": {
@@ -1967,7 +1967,16 @@
                 "gold1": "Золото I",
                 "gold2": "Золото II",
                 "champion": "Чемпион"
-            }
+            },
+            "seasonTitle": "Сезон участия",
+            "seasonToTop10": "До топ-10: {points} баллов (порог {cutoff})",
+            "seasonInTop10": "Вы в топ-10 · место #{rank}",
+            "seasonPathTitle": "Ваш путь в сезоне",
+            "seasonMarkerStart": "Старт",
+            "seasonMarkerTop10": "Топ-10 · {points}",
+            "seasonCtaGap": "Цель: ещё {points} баллов до топ-10",
+            "seasonCtaIn": "Вы уже в топ-10 · #{rank}",
+            "seasonCtaHint": "Продолжайте сдавать отчёты и брать задания — так поднимаетесь в рейтинге сезона."
         },
         "yearReview": {
             "title": "Итоги года",
@@ -1993,9 +2002,9 @@
             "hoursWorked": "⏱ {hours} часов",
             "hoursInCertificate": "{hours} часов за год",
             "presence": "ПРИСУТСТВИЕ",
-            "weeksOnline": "НЕДЕЛИ НА СВЯЗИ",
+            "weeksOnline": "{count, plural, one {НЕДЕЛЯ НА СВЯЗИ} few {НЕДЕЛИ НА СВЯЗИ} many {НЕДЕЛЬ НА СВЯЗИ} other {НЕДЕЛЬ НА СВЯЗИ}}",
             "weeksHint": "Ты заходил на портал почти весь год",
-            "bestStreak": "Твоя лучшая серия — {streak} недель подряд",
+            "bestStreak": "Твоя лучшая серия — {streak, plural, one {# неделя} few {# недели} many {# недель} other {# недель}} подряд",
             "activity": "АКТИВНОСТЬ",
             "pointsTitle": "БАЛЛОВ ЗА ГОД",
             "acceptedReports": "📋 отчётов принято",
