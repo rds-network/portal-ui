@@ -922,7 +922,7 @@
             "sort-accepted": "Poslednji prihvaćeni"
         },
         "heat-map": {
-            "description": "Podrazumevano samo ugovori važeći danas (red za raskid je sakriven). Režim „za godinu“ prikazuje i istekle ugovore. Asocirani nemaju obavezne sate.",
+            "description": "Podrazumevano samo ugovori važeći danas (red za raskid je sakriven). Režim „za godinu“ prikazuje i istekle ugovore. Kustos vidi volontere sa ovim programom kao osnovnim ili dodatnim (Čisti grad je projekat Urbanizma). Asocirani nemaju obavezne sate.",
             "filters": "Filteri",
             "search": "Pretraga po imenu, emailu ili EVO",
             "program": "Program",
