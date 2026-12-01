@@ -1,14 +1,18 @@
 import { Anchor, Button, Group, Loader, Tabs, Text, TextInput, Title } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
 import {
+    IconCalendarEvent,
     IconCheck,
     IconFileSpreadsheet,
+    IconFileText,
     IconFileTypePdf,
     IconGift,
     IconLock,
     IconMedal,
     IconStar,
     IconChartBar,
+    IconTrophy,
+    IconUsers,
 } from "@tabler/icons-react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import dayjs from "dayjs"
@@ -33,6 +37,7 @@ import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { MissionVisualCover, MissionVisualMark } from "src/shared/missions/missionVisuals"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { achievementBadgeSrc } from "./achievementBadgeArt"
+import { balanceProgress, progressStats } from "./achievementProgress"
 import classes from "./AchievementsPage.module.scss"
 
 const CATEGORY_ORDER = ["presence", "onboarding", "reports", "gratitude", "trust", "ranking"] as const
@@ -216,6 +221,195 @@ const MissionCard: React.FC<{
 
 const HISTORY_LIMIT = 200
 
+const ProgressPanel: React.FC<{
+    balance: number
+    achievements: AchievementDto[]
+    recent: PointEventDto[]
+    boardPlace: number | null
+    boardTotal: number | null
+}> = ({ balance, achievements, recent, boardPlace, boardTotal }) => {
+    const intl = useIntl()
+    const prog = useMemo(() => balanceProgress(balance), [balance])
+    const stats = useMemo(() => progressStats(achievements, balance), [achievements, balance])
+    const recentSlice = recent.slice(0, 4)
+    const rankArt =
+        prog.rank.key.startsWith("gold") || prog.rank.key === "champion"
+            ? achievementBadgeSrc("ranking_gold")
+            : prog.rank.key.startsWith("silver")
+              ? achievementBadgeSrc("ranking_silver")
+              : achievementBadgeSrc("ranking_bronze")
+    const levelPct = Math.min(100, Math.round((prog.intoLevel / prog.levelTarget) * 100))
+    const rankPct = Math.min(100, Math.round((prog.rankProgress / Math.max(1, prog.rankTarget)) * 100))
+
+    return (
+        <section className={classes.progressPanel}>
+            <div className={classes.progressHead}>
+                <div>
+                    <div className={classes.progressTitle}>
+                        <FormattedMessage id="pages.achievements.progressTitle" />
+                    </div>
+                    <div className={classes.progressSubtitle}>
+                        <FormattedMessage
+                            id="pages.achievements.progressSubtitle"
+                            values={{
+                                rank: intl.formatMessage({
+                                    id: `pages.achievements.progressRanks.${prog.rank.key}`,
+                                }),
+                            }}
+                        />
+                    </div>
+                </div>
+                {boardPlace != null && boardTotal != null && (
+                    <div className={classes.progressBoard}>
+                        <FormattedMessage
+                            id="pages.achievements.progressBoardPlace"
+                            values={{ rank: boardPlace, total: boardTotal }}
+                        />
+                    </div>
+                )}
+            </div>
+
+            <div className={classes.progressTop}>
+                <div className={classes.progressLevel}>
+                    <div className={classes.levelBadge} aria-hidden>
+                        <span>{prog.level}</span>
+                    </div>
+                    <div className={classes.progressLevelMeta}>
+                        <div className={classes.progressLabel}>
+                            <FormattedMessage
+                                id="pages.achievements.progressLevel"
+                                values={{ level: prog.level }}
+                            />
+                        </div>
+                        <div className={classes.progressBarTrack}>
+                            <div className={classes.progressBarFill} style={{ width: `${levelPct}%` }} />
+                        </div>
+                        <div className={classes.progressBarCaption}>
+                            <FormattedMessage
+                                id="pages.achievements.progressLevelBar"
+                                values={{ current: prog.intoLevel, target: prog.levelTarget }}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className={classes.progressRankCard}>
+                    {rankArt ? (
+                        <img src={rankArt} alt="" className={classes.progressRankArt} />
+                    ) : (
+                        <IconTrophy size={28} />
+                    )}
+                    <div>
+                        <div className={classes.progressLabel}>
+                            <FormattedMessage id="pages.achievements.progressRankLabel" />
+                        </div>
+                        <div className={classes.progressRankName}>
+                            <FormattedMessage id={`pages.achievements.progressRanks.${prog.rank.key}`} />
+                        </div>
+                    </div>
+                </div>
+
+                <div className={classes.progressStats}>
+                    <div className={classes.progressStat}>
+                        <IconFileText size={18} />
+                        <FormattedMessage
+                            id="pages.achievements.progressStatReports"
+                            values={{ count: stats.reports }}
+                        />
+                    </div>
+                    <div className={classes.progressStat}>
+                        <IconCalendarEvent size={18} />
+                        <FormattedMessage
+                            id="pages.achievements.progressStatWeeks"
+                            values={{ count: stats.weeks }}
+                        />
+                    </div>
+                    <div className={classes.progressStat}>
+                        <IconUsers size={18} />
+                        <FormattedMessage
+                            id="pages.achievements.progressStatReputation"
+                            values={{ points: stats.reputation }}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div className={classes.progressFooter}>
+                <div className={classes.progressFooterCol}>
+                    <div className={classes.progressFooterLabel}>
+                        <FormattedMessage id="pages.achievements.progressXpLabel" />
+                    </div>
+                    <div className={classes.progressFooterValue}>
+                        <FormattedMessage
+                            id="pages.achievements.progressLevelBar"
+                            values={{ current: prog.intoLevel, target: prog.levelTarget }}
+                        />
+                    </div>
+                    <div className={classes.progressBarTrackDark}>
+                        <div className={classes.progressBarFillTeal} style={{ width: `${levelPct}%` }} />
+                    </div>
+                    <div className={classes.progressFooterHint}>
+                        <FormattedMessage
+                            id="pages.achievements.progressToNextLevel"
+                            values={{ points: prog.toNextLevel }}
+                        />
+                    </div>
+                </div>
+                <div className={classes.progressFooterCol}>
+                    <div className={classes.progressFooterLabel}>
+                        <FormattedMessage id="pages.achievements.progressRankLabel" />
+                    </div>
+                    <div className={classes.progressFooterValue}>
+                        <FormattedMessage id={`pages.achievements.progressRanks.${prog.rank.key}`} />
+                    </div>
+                    <div className={classes.progressBarTrackDark}>
+                        <div className={classes.progressBarFillGold} style={{ width: `${rankPct}%` }} />
+                    </div>
+                    <div className={classes.progressFooterHint}>
+                        {prog.nextRank ? (
+                            <FormattedMessage
+                                id="pages.achievements.progressNextRank"
+                                values={{
+                                    rank: intl.formatMessage({
+                                        id: `pages.achievements.progressRanks.${prog.nextRank.key}`,
+                                    }),
+                                    points: prog.toNextRank ?? 0,
+                                }}
+                            />
+                        ) : (
+                            <FormattedMessage id="pages.achievements.progressRankMax" />
+                        )}
+                    </div>
+                </div>
+                <div className={classes.progressFooterRecent}>
+                    <div className={classes.progressFooterLabel}>
+                        <FormattedMessage id="pages.achievements.recentTitle" />
+                    </div>
+                    {recentSlice.length === 0 ? (
+                        <div className={classes.progressFooterHint}>
+                            <FormattedMessage id="pages.achievements.historyEmpty" />
+                        </div>
+                    ) : (
+                        <ul className={classes.progressRecentList}>
+                            {recentSlice.map((ev, i) => (
+                                <li key={`${ev.code}-${ev.createdAt}-${i}`}>
+                                    <span>{ev.title || ev.code}</span>
+                                    <strong>
+                                        {ev.points > 0 ? `+${ev.points}` : ev.points}
+                                    </strong>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
+            <div className={classes.progressNote}>
+                <FormattedMessage id="pages.achievements.progressNote" />
+            </div>
+        </section>
+    )
+}
+
 const HistorySummary: React.FC<{ recent: PointEventDto[]; balance: number }> = ({ recent, balance }) => {
     const sum = recent.reduce((acc, ev) => acc + ev.points, 0)
     const start = dayjs().startOf("month")
@@ -274,7 +468,7 @@ const AchievementsPage: React.FC = () => {
         queryKey: ["achievements", "leaderboard"],
         queryFn: () => AchievementsApiService.leaderboard(100),
         staleTime: 60_000,
-        enabled: tab === "leaderboard",
+        enabled: !!data && (tab === "leaderboard" || tab === "overview"),
     })
 
     const podium = useMemo(() => (board?.leaders ?? []).slice(0, 3), [board?.leaders])
@@ -557,6 +751,13 @@ const AchievementsPage: React.FC = () => {
                 </Tabs.List>
 
                 <Tabs.Panel value="overview" pt="md">
+                    <ProgressPanel
+                        balance={data.balance}
+                        achievements={data.achievements}
+                        recent={data.recent}
+                        boardPlace={board?.me?.rank ?? null}
+                        boardTotal={board?.totalParticipants ?? null}
+                    />
                     <div className={classes.statsRow}>
                         <div className={classes.statCard}>
                             <span className={classes.statLabel}>
