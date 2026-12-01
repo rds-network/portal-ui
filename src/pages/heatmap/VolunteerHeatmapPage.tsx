@@ -17,12 +17,14 @@ import { InboxNotifyModal } from "src/shared/ui/inbox/InboxNotifyModal"
 import { EmailDrawer } from "src/shared/ui/emailModal/EmailDrawer"
 import {
     HeatmapContractScope,
+    HeatmapSortOrder,
     VolunteerReportFilters,
 } from "./components/VolunteerReportFilters"
 import { VolunteerReportHeatmap } from "./components/VolunteerReportHeatmap"
 import { defaultPageResponse } from "./lib/defaults"
 import { locales } from "./lib/locales"
 import { hasAccess, hasManagerHeatmapAccess } from "./lib/roles"
+import { secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
 import classes from "./VolunteerHeatmapPage.module.scss"
 
 const FILTER_KEY = "heatmapFilterState"
@@ -104,6 +106,11 @@ export const VolunteerHeatmapPage: React.FC = () => {
         if (fromUrl === "YEAR_OVERLAP" || fromUrl === "ACTIVE_TODAY") return fromUrl
         if (savedFilters?.contractScope === "YEAR_OVERLAP") return "YEAR_OVERLAP"
         return "ACTIVE_TODAY"
+    })
+    const [sortOrder, setSortOrder] = useState<HeatmapSortOrder>(() => {
+        const fromUrl = searchParams.get("sort")
+        if (fromUrl === "HOURS_GAP" || fromUrl === "MULTI_FIRST") return fromUrl
+        return "MULTI_FIRST"
     })
 
     const [selectedVolunteers, setSelectedVolunteers] = useState<Set<number>>(() => new Set())
@@ -202,6 +209,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         if (selectedProject) params.set("project", selectedProject)
         if (filterYear) params.set("year", filterYear)
         if (contractScope !== "ACTIVE_TODAY") params.set("contractScope", contractScope)
+        if (sortOrder !== "MULTI_FIRST") params.set("sort", sortOrder)
         if (pageRequest.pageNumber > 0) {
             params.set("page", String(pageRequest.pageNumber + 1))
         }
@@ -227,6 +235,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         selectedProject,
         filterYear,
         contractScope,
+        sortOrder,
         pageRequest.pageNumber,
         pageRequest.pageSize,
         setSearchParams,
@@ -270,7 +279,25 @@ export const VolunteerHeatmapPage: React.FC = () => {
         refetchOnMount: false,
     })
 
-    const heatmapUsernames = (volunteerData?.content ?? []).map((item) => item.volunteerInfo.username)
+    const sortedVolunteers = useMemo(() => {
+        const list = [...(volunteerData?.content ?? [])]
+        const hoursGap = (item: (typeof list)[number]) =>
+            (item.totalRequired ?? 0) - (item.totalWorked ?? 0)
+        list.sort((a, b) => {
+            if (sortOrder === "MULTI_FIRST") {
+                const aSec = secondaryProgramCodesOf(a.volunteerInfo).length
+                const bSec = secondaryProgramCodesOf(b.volunteerInfo).length
+                const aMulti = aSec > 0 ? 1 : 0
+                const bMulti = bSec > 0 ? 1 : 0
+                if (aMulti !== bMulti) return bMulti - aMulti
+                if (aSec !== bSec) return bSec - aSec
+            }
+            return hoursGap(b) - hoursGap(a)
+        })
+        return list
+    }, [volunteerData?.content, sortOrder])
+
+    const heatmapUsernames = sortedVolunteers.map((item) => item.volunteerInfo.username)
     const { data: warningCounts = {} } = useQuery({
         queryKey: ["overdue-counts", heatmapUsernames.join(",")],
         queryFn: () => InboxApiService.overdueCounts(heatmapUsernames),
@@ -298,6 +325,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         setSelectedProject(null)
         setFilterYear(dayjs().year().toString())
         setContractScope("ACTIVE_TODAY")
+        setSortOrder("MULTI_FIRST")
         setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
     }, [isCuratorOnly, curatorPrograms])
 
@@ -368,6 +396,8 @@ export const VolunteerHeatmapPage: React.FC = () => {
                         setContractScope(value)
                         setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
                     }}
+                    sortOrder={sortOrder}
+                    onSortOrderChange={setSortOrder}
                     onReset={handleResetFilters}
                     programsOverride={curatorVisiblePrograms}
                     projectsOverride={visibleProjects}
@@ -377,7 +407,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
 
                 <Card withBorder p="lg">
                     <VolunteerReportHeatmap
-                        volunteers={volunteerData?.content ?? []}
+                        volunteers={sortedVolunteers}
                         year={Number(filterYear)}
                         onVolunteerSelect={handleVolunteerSelect}
                         selectedVolunteers={selectedVolunteers}

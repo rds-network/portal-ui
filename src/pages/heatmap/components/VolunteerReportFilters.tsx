@@ -9,6 +9,7 @@ import { locales } from "../lib/locales"
 import classes from "./VolunteerReportFilters.module.scss"
 
 export type HeatmapContractScope = "ACTIVE_TODAY" | "YEAR_OVERLAP"
+export type HeatmapSortOrder = "MULTI_FIRST" | "HOURS_GAP"
 
 interface VolunteerReportFiltersProps {
     search: string
@@ -21,6 +22,8 @@ interface VolunteerReportFiltersProps {
     onYearChange: (value: string) => void
     contractScope: HeatmapContractScope
     onContractScopeChange: (value: HeatmapContractScope) => void
+    sortOrder: HeatmapSortOrder
+    onSortOrderChange: (value: HeatmapSortOrder) => void
     onReset: () => void
     programsOverride?: ProgramDto[]
     projectsOverride?: ProjectDto[]
@@ -39,6 +42,8 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
     onYearChange,
     contractScope,
     onContractScopeChange,
+    sortOrder,
+    onSortOrderChange,
     onReset,
     programsOverride,
     projectsOverride,
@@ -51,7 +56,8 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
         selectedProgram ||
         selectedProject ||
         year !== dayjs().year().toString() ||
-        contractScope !== "ACTIVE_TODAY"
+        contractScope !== "ACTIVE_TODAY" ||
+        sortOrder !== "MULTI_FIRST"
     const MIN_YEAR = 2024
 
     return (
@@ -132,6 +138,27 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
                                 {
                                     value: "YEAR_OVERLAP",
                                     label: intl.formatMessage({ id: locales.contractScopeYear }),
+                                },
+                            ]}
+                            allowDeselect={false}
+                            className={classes.yearSelect}
+                        />
+                    </Box>
+                    <Box className={classes.filterItem}>
+                        <Select
+                            label={intl.formatMessage({ id: locales.sortOrder })}
+                            value={sortOrder}
+                            onChange={(value) =>
+                                onSortOrderChange(value === "HOURS_GAP" ? "HOURS_GAP" : "MULTI_FIRST")
+                            }
+                            data={[
+                                {
+                                    value: "MULTI_FIRST",
+                                    label: intl.formatMessage({ id: locales.sortMultiFirst }),
+                                },
+                                {
+                                    value: "HOURS_GAP",
+                                    label: intl.formatMessage({ id: locales.sortHoursGap }),
                                 },
                             ]}
                             allowDeselect={false}
