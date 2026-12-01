@@ -15,7 +15,10 @@ import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilter"
 import { InboxNotifyModal } from "src/shared/ui/inbox/InboxNotifyModal"
 import { EmailDrawer } from "src/shared/ui/emailModal/EmailDrawer"
-import { VolunteerReportFilters } from "./components/VolunteerReportFilters"
+import {
+    HeatmapContractScope,
+    VolunteerReportFilters,
+} from "./components/VolunteerReportFilters"
 import { VolunteerReportHeatmap } from "./components/VolunteerReportHeatmap"
 import { defaultPageResponse } from "./lib/defaults"
 import { locales } from "./lib/locales"
@@ -29,6 +32,7 @@ type SavedHeatmapFilter = {
     program?: string | null
     project?: string | null
     year?: string
+    contractScope?: HeatmapContractScope
     page?: string
     pageSize?: string
 }
@@ -95,6 +99,12 @@ export const VolunteerHeatmapPage: React.FC = () => {
     const [filterYear, setFilterYear] = useState<string>(
         searchParams.get("year") || savedFilters?.year || dayjs().year().toString()
     )
+    const [contractScope, setContractScope] = useState<HeatmapContractScope>(() => {
+        const fromUrl = searchParams.get("contractScope")
+        if (fromUrl === "YEAR_OVERLAP" || fromUrl === "ACTIVE_TODAY") return fromUrl
+        if (savedFilters?.contractScope === "YEAR_OVERLAP") return "YEAR_OVERLAP"
+        return "ACTIVE_TODAY"
+    })
 
     const [selectedVolunteers, setSelectedVolunteers] = useState<Set<number>>(() => new Set())
     const [emailDrawerOpen, setEmailDrawerOpen] = useState(false)
@@ -191,6 +201,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         if (selectedProgram) params.set("program", selectedProgram)
         if (selectedProject) params.set("project", selectedProject)
         if (filterYear) params.set("year", filterYear)
+        if (contractScope !== "ACTIVE_TODAY") params.set("contractScope", contractScope)
         if (pageRequest.pageNumber > 0) {
             params.set("page", String(pageRequest.pageNumber + 1))
         }
@@ -203,13 +214,23 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 program: selectedProgram,
                 project: selectedProject,
                 year: filterYear,
+                contractScope,
                 page: params.get("page") || "1",
                 pageSize: String(pageRequest.pageSize),
             })
         )
         // при смене фильтров / страницы сбрасываем выбранных волонтёров
         setSelectedVolunteers(new Set())
-    }, [debouncedSearch, selectedProgram, selectedProject, filterYear, pageRequest.pageNumber, pageRequest.pageSize, setSearchParams])
+    }, [
+        debouncedSearch,
+        selectedProgram,
+        selectedProject,
+        filterYear,
+        contractScope,
+        pageRequest.pageNumber,
+        pageRequest.pageSize,
+        setSearchParams,
+    ])
 
     const heatmapReady = !isCuratorOnly || !!selectedProgram
 
@@ -224,6 +245,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
             selectedProgram,
             selectedProject,
             filterYear,
+            contractScope,
         ],
         enabled: heatmapReady,
         queryFn: () =>
@@ -231,7 +253,12 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 program: selectedProgram === NO_PROGRAM_CODE ? "" : selectedProgram || undefined,
                 project: selectedProject === NO_PROJECT_CODE ? "" : selectedProject || undefined,
                 year: Number(filterYear),
-            }).then((response) => response.data),
+                // OpenAPI 1.49+ — cast until @rds-network/portal-api-axios is bumped
+                contractScope,
+                excludeDissolutionQueued: true,
+            } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]).then(
+                (response) => response.data
+            ),
         placeholderData: { content: [], page: defaultPageResponse },
         staleTime: 5 * 60 * 1000,
         gcTime: 10 * 60 * 1000,
@@ -267,6 +294,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         setSelectedProgram(isCuratorOnly && curatorPrograms[0] ? curatorPrograms[0].toUpperCase() : null)
         setSelectedProject(null)
         setFilterYear(dayjs().year().toString())
+        setContractScope("ACTIVE_TODAY")
         setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
     }, [isCuratorOnly, curatorPrograms])
 
@@ -332,6 +360,11 @@ export const VolunteerHeatmapPage: React.FC = () => {
                     onProjectChange={handleProjectChange}
                     year={filterYear}
                     onYearChange={setFilterYear}
+                    contractScope={contractScope}
+                    onContractScopeChange={(value) => {
+                        setContractScope(value)
+                        setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
+                    }}
                     onReset={handleResetFilters}
                     programsOverride={curatorVisiblePrograms}
                     projectsOverride={visibleProjects}
