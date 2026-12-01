@@ -1943,7 +1943,31 @@
                 "masterclass": "Master class",
                 "subscription": "Month of subscription"
             },
-            "howItWorks": "Balance is the sum of History rows. “+N” on a card appears only for awards that actually credit points (first report, clean report, weekly visit, gratitudes…). Milestones like “Careful” or “Steady” unlock a badge: they total points you already earned (+5/+10 each time), with no extra bonus."
+            "howItWorks": "Balance is the sum of History rows. “+N” on a card appears only for awards that actually credit points (first report, clean report, weekly visit, gratitudes…). Milestones like “Careful” or “Steady” unlock a badge: they total points you already earned (+5/+10 each time), with no extra bonus.",
+            "progressTitle": "My progress",
+            "progressSubtitle": "Portal volunteer · {rank}",
+            "progressBoardPlace": "Leaderboard place: #{rank} of {total}",
+            "progressLevel": "Level {level}",
+            "progressLevelBar": "{current} / {target} points",
+            "progressRankLabel": "Rank",
+            "progressXpLabel": "Experience (points)",
+            "progressToNextLevel": "To next level: {points}",
+            "progressNextRank": "Next rank: {rank} · {points} more",
+            "progressRankMax": "Highest rank",
+            "progressStatReports": "{count} reports",
+            "progressStatWeeks": "{count} weeks",
+            "progressStatReputation": "+{points} reputation",
+            "progressNote": "Level and rank use the same points balance as History — there is no separate XP currency.",
+            "progressRanks": {
+                "bronze1": "Bronze I",
+                "bronze2": "Bronze II",
+                "bronze3": "Bronze III",
+                "silver1": "Silver I",
+                "silver2": "Silver II",
+                "gold1": "Gold I",
+                "gold2": "Gold II",
+                "champion": "Champion"
+            }
         },
         "yearReview": {
             "title": "Year in review",

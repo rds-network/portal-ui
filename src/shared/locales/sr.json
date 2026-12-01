@@ -1943,7 +1943,31 @@
                 "masterclass": "Master-klas",
                 "subscription": "Mesec pretplate"
             },
-            "howItWorks": "Stanje je zbir redova u „Istoriji“. „+N“ na kartici stoji samo kod nagrada koje stvarno upisuju bodove (prvi izveštaj, bez primedbe, nedeljna poseta, zahvalnice…). Stepeni poput „Pažljiv“ ili „Stabilnost“ daju značku: to je zbir već upisanih +5/+10, bez posebnog bonusa."
+            "howItWorks": "Stanje je zbir redova u „Istoriji“. „+N“ na kartici stoji samo kod nagrada koje stvarno upisuju bodove (prvi izveštaj, bez primedbe, nedeljna poseta, zahvalnice…). Stepeni poput „Pažljiv“ ili „Stabilnost“ daju značku: to je zbir već upisanih +5/+10, bez posebnog bonusa.",
+            "progressTitle": "Moj napredak",
+            "progressSubtitle": "Volonter portala · {rank}",
+            "progressBoardPlace": "Mesto na rang listi: #{rank} od {total}",
+            "progressLevel": "Nivo {level}",
+            "progressLevelBar": "{current} / {target} bodova",
+            "progressRankLabel": "Rang",
+            "progressXpLabel": "Iskustvo (bodovi)",
+            "progressToNextLevel": "Do sledećeg nivoa: {points}",
+            "progressNextRank": "Sledeći rang: {rank} · još {points}",
+            "progressRankMax": "Najviši rang",
+            "progressStatReports": "{count} izveštaja",
+            "progressStatWeeks": "{count} nedelja",
+            "progressStatReputation": "+{points} reputacije",
+            "progressNote": "Nivo i rang računaju se po istom stanju bodova kao u istoriji — nema posebne XP valute.",
+            "progressRanks": {
+                "bronze1": "Bronza I",
+                "bronze2": "Bronza II",
+                "bronze3": "Bronza III",
+                "silver1": "Srebro I",
+                "silver2": "Srebro II",
+                "gold1": "Zlato I",
+                "gold2": "Zlato II",
+                "champion": "Šampion"
+            }
         },
         "yearReview": {
             "title": "Godišnji pregled",
