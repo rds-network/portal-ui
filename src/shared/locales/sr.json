@@ -1955,7 +1955,7 @@
             "progressNextRank": "Sledeći rang: {rank} · još {points}",
             "progressRankMax": "Najviši rang",
             "progressStatReports": "{count} izveštaja",
-            "progressStatWeeks": "{count} nedelja",
+            "progressStatWeeks": "{count, plural, one {# nedelja} few {# nedelje} other {# nedelja}}",
             "progressStatReputation": "+{points} reputacije",
             "progressNote": "Nivo i rang računaju se po istom stanju bodova kao u istoriji — nema posebne XP valute.",
             "progressRanks": {
@@ -1967,7 +1967,16 @@
                 "gold1": "Zlato I",
                 "gold2": "Zlato II",
                 "champion": "Šampion"
-            }
+            },
+            "seasonTitle": "Sezona učešća",
+            "seasonToTop10": "Do top-10: {points} bodova (prag {cutoff})",
+            "seasonInTop10": "Vi ste u top-10 · mesto #{rank}",
+            "seasonPathTitle": "Vaš put u sezoni",
+            "seasonMarkerStart": "Start",
+            "seasonMarkerTop10": "Top-10 · {points}",
+            "seasonCtaGap": "Cilj: još {points} bodova do top-10",
+            "seasonCtaIn": "Već ste u top-10 · #{rank}",
+            "seasonCtaHint": "Nastavite da predajete izveštaje i uzimate zadatke — tako se penjete na rang listi sezone."
         },
         "yearReview": {
             "title": "Godišnji pregled",
@@ -1993,9 +2002,9 @@
             "hoursWorked": "⏱ {hours} sati",
             "hoursInCertificate": "{hours} sati ove godine",
             "presence": "PRISUSTVO",
-            "weeksOnline": "NEDELJA NA VEZI",
+            "weeksOnline": "{count, plural, one {NEDELJA NA VEZI} few {NEDELJE NA VEZI} other {NEDELJA NA VEZI}}",
             "weeksHint": "Ulazio/la si na portal skoro celu godinu",
-            "bestStreak": "Tvoja najbolja serija — {streak} nedelja zaredom",
+            "bestStreak": "Tvoja najbolja serija — {streak, plural, one {# nedelja} few {# nedelje} other {# nedelja}} zaredom",
             "activity": "AKTIVNOST",
             "pointsTitle": "BODOVA OVE GODINE",
             "acceptedReports": "📋 prihvaćenih izveštaja",

@@ -38,6 +38,14 @@ import { MissionVisualCover, MissionVisualMark } from "src/shared/missions/missi
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { achievementBadgeSrc } from "./achievementBadgeArt"
 import { balanceProgress, progressStats } from "./achievementProgress"
+import {
+    podiumMedalSrc,
+    SEASON_BANNER,
+    SEASON_BRONZE_MEDAL,
+    SEASON_GOAL_MOUNTAIN,
+    SEASON_GOLD_MEDAL,
+    SEASON_SILVER_MEDAL,
+} from "./seasonAssets"
 import classes from "./AchievementsPage.module.scss"
 
 const CATEGORY_ORDER = ["presence", "onboarding", "reports", "gratitude", "trust", "ranking"] as const
@@ -495,12 +503,25 @@ const AchievementsPage: React.FC = () => {
     })
 
     const podium = useMemo(() => (board?.leaders ?? []).slice(0, 3), [board?.leaders])
+    const topTenRest = useMemo(() => (board?.leaders ?? []).slice(3, 10), [board?.leaders])
     const restLeaders = useMemo(
-        () => (board?.fullList ? (board.leaders ?? []).slice(3) : []),
+        () => (board?.fullList ? (board.leaders ?? []).slice(10) : []),
         [board?.fullList, board?.leaders]
     )
     const showMeBar = Boolean(board?.me && !board.leaders.some((l) => l.isMe))
     const canExport = Boolean(board?.fullList)
+    const seasonGoal = useMemo(() => {
+        const leaders = board?.leaders ?? []
+        if (leaders.length === 0) return null
+        const cutoffLeader = leaders[Math.min(9, leaders.length - 1)]
+        const cutoff = cutoffLeader?.points ?? 0
+        const myPoints = board?.me?.points ?? data?.balance ?? 0
+        const myRank = board?.me?.rank ?? null
+        const inTop10 = myRank != null && myRank <= 10
+        const gap = inTop10 ? 0 : Math.max(0, cutoff - myPoints)
+        const pct = cutoff <= 0 ? 100 : Math.min(100, Math.round((myPoints / cutoff) * 100))
+        return { cutoff, myPoints, myRank, inTop10, gap, pct }
+    }, [board, data?.balance])
 
     const exportMutation = useMutation({
         mutationFn: async (format: "csv" | "pdf") => {
@@ -997,6 +1018,33 @@ const AchievementsPage: React.FC = () => {
                 </Tabs.Panel>
 
                 <Tabs.Panel value="leaderboard" pt="md">
+                    <div className={classes.seasonBanner}>
+                        <img src={SEASON_BANNER} alt="" className={classes.seasonBannerImg} />
+                        <div className={classes.seasonBannerOverlay}>
+                            <div className={classes.seasonBannerTitle}>
+                                <FormattedMessage id="pages.achievements.seasonTitle" />
+                            </div>
+                            {seasonGoal && (
+                                <div className={classes.seasonBannerCard}>
+                                    {seasonGoal.inTop10 ? (
+                                        <FormattedMessage
+                                            id="pages.achievements.seasonInTop10"
+                                            values={{ rank: seasonGoal.myRank ?? "—" }}
+                                        />
+                                    ) : (
+                                        <FormattedMessage
+                                            id="pages.achievements.seasonToTop10"
+                                            values={{
+                                                points: seasonGoal.gap,
+                                                cutoff: seasonGoal.cutoff,
+                                            }}
+                                        />
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
                     <div className={classes.leaderboardToolbar}>
                         <Text className={classes.leaderboardHint}>
                             <FormattedMessage id="pages.achievements.leaderboardHint" />
@@ -1034,6 +1082,51 @@ const AchievementsPage: React.FC = () => {
                         </Text>
                     ) : (
                         <>
+                            {seasonGoal && (
+                                <section className={classes.seasonPath}>
+                                    <div className={classes.seasonPathHead}>
+                                        <div className={classes.sectionTitle}>
+                                            <FormattedMessage id="pages.achievements.seasonPathTitle" />
+                                        </div>
+                                        <div className={classes.seasonPathPts}>
+                                            {seasonGoal.myPoints}
+                                        </div>
+                                    </div>
+                                    <div className={classes.seasonTrack}>
+                                        <div
+                                            className={classes.seasonTrackFill}
+                                            style={{ width: `${seasonGoal.pct}%` }}
+                                        />
+                                        <img
+                                            src={SEASON_BRONZE_MEDAL}
+                                            alt=""
+                                            className={`${classes.seasonTrackMedal} ${classes.seasonTrackMedalBronze}`}
+                                        />
+                                        <img
+                                            src={SEASON_SILVER_MEDAL}
+                                            alt=""
+                                            className={`${classes.seasonTrackMedal} ${classes.seasonTrackMedalSilver}`}
+                                        />
+                                        <img
+                                            src={SEASON_GOLD_MEDAL}
+                                            alt=""
+                                            className={`${classes.seasonTrackMedal} ${classes.seasonTrackMedalGold}`}
+                                        />
+                                    </div>
+                                    <div className={classes.seasonTrackLabels}>
+                                        <span>
+                                            <FormattedMessage id="pages.achievements.seasonMarkerStart" />
+                                        </span>
+                                        <span>
+                                            <FormattedMessage
+                                                id="pages.achievements.seasonMarkerTop10"
+                                                values={{ points: seasonGoal.cutoff }}
+                                            />
+                                        </span>
+                                    </div>
+                                </section>
+                            )}
+
                             {podium.length > 0 && (
                                 <div className={classes.podium}>
                                     {podium.map((row, index) => (
@@ -1047,6 +1140,11 @@ const AchievementsPage: React.FC = () => {
                                                       : classes.podiumBronze
                                             }`}
                                         >
+                                            <img
+                                                src={podiumMedalSrc(index)}
+                                                alt=""
+                                                className={classes.podiumMedal}
+                                            />
                                             <div className={classes.podiumPlace}>
                                                 <FormattedMessage
                                                     id={
@@ -1076,59 +1174,100 @@ const AchievementsPage: React.FC = () => {
                                     ))}
                                 </div>
                             )}
-                            {restLeaders.length > 0 && (
-                                <table className={classes.leaderTable}>
-                                    <thead>
-                                        <tr>
-                                            <th>
-                                                <FormattedMessage id="pages.achievements.leaderboardPlace" />
-                                            </th>
-                                            <th>
-                                                <FormattedMessage id="pages.achievements.leaderboardName" />
-                                            </th>
-                                            <th style={{ textAlign: "right" }}>
-                                                <FormattedMessage id="pages.achievements.leaderboardPoints" />
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {restLeaders.map((row: PointLeaderDto) => (
-                                            <tr
-                                                key={row.username}
-                                                className={row.isMe ? classes.leaderMe : undefined}
-                                            >
-                                                <td className={classes.leaderRank}>#{row.rank}</td>
-                                                <td>
-                                                    <Anchor
-                                                        href={`/profile/${row.username}`}
-                                                        target="_blank"
-                                                        className={classes.leaderLink}
-                                                    >
-                                                        {row.fullName}
-                                                    </Anchor>
-                                                    {row.isMe
-                                                        ? ` (${intl.formatMessage({
-                                                              id: "pages.achievements.leaderboardYou",
-                                                          })})`
-                                                        : ""}
-                                                </td>
-                                                <td className={classes.leaderPts}>{row.points}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            )}
-                            {showMeBar && board.me && (
-                                <div className={classes.meBar}>
-                                    <span>
-                                        <FormattedMessage
-                                            id="pages.achievements.leaderboardMyRank"
-                                            values={{ rank: board.me.rank, total: board.totalParticipants }}
-                                        />
-                                    </span>
-                                    <strong>{board.me.points}</strong>
+
+                            <div className={classes.seasonGrid}>
+                                <div className={classes.seasonMain}>
+                                    {(topTenRest.length > 0 || restLeaders.length > 0) && (
+                                        <table className={classes.leaderTable}>
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <FormattedMessage id="pages.achievements.leaderboardPlace" />
+                                                    </th>
+                                                    <th>
+                                                        <FormattedMessage id="pages.achievements.leaderboardName" />
+                                                    </th>
+                                                    <th style={{ textAlign: "right" }}>
+                                                        <FormattedMessage id="pages.achievements.leaderboardPoints" />
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {[...topTenRest, ...restLeaders].map(
+                                                    (row: PointLeaderDto) => (
+                                                        <tr
+                                                            key={row.username}
+                                                            className={
+                                                                row.isMe ? classes.leaderMe : undefined
+                                                            }
+                                                        >
+                                                            <td className={classes.leaderRank}>
+                                                                #{row.rank}
+                                                            </td>
+                                                            <td>
+                                                                <Anchor
+                                                                    href={`/profile/${row.username}`}
+                                                                    target="_blank"
+                                                                    className={classes.leaderLink}
+                                                                >
+                                                                    {row.fullName}
+                                                                </Anchor>
+                                                                {row.isMe
+                                                                    ? ` (${intl.formatMessage({
+                                                                          id: "pages.achievements.leaderboardYou",
+                                                                      })})`
+                                                                    : ""}
+                                                            </td>
+                                                            <td className={classes.leaderPts}>
+                                                                {row.points}
+                                                            </td>
+                                                        </tr>
+                                                    )
+                                                )}
+                                            </tbody>
+                                        </table>
+                                    )}
+                                    {showMeBar && board.me && (
+                                        <div className={classes.meBar}>
+                                            <span>
+                                                <FormattedMessage
+                                                    id="pages.achievements.leaderboardMyRank"
+                                                    values={{
+                                                        rank: board.me.rank,
+                                                        total: board.totalParticipants,
+                                                    }}
+                                                />
+                                            </span>
+                                            <strong>{board.me.points}</strong>
+                                        </div>
+                                    )}
                                 </div>
-                            )}
+                                {seasonGoal && (
+                                    <aside className={classes.seasonCta}>
+                                        <img
+                                            src={SEASON_GOAL_MOUNTAIN}
+                                            alt=""
+                                            className={classes.seasonCtaArt}
+                                        />
+                                        <div className={classes.seasonCtaTitle}>
+                                            {seasonGoal.inTop10 ? (
+                                                <FormattedMessage
+                                                    id="pages.achievements.seasonCtaIn"
+                                                    values={{ rank: seasonGoal.myRank ?? "—" }}
+                                                />
+                                            ) : (
+                                                <FormattedMessage
+                                                    id="pages.achievements.seasonCtaGap"
+                                                    values={{ points: seasonGoal.gap }}
+                                                />
+                                            )}
+                                        </div>
+                                        <div className={classes.seasonCtaHint}>
+                                            <FormattedMessage id="pages.achievements.seasonCtaHint" />
+                                        </div>
+                                    </aside>
+                                )}
+                            </div>
                         </>
                     )}
                 </Tabs.Panel>

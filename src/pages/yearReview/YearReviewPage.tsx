@@ -334,7 +334,10 @@ function buildSlides(data: YearReviewDto | null | undefined, year: number, local
                         <span className={classes.bigAccent}>{s.activeWeeks}</span>
                     </p>
                     <h2 className={classes.title}>
-                        <FormattedMessage id="pages.yearReview.weeksOnline" />
+                        <FormattedMessage
+                            id="pages.yearReview.weeksOnline"
+                            values={{ count: s.activeWeeks }}
+                        />
                     </h2>
                     <p className={classes.lead}>
                         <FormattedMessage id="pages.yearReview.weeksHint" />
