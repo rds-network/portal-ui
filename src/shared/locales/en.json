@@ -922,7 +922,7 @@
             "sort-accepted": "Latest accepted"
         },
         "heat-map": {
-            "description": "By default only contracts active today (dissolution queue hidden). “Full year” also shows ended contracts. Associated members have no hour quota.",
+            "description": "By default only contracts active today (dissolution queue hidden). “Full year” also shows ended contracts. Curators see volunteers with this program as primary or secondary (Clean City is an Urbanism project). Associated members have no hour quota.",
             "filters": "Filters",
             "search": "Search by name, email or EVO",
             "program": "Program",

@@ -246,6 +246,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
             selectedProject,
             filterYear,
             contractScope,
+            isCuratorOnly,
         ],
         enabled: heatmapReady,
         queryFn: () =>
@@ -253,9 +254,11 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 program: selectedProgram === NO_PROGRAM_CODE ? "" : selectedProgram || undefined,
                 project: selectedProject === NO_PROJECT_CODE ? "" : selectedProject || undefined,
                 year: Number(filterYear),
-                // OpenAPI 1.49+ — cast until @rds-network/portal-api-axios is bumped
+                // OpenAPI 1.50+ — cast until @rds-network/portal-api-axios is bumped
                 contractScope,
                 excludeDissolutionQueued: true,
+                // Curators: backend also forces this; send explicitly for roster = primary|secondary
+                includeSecondaryPrograms: isCuratorOnly || undefined,
             } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]).then(
                 (response) => response.data
             ),
