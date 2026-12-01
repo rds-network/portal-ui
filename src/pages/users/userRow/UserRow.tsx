@@ -16,10 +16,12 @@ import { lastSeenOf, reportBlockOf, reportControllerNameOf } from "src/shared/ap
 
 type Props = {
     user: UserInfoDto
-    canEditProgram: () => boolean
+    canFirstAssignProgram: boolean
+    canTransferProgram: boolean
     canEditProject: (targetUserId: number) => boolean
     updateUserProgram: (variables: { userId: string; program: string | null }) => Promise<any> | void
     updateUserProject: (variables: { userId: string; project: string | null }) => Promise<any> | void
+    onRequestTransfer: (userId: number, programCode: string) => void
     intl: IntlShape
     navigate: NavigateFunction
     setDrawerOpened: (open: boolean) => void
@@ -28,10 +30,12 @@ type Props = {
 
 export const UserRow = ({
     user,
-    canEditProgram,
+    canFirstAssignProgram,
+    canTransferProgram,
     canEditProject,
     updateUserProgram,
     updateUserProject,
+    onRequestTransfer,
     intl,
     navigate,
     setDrawerOpened,
@@ -135,14 +139,25 @@ export const UserRow = ({
                 </Flex>
             </Table.Td>
             <Table.Td onClick={(e) => e.stopPropagation()}>
-                <ProgramSelectInline
-                    type="button"
-                    value={selectedProgram}
-                    canEdit={canEditProgram()}
-                    locale={intl.locale}
-                    onChange={handleProgramChange}
-                    programsOverride={visiblePrograms}
-                />
+                <Flex direction="column" gap={4} align="flex-start">
+                    <ProgramSelectInline
+                        type="button"
+                        value={selectedProgram}
+                        canEdit={canFirstAssignProgram}
+                        locale={intl.locale}
+                        onChange={handleProgramChange}
+                        programsOverride={visiblePrograms}
+                    />
+                    {canTransferProgram && selectedProgram && (
+                        <Button
+                            variant="light"
+                            size="compact-xs"
+                            onClick={() => onRequestTransfer(user.id, selectedProgram)}
+                        >
+                            <FormattedMessage id="pages.profile.programTransfer" />
+                        </Button>
+                    )}
+                </Flex>
             </Table.Td>
             <Table.Td onClick={(e) => e.stopPropagation()}>
                 <ProjectSelectInline

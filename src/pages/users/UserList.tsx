@@ -39,6 +39,7 @@ import { NO_PROGRAM_CODE, NO_PROJECT_CODE } from "src/shared/constants/Shared"
 import { notifications } from "@mantine/notifications"
 import { useIntl } from "react-intl"
 import { ContractDrawer } from "src/pages/profile/contract/ContractDrawer"
+import { ProgramTransferModal } from "src/pages/profile/ProgramTransferModal"
 import { ProgramSelectInline } from "src/pages/profile/select/ProgramSelect"
 import { ProjectSelectInline } from "src/pages/profile/select/ProjectSelect"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
@@ -61,6 +62,7 @@ export const UserList = () => {
     const [debouncedSearch, setDebouncedSearch] = useState(search)
     const [drawerOpened, setDrawerOpened] = useState(false)
     const [selectedUserId, setSelectedUserId] = useState<number | null>(null)
+    const [transferTarget, setTransferTarget] = useState<{ id: number; programCode: string } | null>(null)
     const [selectedProgram, setSelectedProgram] = useState<string | null>(searchParams.get("program") || null)
     const [selectedProject, setSelectedProject] = useState<string | null>(searchParams.get("project") || null)
     const showDeactivated = searchParams.get("deactivated") === "1"
@@ -217,7 +219,10 @@ export const UserList = () => {
         setSearchParams(params)
     }
 
-    const canEditProgram = () => hasPermission(user, [UserGroup.ADMIN_SSO, UserGroup.ADMIN_VOLUNTEER])
+    const canManagePrograms = () =>
+        hasPermission(user, [UserGroup.ADMIN_SSO, UserGroup.ADMIN_VOLUNTEER, UserGroup.ADMIN, UserGroup.MAIN_VOLUNTEER])
+    const canFirstAssignProgram = (programCode?: string | null) => canManagePrograms() && !programCode
+    const canTransferProgram = (programCode?: string | null) => canManagePrograms() && !!programCode
 
     const canEditProject = (targetUserId: number) => {
         // Админы могут редактировать проекты всех пользователей
@@ -235,6 +240,42 @@ export const UserList = () => {
             return response.data
         },
         onSuccess: () => {
+            notifications.show(
+                SuccessNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.profileUpdated" />
+                    </Text>,
+                    null
+                )
+            )
+            queryClient.invalidateQueries({ queryKey: ["searchUsers"] })
+            queryClient.invalidateQueries({ queryKey: ["volunteers-dashboard"] })
+        },
+        onError: () => {
+            notifications.show(
+                ErrorNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.updateError" />
+                    </Text>
+                )
+            )
+        },
+    })
+
+    const { mutate: transferUserProgram, isPending: transferringProgram } = useMutation({
+        mutationFn: async (values: {
+            userId: number
+            toProgramCode: string
+            reason: string
+            keepSecondary: boolean
+        }) =>
+            UserAccountApiService.transferProgram(values.userId, {
+                toProgramCode: values.toProgramCode,
+                reason: values.reason || null,
+                keepSecondary: values.keepSecondary,
+            }),
+        onSuccess: () => {
+            setTransferTarget(null)
             notifications.show(
                 SuccessNotification(
                     <Text size="sm">
@@ -380,14 +421,16 @@ export const UserList = () => {
         },
     })
 
-    const rows = content.map((user) => (
+    const rows = content.map((rowUser) => (
         <UserRow
-            key={user.id}
-            user={user}
-            canEditProgram={canEditProgram}
+            key={rowUser.id}
+            user={rowUser}
+            canFirstAssignProgram={canFirstAssignProgram(rowUser.program?.code)}
+            canTransferProgram={canTransferProgram(rowUser.program?.code)}
             canEditProject={canEditProject}
             updateUserProgram={updateUserProgram}
             updateUserProject={updateUserProject}
+            onRequestTransfer={(id, programCode) => setTransferTarget({ id, programCode })}
             intl={intl}
             navigate={navigate}
             setDrawerOpened={setDrawerOpened}
@@ -469,12 +512,23 @@ export const UserList = () => {
                 <Flex mt="xs" direction="column" rowGap={6} onClick={(e) => e.stopPropagation()}>
                     <ProgramSelectInline
                         value={user.program?.code}
-                        canEdit={canEditProgram()}
+                        canEdit={canFirstAssignProgram(user.program?.code)}
                         locale={intl.locale}
                         onChange={(program) => {
                             updateUserProgram({ userId: String(user.id), program })
                         }}
                     />
+                    {canTransferProgram(user.program?.code) && (
+                        <Button
+                            variant="light"
+                            size="xs"
+                            onClick={() =>
+                                setTransferTarget({ id: user.id, programCode: user.program!.code })
+                            }
+                        >
+                            <FormattedMessage id="pages.profile.programTransfer" />
+                        </Button>
+                    )}
                     <ProjectSelectInline
                         value={user.project?.code}
                         canEdit={canEditProject(user.id)}
@@ -743,6 +797,23 @@ export const UserList = () => {
                     contracts={selectedUser.contracts || []}
                 />
             )}
+            <ProgramTransferModal
+                opened={!!transferTarget}
+                onClose={() => setTransferTarget(null)}
+                programs={programs}
+                currentProgramCode={transferTarget?.programCode}
+                locale={intl.locale}
+                loading={transferringProgram}
+                onSubmit={(values) => {
+                    if (!transferTarget) return
+                    transferUserProgram({
+                        userId: transferTarget.id,
+                        toProgramCode: values.toProgramCode,
+                        reason: values.reason,
+                        keepSecondary: values.keepSecondary,
+                    })
+                }}
+            />
         </Flex>
     )
 }

@@ -58,6 +58,7 @@ import { hasPermission, UserGroup } from "src/shared/user/roles"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
 import { z } from "zod"
+import { ProgramTransferModal } from "../ProgramTransferModal"
 import { ProgramSelectInline } from "../select/ProgramSelect"
 import { ProjectSelectInline } from "../select/ProjectSelect"
 import classes from "./ProfileInfo.module.scss"
@@ -79,6 +80,7 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
     const [controlReason, setControlReason] = useState("")
     const [warningModalOpen, setWarningModalOpen] = useState(false)
     const [warningReason, setWarningReason] = useState("")
+    const [transferOpen, setTransferOpen] = useState(false)
     const intl = useIntl()
     const locale = intl.locale as Locale
 
@@ -353,6 +355,40 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
         },
     })
 
+    const { mutateAsync: transferProgram, isPending: isTransferring } = useMutation({
+        mutationFn: async (values: { toProgramCode: string; reason: string; keepSecondary: boolean }) =>
+            UserAccountApiService.transferProgram(userInfo!.id, {
+                toProgramCode: values.toProgramCode,
+                reason: values.reason || null,
+                keepSecondary: values.keepSecondary,
+            }),
+        onSuccess: async (data) => {
+            setTransferOpen(false)
+            if (userInfo?.username === currentUser?.username) {
+                setUser(data)
+            }
+            onUserInfoUpdate?.(data)
+            queryClient.invalidateQueries({ queryKey: ["program-transfers", userInfo?.id] })
+            notifications.show(
+                SuccessNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.profileUpdated" />
+                    </Text>,
+                    null
+                )
+            )
+        },
+        onError: () => {
+            notifications.show(
+                ErrorNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.updateError" />
+                    </Text>
+                )
+            )
+        },
+    })
+
     const { mutate: updateReportController, isPending: isUpdatingController } = useMutation({
         mutationFn: async (payload: { login: string | null; reason?: string }) =>
             payload.login === null
@@ -511,27 +547,24 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
         ? dayjs(reportControl.reportControllerAt).format("DD.MM.YYYY HH:mm")
         : ""
 
-    // Админы могут редактировать программы всем (включая себя)
-    // Обычные пользователи могут установить программу только если у них ее еще нет
+    // Первичное назначение: админ или свой профиль без программы.
+    // Смена уже назначенной — только через перевод (менеджер / куратор текущей программы).
     const isAdmin = hasPermission(currentUser, [UserGroup.ADMIN_SSO, UserGroup.ADMIN_VOLUNTEER])
-    const isOwnProfile = userInfo?.id === currentUser?.id
-    const canManageDissolution = hasPermission(currentUser, [
+    const isProgramManager = hasPermission(currentUser, [
         UserGroup.ADMIN,
         UserGroup.ADMIN_SSO,
         UserGroup.ADMIN_VOLUNTEER,
         UserGroup.MAIN_VOLUNTEER,
     ])
+    const isOwnProfile = userInfo?.id === currentUser?.id
+    const canManageDissolution = isProgramManager
     const hasProgram = !!programValue
 
-    const canEditProgram = isAdmin || (isOwnProfile && !hasProgram)
+    const canEditProgram = !hasProgram && (isAdmin || isOwnProfile)
     const canEditSecondary = isAdmin
     const canOpenHeatmap =
-        hasPermission(currentUser, [
-            UserGroup.ADMIN,
-            UserGroup.ADMIN_SSO,
-            UserGroup.ADMIN_VOLUNTEER,
-            UserGroup.MAIN_VOLUNTEER,
-        ]) || !!curatorRows.some((row) => row.username.toLowerCase() === (currentUser?.username || "").toLowerCase())
+        isProgramManager ||
+        !!curatorRows.some((row) => row.username.toLowerCase() === (currentUser?.username || "").toLowerCase())
 
     // Пользователи могут редактировать только свой проект или админы
     const canEditProject = isOwnProfile || isAdmin
@@ -546,16 +579,18 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
             !!programValue &&
             row.programCode.toUpperCase() === programValue.toUpperCase()
     )
+    const canTransferProgram = hasProgram && (isProgramManager || isCuratorOfThisProgram)
+    const canViewProgramTransfers = canTransferProgram || isOwnProfile
+    const { data: programTransfers = [] } = useQuery({
+        queryKey: ["program-transfers", userInfo?.id],
+        queryFn: () => UserAccountApiService.listProgramTransfers(userInfo!.id),
+        enabled: !!userInfo?.id && canViewProgramTransfers,
+        staleTime: 60_000,
+    })
     const canManageReportControl =
         !!showSensitiveData &&
         !isOwnProfile &&
-        (hasPermission(currentUser, [
-            UserGroup.ADMIN,
-            UserGroup.ADMIN_SSO,
-            UserGroup.ADMIN_VOLUNTEER,
-            UserGroup.MAIN_VOLUNTEER,
-        ]) ||
-            isCuratorOfThisProgram)
+        (isProgramManager || isCuratorOfThisProgram)
     const mupCitizenship =
         (
             userInfo as UserInfoDto & {
@@ -768,6 +803,48 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                 locale={locale}
                 onChange={handleProgramChange}
                 programsOverride={visiblePrograms}
+            />
+            {canTransferProgram && (
+                <Button variant="light" size="xs" mt={6} w="fit-content" onClick={() => setTransferOpen(true)}>
+                    <FormattedMessage id="pages.profile.programTransfer" />
+                </Button>
+            )}
+            {canViewProgramTransfers && (
+                <Flex direction="column" gap={4} mt="xs">
+                    <Text size="sm" fw={500}>
+                        <FormattedMessage id="pages.profile.programTransferHistory" />
+                    </Text>
+                    {programTransfers.length === 0 ? (
+                        <Text size="sm" c="dimmed">
+                            <FormattedMessage id="pages.profile.programTransferEmpty" />
+                        </Text>
+                    ) : (
+                        programTransfers.slice(0, 5).map((item) => (
+                            <Text key={item.id} size="xs" c="dimmed">
+                                {dayjs(item.changedAt).format("DD.MM.YYYY")} ·{" "}
+                                <FormattedMessage
+                                    id="pages.profile.programTransferFromTo"
+                                    values={{
+                                        from: item.fromProgramCode || "—",
+                                        to: item.toProgramCode,
+                                    }}
+                                />
+                                {item.reason ? ` · ${item.reason}` : ""} · {item.changedBy}
+                            </Text>
+                        ))
+                    )}
+                </Flex>
+            )}
+            <ProgramTransferModal
+                opened={transferOpen}
+                onClose={() => setTransferOpen(false)}
+                programs={visiblePrograms}
+                currentProgramCode={selectedProgram}
+                locale={locale}
+                loading={isTransferring}
+                onSubmit={(values) => {
+                    void transferProgram(values)
+                }}
             />
             <Text size="sm" fw={500} mt="xs">
                 <FormattedMessage id="pages.profile.secondaryPrograms" />
