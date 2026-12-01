@@ -1943,7 +1943,7 @@
                 "masterclass": "Master class",
                 "subscription": "Month of subscription"
             },
-            "howItWorks": "The balance is the sum of the history. Badge numbers are not credited again. The rules are on the History tab."
+            "howItWorks": "Balance is the sum of History rows. “+N” on a card appears only for awards that actually credit points (first report, clean report, weekly visit, gratitudes…). Milestones like “Careful” or “Steady” unlock a badge: they total points you already earned (+5/+10 each time), with no extra bonus."
         },
         "yearReview": {
             "title": "Year in review",
