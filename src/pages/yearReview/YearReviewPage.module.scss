@@ -1,7 +1,8 @@
 .overlay {
     position: fixed;
     inset: 0;
-    z-index: 400;
+    /* Above PortalMobileBottomNav (z-index 120) and app chrome */
+    z-index: 500;
     background: rgba(18, 36, 58, 0.55);
     display: flex;
     align-items: center;
@@ -25,16 +26,17 @@
 }
 
 @media (max-width: 64em) {
+    /* Bottom tab bar: 58px row + raised center ≈ 72px content inset in private layout */
     .overlay {
         align-items: flex-end;
-        padding: 8px 8px max(10px, env(safe-area-inset-bottom, 0px));
+        padding: 8px 8px calc(72px + env(safe-area-inset-bottom, 0px) + 8px);
     }
 
     .stage {
         width: 100%;
-        /* Keep «Дальше» above the fold / home indicator */
-        height: calc(100svh - 18px - env(safe-area-inset-bottom, 0px));
-        max-height: calc(100dvh - 18px - env(safe-area-inset-bottom, 0px));
+        /* Keep «Дальше» above the mobile footer menu */
+        height: calc(100svh - 72px - 26px - env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 72px - 26px - env(safe-area-inset-bottom, 0px));
         border-radius: 20px 20px 16px 16px;
     }
 }
@@ -376,7 +378,7 @@
 
 @media (max-width: 64em) {
     .navigation {
-        padding: 8px 12px 12px;
+        padding: 10px 12px 14px;
     }
 
     .content {

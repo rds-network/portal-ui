@@ -36,6 +36,25 @@ import classes from "./AchievementsPage.module.scss"
 
 const CATEGORY_ORDER = ["presence", "onboarding", "reports", "gratitude", "trust", "ranking"] as const
 
+/** Milestone / status badges: +N on the card is a cumulative total, not an extra ledger award. */
+const INDICATOR_ONLY_BADGE_IDS = new Set([
+    "weekly_streak_4",
+    "weekly_streak_12",
+    "clean_report_5",
+    "clean_report_10",
+    "curator_thanks_5",
+    "positive_score",
+    "ranking_listed",
+    "ranking_bronze",
+    "ranking_silver",
+    "ranking_gold",
+    "ekomapa_bronze",
+    "ekomapa_silver",
+    "ekomapa_gold",
+])
+
+const showsAwardPoints = (item: AchievementDto) => !INDICATOR_ONLY_BADGE_IDS.has(item.id)
+
 const categoryLabelId = (category: string) => {
     switch (category) {
         case "presence":
@@ -672,9 +691,11 @@ const AchievementsPage: React.FC = () => {
                                             item.unlocked ? classes.cardUnlocked : classes.cardLocked
                                         }`}
                                     >
-                                        <span className={classes.points}>
-                                            {item.points >= 0 ? `+${item.points}` : item.points}
-                                        </span>
+                                        {showsAwardPoints(item) && (
+                                            <span className={classes.points}>
+                                                {item.points >= 0 ? `+${item.points}` : item.points}
+                                            </span>
+                                        )}
                                         <div
                                             className={`${classes.iconWrap} ${
                                                 item.unlocked ? classes.iconUnlocked : classes.iconLocked

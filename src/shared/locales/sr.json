@@ -1943,7 +1943,7 @@
                 "masterclass": "Master-klas",
                 "subscription": "Mesec pretplate"
             },
-            "howItWorks": "Stanje je zbir istorije. Brojevi na značkama se ne dodaju posebno. Pravila su na kartici „Istorija“."
+            "howItWorks": "Stanje je zbir redova u „Istoriji“. „+N“ na kartici stoji samo kod nagrada koje stvarno upisuju bodove (prvi izveštaj, bez primedbe, nedeljna poseta, zahvalnice…). Stepeni poput „Pažljiv“ ili „Stabilnost“ daju značku: to je zbir već upisanih +5/+10, bez posebnog bonusa."
         },
         "yearReview": {
             "title": "Godišnji pregled",
