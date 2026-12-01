@@ -255,7 +255,6 @@ function buildSlides(data: YearReviewDto | null | undefined, year: number, local
     const program = programLabel(s, locale)
     const project = projectLabel(s, locale)
     const name = firstName(s.displayName)
-    const hours = s.hoursWorked ?? 0
     const isCurator = !!s.isCurator
     const isModerator = !!s.isModerator
     const thanks = s.curatorGratitudes + s.managerGratitudes
@@ -567,24 +566,6 @@ function buildSlides(data: YearReviewDto | null | undefined, year: number, local
                                     {r}
                                 </span>
                             ))}
-                            {hours > 0 && (
-                                <span className={classes.reasonChip}>
-                                    <FormattedMessage
-                                        id="pages.yearReview.hoursInCertificate"
-                                        values={{ hours }}
-                                    />
-                                </span>
-                            )}
-                        </div>
-                    )}
-                    {reasons.length === 0 && hours > 0 && (
-                        <div className={classes.reasons}>
-                            <span className={classes.reasonChip}>
-                                <FormattedMessage
-                                    id="pages.yearReview.hoursInCertificate"
-                                    values={{ hours }}
-                                />
-                            </span>
                         </div>
                     )}
                     <div className={classes.preview}>
@@ -602,17 +583,6 @@ function buildSlides(data: YearReviewDto | null | undefined, year: number, local
                             </>
                         ) : (
                             <div className={classes.previewMeta}>{s.displayName}</div>
-                        )}
-                        {hours > 0 && (
-                            <div className={classes.previewMeta}>
-                                <FormattedMessage
-                                    id="pages.yearReview.hoursWorked"
-                                    values={{ hours }}
-                                />
-                                {s.acceptedReports > 0
-                                    ? ` · ${s.acceptedReports} 📋`
-                                    : ""}
-                            </div>
                         )}
                     </div>
                     <p className={classes.lead}>
