@@ -154,11 +154,42 @@ export const UserAccountApiService = {
         )
     },
 
+    async transferProgram(
+        id: number,
+        body: { toProgramCode: string; reason?: string | null; keepSecondary?: boolean | null }
+    ): Promise<UserInfoDto> {
+        return unwrap(
+            await RequestHttp.post<UserInfoDto>(`/user/account/${id}/program-transfer`, body, {
+                validateStatus: alive,
+            })
+        )
+    },
+
+    async listProgramTransfers(id: number): Promise<ProgramTransferDto[]> {
+        return unwrap(
+            await RequestHttp.get<ProgramTransferDto[]>(`/user/account/${id}/program-transfers`, {
+                validateStatus: alive,
+            })
+        )
+    },
+
     async controlledByMe(): Promise<UserInfoDto[]> {
         return unwrap(
             await RequestHttp.get<UserInfoDto[]>(`/user/account/controlled-by-me`, { validateStatus: alive })
         )
     },
+}
+
+/** История переводов программы — до bump `@rds-network/portal-api-axios`. */
+export type ProgramTransferDto = {
+    id: string
+    accountId: number
+    fromProgramCode?: string | null
+    toProgramCode: string
+    changedBy: string
+    changedAt: string
+    reason?: string | null
+    keepSecondary: boolean
 }
 
 export const resolveUsers = (logins: (string | null | undefined)[]) => {
