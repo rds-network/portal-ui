@@ -104,14 +104,21 @@
 }
 
 .badgeDot {
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     background: light-dark(#ecfeff, rgba(34, 211, 238, 0.2));
     color: light-dark(#0e7490, #67e8f9);
+}
+
+.badgeDotArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .tabs {
@@ -388,7 +395,7 @@
     flex-direction: column;
     gap: 8px;
     padding: 14px 14px 16px;
-    border-radius: 14px;
+    border-radius: 16px;
     border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
     background: light-dark(#fff, var(--mantine-color-dark-7));
     min-height: 132px;
@@ -400,7 +407,7 @@
 }
 
 .cardLocked {
-    opacity: 0.92;
+    opacity: 0.96;
 }
 
 .points {
@@ -410,26 +417,69 @@
     font-weight: 700;
     font-size: 0.9rem;
     color: light-dark(#0f766e, #5eead4);
+    z-index: 1;
 }
 
-.iconWrap {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
+.cardBody {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.artWrap {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    border-radius: 16px;
+    background: light-dark(#f8fafc, rgba(15, 23, 42, 0.35));
 }
 
-.iconUnlocked {
-    background: light-dark(#0f766e, #0d9488);
-    color: #fff;
+.artUnlocked {
+    background: light-dark(#ecfeff, rgba(15, 118, 110, 0.22));
 }
 
-.iconLocked {
-    background: transparent;
-    color: light-dark(#f59e0b, #fbbf24);
+.artLocked {
+    color: light-dark(#94a3b8, var(--mantine-color-dark-2));
+}
+
+.art {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+}
+
+.artLocked .art {
+    filter: grayscale(1) brightness(0.92);
+    opacity: 0.55;
+}
+
+.lockBadge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: light-dark(#fff, var(--mantine-color-dark-6));
+    color: light-dark(#64748b, var(--mantine-color-dark-1));
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+
+.cardText {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 2px;
 }
 
 .cardTitle {
