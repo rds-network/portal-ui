@@ -948,6 +948,8 @@
             "contract-until": "ugovor do {date}",
             "associated-badge": "Asocirani",
             "associated-hint": "bez obaveznog volontiranja",
+            "secondary-programs": "Dodatno: {programs}",
+            "secondary-via-filter": "u filteru kao dodatni",
             "warnings": "upozorenja {count}/3",
             "watchlist": "crna lista",
             "curator": "kustos",
