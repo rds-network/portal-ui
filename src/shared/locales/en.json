@@ -922,12 +922,15 @@
             "sort-accepted": "Latest accepted"
         },
         "heat-map": {
-            "description": "Volunteers with a current regular or associated contract. Associated members have no hour quota or overdue notices; they are marked on the map.",
+            "description": "By default only contracts active today (dissolution queue hidden). “Full year” also shows ended contracts. Associated members have no hour quota.",
             "filters": "Filters",
             "search": "Search by name, email or EVO",
             "program": "Program",
             "project": "Project",
             "year": "Year",
+            "contract-scope": "List scope",
+            "contract-scope-active": "Active contracts only",
+            "contract-scope-year": "Everyone in selected year",
             "period": "Period",
             "reset": "Reset",
             "title": "Activity Heatmap",

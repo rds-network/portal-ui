@@ -922,12 +922,15 @@
             "sort-accepted": "Poslednji prihvaćeni"
         },
         "heat-map": {
-            "description": "Volonteri sa važećim redovnim ili asociranim ugovorom. Asocirani nemaju obavezne sate ni kašnjenja; označeni su na karti.",
+            "description": "Podrazumevano samo ugovori važeći danas (red za raskid je sakriven). Režim „za godinu“ prikazuje i istekle ugovore. Asocirani nemaju obavezne sate.",
             "filters": "Filteri",
             "search": "Pretraga po imenu, emailu ili EVO",
             "program": "Program",
             "project": "Projekat",
             "year": "Godina",
+            "contract-scope": "Obuhvat liste",
+            "contract-scope-active": "Samo aktuelni ugovori",
+            "contract-scope-year": "Svi u izabranoj godini",
             "period": "Period",
             "reset": "Resetuj",
             "title": "Toplinska mapa aktivnosti",
