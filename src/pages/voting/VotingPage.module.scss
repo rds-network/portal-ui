@@ -1,0 +1,67 @@
+@use "../../app/styles/surfaces" as s;
+
+.root {
+    @include s.page;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topicCard {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.optionsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.optionCard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fafafa, var(--mantine-color-dark-6));
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.optionSelected {
+    border-color: light-dark(#0f766e, #5eead4);
+    box-shadow: 0 0 0 2px light-dark(rgba(15, 118, 110, 0.15), rgba(94, 234, 212, 0.2));
+}
+
+.optionDisabled {
+    cursor: default;
+    opacity: 0.92;
+}
+
+.bar {
+    height: 6px;
+    border-radius: 999px;
+    background: light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    background: light-dark(#0f766e, #2dd4bf);
+}
