@@ -45,6 +45,8 @@ const OfficialPotvrdaEditorPage = lazy(() => import("src/pages/documents/Officia
 const TerminationPotvrdaEditorPage = lazy(() => import("src/pages/documents/TerminationPotvrdaEditorPage"))
 const AchievementsPage = lazy(() => import("src/pages/achievements/AchievementsPage"))
 const PointMissionsAdminPage = lazy(() => import("src/pages/missions/PointMissionsAdminPage"))
+const VotingPage = lazy(() => import("src/pages/voting/VotingPage"))
+const VotingAdminPage = lazy(() => import("src/pages/voting/VotingAdminPage"))
 const YearReviewPage = lazy(() => import("src/pages/yearReview/YearReviewPage"))
 const MyDocumentsPage = lazy(() => import("src/pages/yearReview/MyDocumentsPage"))
 
@@ -212,6 +214,18 @@ export const routes: RouteProps[] = [
     {
         path: "/achievements/missions",
         element: <PointMissionsAdminPage />,
+    },
+    {
+        path: "/voting",
+        element: <VotingPage />,
+    },
+    {
+        path: "/voting/admin",
+        element: <VotingAdminPage />,
+    },
+    {
+        path: "/voting/:id",
+        element: <VotingPage />,
     },
     {
         path: "/my/year-review/:year",

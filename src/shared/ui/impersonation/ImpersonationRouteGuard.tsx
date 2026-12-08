@@ -5,6 +5,7 @@ import { ImpersonationApiService } from "src/shared/api/ImpersonationApiService"
 
 const STAFF_PREFIXES = [
     "/achievements/missions",
+    "/voting/admin",
     "/reports/review",
     "/reports/overdue",
     "/reports/dissolution",

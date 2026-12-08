@@ -33,6 +33,7 @@ import {
     IconFiles,
     IconForms,
     IconIdBadge,
+    IconCheckbox,
 } from "@tabler/icons-react"
 import { HELPDESK_URL } from "src/shared/constants/externalLinks"
 import { ItemGroupProps } from "src/shared/ui/appNavbar/AppNavbar"
@@ -77,9 +78,20 @@ export const Content: NavSection[] = [
                 link: "/my/documents",
             },
             {
+                label: "navbar.voting",
+                icon: IconCheckbox,
+                link: "/voting",
+            },
+            {
                 label: "navbar.pointMissions",
                 icon: IconTargetArrow,
                 link: "/achievements/missions",
+                roles: ["ADMIN", "ADMIN_VOLUNTEER", "ADMIN_SSO", "MAIN_VOLUNTEER"],
+            },
+            {
+                label: "navbar.votingAdmin",
+                icon: IconCheckbox,
+                link: "/voting/admin",
                 roles: ["ADMIN", "ADMIN_VOLUNTEER", "ADMIN_SSO", "MAIN_VOLUNTEER"],
             },
             {
