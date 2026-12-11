@@ -933,7 +933,7 @@
             "sort-accepted": "Latest accepted"
         },
         "heat-map": {
-            "description": "By default only contracts active today (dissolution queue hidden). “Full year” also shows ended contracts. Curators see volunteers with this program as primary or secondary (Clean City is an Urbanism project). Associated members have no hour quota.",
+            "description": "By default only contracts active today (dissolution queue hidden). “Full year” also shows ended contracts and the dissolution queue (including 6+ missed weeks). Search also finds people in the queue. Sorting by hour shortfall does not filter the list. Curators see volunteers with this program as primary or secondary (Clean City is an Urbanism project). Associated members have no hour quota.",
             "filters": "Filters",
             "search": "Search by name, email or EVO",
             "program": "Program",
@@ -948,6 +948,8 @@
             "contract-until": "contract until {date}",
             "associated-badge": "Associated",
             "associated-hint": "no mandatory volunteering",
+            "dissolution-queued": "Queued for termination",
+            "dissolution-absences": "More than 6 absences",
             "secondary-programs": "Also: {programs}",
             "secondary-via-filter": "in filter as secondary",
             "sort-order": "Sort",
