@@ -64,7 +64,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
 
     const isManager = hasManagerHeatmapAccess(user)
     const isCurator = !!curatorMe?.curator
-    const isCuratorOnly = !isManager && isCurator
+    const isCuratorOnly = !hasAccess(user) && isCurator
     const curatorPrograms = curatorMe?.programs || []
 
     useEffect(() => {

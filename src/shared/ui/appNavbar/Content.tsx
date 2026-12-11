@@ -1,3 +1,4 @@
+import { HEATMAP_VIEWER_ROLES } from "src/pages/heatmap/lib/roles"
 import {
     IconAdjustments,
     IconBell,
@@ -191,7 +192,7 @@ export const Content: NavSection[] = [
                 label: "navbar.reports.heat-map",
                 icon: IconMap,
                 link: "/volunteers/heatmap",
-                roles: ["ADMIN_VOLUNTEER"],
+                roles: HEATMAP_VIEWER_ROLES,
                 showIfCurator: true,
             },
             {

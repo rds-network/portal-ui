@@ -54,6 +54,7 @@ import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { CitySelect } from "src/shared/ui/citySelect/CitySelect"
 import { TextPropertyBox } from "src/shared/ui/propertyBox/TextPropertyBox"
+import { HEATMAP_VIEWER_ROLES } from "src/pages/heatmap/lib/roles"
 import { hasPermission, UserGroup } from "src/shared/user/roles"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
@@ -563,7 +564,7 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
     const canEditProgram = !hasProgram && (isAdmin || isOwnProfile)
     const canEditSecondary = isAdmin
     const canOpenHeatmap =
-        isProgramManager ||
+        hasPermission(currentUser, HEATMAP_VIEWER_ROLES) ||
         !!curatorRows.some((row) => row.username.toLowerCase() === (currentUser?.username || "").toLowerCase())
 
     // Пользователи могут редактировать только свой проект или админы
