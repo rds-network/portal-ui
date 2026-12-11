@@ -37,6 +37,7 @@ import {
 } from "@tabler/icons-react"
 import { HELPDESK_URL } from "src/shared/constants/externalLinks"
 import { ItemGroupProps } from "src/shared/ui/appNavbar/AppNavbar"
+import { ANNOUNCEMENTS_ADMIN_ROLES } from "src/shared/user/roles"
 
 export type NavSection = {
     label: string
@@ -256,7 +257,7 @@ export const Content: NavSection[] = [
                 label: "navbar.reports.announcements",
                 icon: IconSpeakerphone,
                 link: "/announcements/admin",
-                roles: ["ADMIN", "ADMIN_VOLUNTEER", "ADMIN_SSO", "MAIN_VOLUNTEER"],
+                roles: ANNOUNCEMENTS_ADMIN_ROLES,
                 showIfCurator: true,
             },
             {
