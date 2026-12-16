@@ -138,10 +138,10 @@
         },
         "deny-reason-modal": {
             "title": "Razlog odbijanja",
-            "description": "Molimo vas da navedete razlog odbijanja ove prijave",
+            "description": "Ovaj tekst vide samo zaposleni. Podnosilac dobija samo status „Odbijeno“, bez razloga — ni mejlom, ni na stranici statusa.",
             "cancel-default-button": "Otkaži",
             "confirm-default-button": "Potvrdi",
-            "reason-placeholder": "Razlog odbijanja"
+            "reason-placeholder": "Interni razlog"
         },
         "pause-reason-modal": {
             "title": "Razlog pauze",
@@ -1209,6 +1209,14 @@
                 "revertError": "Nije uspelo poništiti prenos"
             },
             "title": "Prijave za članstvo",
+            "interactions-title": "Interakcije po prijavama",
+            "interactions-lead": "Komentari zaposlenih po svakoj prijavi. Razlog odbijanja, ako postoji, prikazan je odvojeno i ne šalje se podnosiocu.",
+            "interactions-only-denied": "Samo sa razlogom odbijanja",
+            "interactions-empty": "Nema takvih prijava",
+            "interactions-none": "Nema komentara",
+            "interactions-no-reason": "Nema",
+            "interactions-open": "Otvori prijavu",
+            "interactions-scan": "Razlozi su iz poslednjih 500 prijava. Starije potražite po imenu.",
             "followUp": {
                 "title": "Dugo bez promene",
                 "hint": "Pauza ili pojašnjenje duže od izabranog roka (po datumu poslednje izmene). Pismo ide na email iz prijave.",
@@ -1307,9 +1315,10 @@
                 "editSuccess": "Prijava je uspešno ažurirana",
                 "editError": "Greška pri ažuriranju prijave",
                 "refuse-reason": "Razlog odbijanja",
+                "refuse-reason-internal": "Samo za zaposlene. Ne šalje se podnosiocu.",
                 "deny-reason-modal": {
                     "title": "Razlog odbijanja",
-                    "description": "Molimo navedite razlog odbijanja"
+                    "description": "Ovaj tekst vide samo zaposleni. Podnosilac dobija samo status „Odbijeno“."
                 },
                 "notes": "Komentari",
                 "program": "Program",
@@ -2246,6 +2255,7 @@
             "all-volunteers": "Svi volonteri",
             "application-form": "Upitnik za prijem",
             "applications": "Aplikacije",
+            "interactions": "Interakcije",
             "statistics": "Statistika",
             "mintrud-report": "izveštaj o volontiranju",
             "curators": "Kustosi",

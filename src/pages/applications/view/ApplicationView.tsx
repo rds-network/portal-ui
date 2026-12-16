@@ -387,6 +387,11 @@ export const ApplicationView = () => {
                                                         : locales.refuseReason,
                                             })}
                                             reason={statusReason}
+                                            hint={
+                                                application.status === ApplicationStatus.DENY
+                                                    ? intl.formatMessage({ id: locales.refuseReasonInternal })
+                                                    : undefined
+                                            }
                                         />
                                     )}
                                 </Flex>

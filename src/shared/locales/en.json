@@ -138,10 +138,10 @@
         },
         "deny-reason-modal": {
             "title": "Reason for refusal",
-            "description": "Please specify the reason for refusing this application",
+            "description": "Only staff can see this text. The applicant gets the status “Rejected” with no reason — not by email and not on the status page.",
             "confirm-default-button": "Confirm",
             "cancel-default-button": "Cancel",
-            "reason-placeholder": "Reason for refusal"
+            "reason-placeholder": "Internal reason"
         },
         "pause-reason-modal": {
             "title": "Reason for pause",
@@ -1209,6 +1209,14 @@
                 "revertError": "Could not revert transfer"
             },
             "title": "Applications for Admission",
+            "interactions-title": "Application interactions",
+            "interactions-lead": "Staff comments on each application. A refusal reason, when there is one, is shown separately and is not sent to the applicant.",
+            "interactions-only-denied": "Only with a refusal reason",
+            "interactions-empty": "No matching applications",
+            "interactions-none": "No comments",
+            "interactions-no-reason": "None",
+            "interactions-open": "Open application",
+            "interactions-scan": "Reasons are taken from the latest 500 applications. Search by name for older ones.",
             "followUp": {
                 "title": "Stale applications",
                 "hint": "Paused or clarification longer than the selected period (by last update). Email goes to the address on the application.",
@@ -1307,9 +1315,10 @@
                 "editSuccess": "Application updated successfully",
                 "editError": "Error updating application",
                 "refuse-reason": "Reason for refusal",
+                "refuse-reason-internal": "Staff only. Not sent to the applicant.",
                 "deny-reason-modal": {
                     "title": "Reason for refusal",
-                    "description": "Please specify the reason for refusal"
+                    "description": "Only staff can see this text. The applicant only gets the status “Rejected”."
                 },
                 "notes": "Comments",
                 "program": "Program",
@@ -2246,6 +2255,7 @@
             "all-volunteers": "All volunteers",
             "application-form": "Application questionnaire",
             "applications": "Applications",
+            "interactions": "Interactions",
             "statistics": "Statistics",
             "mintrud-report": "Mintrud report",
             "curators": "Curators",

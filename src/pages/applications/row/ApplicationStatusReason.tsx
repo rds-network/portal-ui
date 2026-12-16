@@ -3,7 +3,15 @@ import { IconHelpCircle } from "@tabler/icons-react"
 import { useEffect, useRef, useState } from "react"
 import classes from "./ApplicationRow.module.scss"
 
-export const ApplicationStatusReason = ({ label, reason }: { label: string; reason: string }) => {
+export const ApplicationStatusReason = ({
+    label,
+    reason,
+    hint,
+}: {
+    label: string
+    reason: string
+    hint?: string
+}) => {
     const [opened, setOpened] = useState(false)
     const closeTimer = useRef<ReturnType<typeof setTimeout>>()
 
@@ -70,6 +78,11 @@ export const ApplicationStatusReason = ({ label, reason }: { label: string; reas
                 <Text size="sm" className={classes.reasonText} tabIndex={0}>
                     {reason}
                 </Text>
+                {hint && (
+                    <Text size="xs" c="dimmed" mt={8}>
+                        {hint}
+                    </Text>
+                )}
             </Popover.Dropdown>
         </Popover>
     )

@@ -236,6 +236,13 @@ export const Content: NavSection[] = [
                 roles: ["ADMIN_VOLUNTEER", "INTERVIEWER"],
             },
             {
+                label: "navbar.volunteers.interactions",
+                icon: IconMessages,
+                link: "/applications/interactions",
+                roles: ["ADMIN_VOLUNTEER", "INTERVIEWER"],
+                showApplications: true,
+            },
+            {
                 label: "navbar.volunteers.all-volunteers",
                 icon: IconUsers,
                 link: "/volunteers",
