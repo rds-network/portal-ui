@@ -16,6 +16,9 @@ const ApplicationForm = lazy(() => import("src/pages/application/form/Form"))
 const ApplicationFormPreview = lazy(() => import("src/pages/application/form/FormPreview"))
 const ApplicationStatusView = lazy(() => import("src/pages/application/view/ViewStatus"))
 const ApplicationList = lazy(() => import("src/pages/applications/Applications"))
+const ApplicationInteractionsPage = lazy(
+    () => import("src/pages/applications/interactions/ApplicationInteractionsPage")
+)
 const ApplicationView = lazy(() => import("src/pages/applications/view/ApplicationView"))
 const ReportingGuide = lazy(() => import("src/pages/reporting/ReportingGuide"))
 const VolunteerReports = lazy(() => import("src/pages/volunteers/reports/VolunteerReports"))
@@ -98,6 +101,10 @@ export const routes: RouteProps[] = [
     {
         path: "/applications/form-preview",
         element: <ApplicationFormPreview />,
+    },
+    {
+        path: "/applications/interactions",
+        element: <ApplicationInteractionsPage />,
     },
     {
         path: "/application",

@@ -106,7 +106,17 @@ export const ApplicationRow = ({ applicationDto: application, assigneeUser }: Ap
             <div className={classes.statusField}>
                 <ApplicationStatusSelect application={application} disabled={isUpdating} onChange={onStatusUpdate} />
             </div>
-            {statusReason?.trim() && <ApplicationStatusReason label={reasonLabel} reason={statusReason} />}
+            {statusReason?.trim() && (
+                <ApplicationStatusReason
+                    label={reasonLabel}
+                    reason={statusReason}
+                    hint={
+                        application.status === ApplicationStatus.DENY
+                            ? intl.formatMessage({ id: "pages.applications.view.refuse-reason-internal" })
+                            : undefined
+                    }
+                />
+            )}
         </div>
     )
 
@@ -229,6 +239,20 @@ export const ApplicationRow = ({ applicationDto: application, assigneeUser }: Ap
                     </Flex>
                 </div>
             )}
+
+            {application.refuseReason?.trim() ? (
+                <div className={classes.refuseReason}>
+                    <Text size="xs" c="dimmed" mb={4}>
+                        <FormattedMessage id="pages.applications.view.refuse-reason" />
+                    </Text>
+                    <Text size="sm" className={classes.skillsLine}>
+                        {application.refuseReason}
+                    </Text>
+                    <Text size="xs" c="dimmed" mt={4}>
+                        <FormattedMessage id="pages.applications.view.refuse-reason-internal" />
+                    </Text>
+                </div>
+            ) : null}
 
             {application.status === ApplicationStatus.PAUSED && application.comment?.trim() ? (
                 <Text size="sm" className={classes.pauseReason}>
