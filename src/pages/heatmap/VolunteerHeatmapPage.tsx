@@ -265,7 +265,10 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 year: Number(filterYear),
                 // OpenAPI 1.50+ — cast until @rds-network/portal-api-axios is bumped
                 contractScope,
-                excludeDissolutionQueued: true,
+                // Default (ACTIVE_TODAY): hide dissolution queue. YEAR_OVERLAP / search: show everyone findable
+                // (e.g. auto-queued «Более 6 пропусков» still has a contract and should appear).
+                excludeDissolutionQueued:
+                    contractScope === "ACTIVE_TODAY" && !debouncedSearch.trim(),
                 // Curators: backend also forces this; send explicitly for roster = primary|secondary
                 includeSecondaryPrograms: isCuratorOnly || undefined,
             } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]).then(

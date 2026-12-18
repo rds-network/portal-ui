@@ -933,7 +933,7 @@
             "sort-accepted": "Poslednji prihvaćeni"
         },
         "heat-map": {
-            "description": "Podrazumevano samo ugovori važeći danas (red za raskid je sakriven). Režim „za godinu“ prikazuje i istekle ugovore. Kustos vidi volontere sa ovim programom kao osnovnim ili dodatnim (Čisti grad je projekat Urbanizma). Asocirani nemaju obavezne sate.",
+            "description": "Podrazumevano samo ugovori važeći danas (red za raskid je sakriven). Režim „za godinu“ prikazuje istekle ugovore i red za raskid (uključujući „više od 6 propuštenih“). Pretraga takođe nalazi ljude iz reda. Sortiranje po nedostatku sati ne filtrira listu. Kustos vidi volontere sa ovim programom kao osnovnim ili dodatnim (Čisti grad je projekat Urbanizma). Asocirani nemaju obavezne sate.",
             "filters": "Filteri",
             "search": "Pretraga po imenu, emailu ili EVO",
             "program": "Program",
@@ -948,6 +948,8 @@
             "contract-until": "ugovor do {date}",
             "associated-badge": "Asocirani",
             "associated-hint": "bez obaveznog volontiranja",
+            "dissolution-queued": "Na raskid",
+            "dissolution-absences": "Više od 6 propuštenih",
             "secondary-programs": "Dodatno: {programs}",
             "secondary-via-filter": "u filteru kao dodatni",
             "sort-order": "Sortiranje",
