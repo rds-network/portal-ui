@@ -6,10 +6,11 @@ import { saveAs } from "file-saver"
 import { PDFDocument, rgb } from "pdf-lib"
 import { DEJAVU_SANS } from "src/shared/docs/fonts/DejaVuSans"
 import { MONTSERRAT_MEDIUM_NORMAL } from "src/shared/docs/fonts/Montserrat-Medium-normal"
-import { fillQuestionnairePage } from "src/shared/docs/questionnaire"
+import generateQuestionnairePdf from "src/shared/docs/questionnaire"
+import generateContractPdf from "src/shared/docs/contract"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
-import { ApplicationDto, GenderEnumDto, ProgramDto } from "@rds-network/portal-api-axios"
+import { ApplicationDto, GenderEnumDto, OfficialGroupDto, ProgramDto } from "@rds-network/portal-api-axios"
 
 const PROJECT_TO_STAT_GROUP: Record<string, string> = {
     LAWS: "SOCIJALNA_ZASTITA",
@@ -43,7 +44,7 @@ const ACTIVITY_CHECKBOX_MAP: Record<string, { x: number; fromTop: number }> = {
 const DRUGO_CHECKBOX = { x: 87, fromTop: 356 }
 const DRUGO_TEXT_X = 140
 
-export default async function generateCombinedPdf(application: ApplicationDto, program?: ProgramDto) {
+export default async function generateCombinedPdf(application: ApplicationDto, program?: ProgramDto, officialGroup?: OfficialGroupDto) {
     const fullName = must(application.name, "Name")
     const birthDate = fmt(application.birthDate, "Birth date")
     const passport = must(application.passport, "Passport")
@@ -59,13 +60,12 @@ export default async function generateCombinedPdf(application: ApplicationDto, p
     const city = must(application.city, "City")
     const gender = application.gender ?? null
 
-    const [templateBytes, prijavaBytes] = await Promise.all([
-        fetch("/resources/template.pdf").then((r) => r.arrayBuffer()),
+    const [questionnaireFile, prijavaBytes] = await Promise.all([
+        generateQuestionnairePdf(application, { download: false }),
         fetch("/resources/prijava.pdf").then((r) => r.arrayBuffer()),
     ])
 
-    const questionnairePdf = await PDFDocument.load(templateBytes)
-    await fillQuestionnairePage(questionnairePdf, application)
+    const questionnairePdf = await PDFDocument.load(await questionnaireFile.arrayBuffer())
 
     // ── Page 2: prijava
     const prijavaDoc = await PDFDocument.load(prijavaBytes)
@@ -147,30 +147,31 @@ export default async function generateCombinedPdf(application: ApplicationDto, p
 
     // 10. Пол/Род
     if (gender === GenderEnumDto.Male) {
-        drawMarkP(230, 383)
+        drawMarkP(161, 383)
     } else if (gender === GenderEnumDto.Female) {
-        drawMarkP(297, 383)
+        drawMarkP(228, 383)
     } else if (gender != null) {
-        // Other / Друго — the form has a third checkbox that template.pdf lacks
-        drawMarkP(295, 386)
+        drawMarkP(296, 383)
     }
 
     // Date
-
-    const day = dayjs().format("DD")
-    const month = dayjs().format("MM")
-    const year = dayjs().format("YY")
-
-    drawPxP(day + "." + month, 180, 643, mediumFont, 11)
-    drawPxP(year, 234, 643, mediumFont, 11)
+    const dateText = `У Новом Саду, ${dayjs().format("DD")}. ${dayjs().format("MM")}. ${dayjs().format("YYYY")}.`
+    drawPxP(dateText, 86, 621, mediumFont, 9)
 
     // Signature
+
+    const contractFile = generateContractPdf(application, officialGroup)
+    const contractPdf = await PDFDocument.load(await contractFile.arrayBuffer())
 
     const combinedPdf = await PDFDocument.create()
     const [questionnairePage] = await combinedPdf.copyPages(questionnairePdf, [0])
     const [prijavaFilledPage] = await combinedPdf.copyPages(prijavaDoc, [0])
+    const contractPageIndices = Array.from({ length: contractPdf.getPageCount() }, (_, i) => i)
+    const contractPages = await combinedPdf.copyPages(contractPdf, contractPageIndices)
+
     combinedPdf.addPage(questionnairePage)
     combinedPdf.addPage(prijavaFilledPage)
+    for (const page of contractPages) combinedPdf.addPage(page)
 
     const pdfBytes = await combinedPdf.save()
     saveAs(

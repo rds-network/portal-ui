@@ -438,7 +438,7 @@ export const ApplicationView = () => {
                             rightSection={<IconClipboard size={15} />}
                             disabled={application.contract == null}
                             onClick={() => {
-                                generateCombinedPdf(application, program)
+                                generateCombinedPdf(application, program, officialGroup)
                             }}
                         >
                             <FormattedMessage id={locales.combinedDownload} />
