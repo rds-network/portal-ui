@@ -58,11 +58,6 @@ export const ViewStatus = () => {
                             { status: intl.formatMessage({ id: `common.application-status.${application.status}` }) }
                         )}
                     </Flex>
-                    {application.status === "DENY" && (
-                        <Flex align="center" columnGap="md">
-                            <FormattedMessage id={locales.refuseReason} values={{ reason: application.refuseReason }} />
-                        </Flex>
-                    )}
                     <Flex align="center" columnGap="md">
                         <FormattedMessage
                             id={locales.lastUpdate}

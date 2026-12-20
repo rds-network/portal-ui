@@ -10,6 +10,7 @@ import {
     IconDeviceFloppy,
     IconGenderMale,
     IconGift,
+    IconClock,
     IconHome,
     IconInfoCircle,
     IconMail,
@@ -17,6 +18,7 @@ import {
     IconMap,
     IconPencil,
     IconPhone,
+    IconUserSearch,
 } from "@tabler/icons-react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import dayjs from "dayjs"
@@ -28,6 +30,8 @@ import commonClasses from "src/app/styles/private.module.scss"
 import { ProfileAvatar } from "src/pages/profile/avatar/ProfileAvatar"
 import { MupLetterModal } from "src/pages/profile/MupLetterModal"
 import { UserMenu } from "src/pages/users/userMenu/UserMenu"
+import { AchievementsApiService } from "src/shared/api/AchievementsApiService"
+import { ImpersonationApiService } from "src/shared/api/ImpersonationApiService"
 import { InboxApiService } from "src/shared/api/InboxApiService"
 import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
 import { CitiesApiService } from "src/shared/api/CitiesApiService"
@@ -35,7 +39,10 @@ import {
     reportBlockOf,
     reportControllerNameOf,
     reportControlOf,
+    lastSeenOf,
     mupLetterOf,
+    dissolutionQueueOf,
+    isAutoDissolution,
     secondaryProgramCodesOf,
     UserAccountApiService,
     UserApiService,
@@ -47,10 +54,12 @@ import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { CitySelect } from "src/shared/ui/citySelect/CitySelect"
 import { TextPropertyBox } from "src/shared/ui/propertyBox/TextPropertyBox"
+import { HEATMAP_VIEWER_ROLES } from "src/pages/heatmap/lib/roles"
 import { hasPermission, UserGroup } from "src/shared/user/roles"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
 import { z } from "zod"
+import { ProgramTransferModal } from "../ProgramTransferModal"
 import { ProgramSelectInline } from "../select/ProgramSelect"
 import { ProjectSelectInline } from "../select/ProjectSelect"
 import classes from "./ProfileInfo.module.scss"
@@ -72,6 +81,7 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
     const [controlReason, setControlReason] = useState("")
     const [warningModalOpen, setWarningModalOpen] = useState(false)
     const [warningReason, setWarningReason] = useState("")
+    const [transferOpen, setTransferOpen] = useState(false)
     const intl = useIntl()
     const locale = intl.locale as Locale
 
@@ -84,6 +94,42 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
         queryKey: ["overdue-warnings", userInfo?.username],
         queryFn: () => InboxApiService.overdueWarnings(userInfo!.username),
         enabled: !!userInfo?.username && !!showSensitiveData,
+    })
+
+    const { data: gratitude } = useQuery({
+        queryKey: ["achievements", "gratitude", userInfo?.username],
+        queryFn: () => AchievementsApiService.gratitude(userInfo!.username),
+        enabled: !!userInfo?.username,
+        staleTime: 60_000,
+    })
+
+    const { data: impersonation } = useQuery({
+        queryKey: ["impersonation-status"],
+        queryFn: () => ImpersonationApiService.status(),
+        enabled: !!currentUser,
+        staleTime: 5 * 60 * 1000,
+    })
+
+    const canImpersonateProfile =
+        (!!impersonation?.canImpersonate ||
+            hasPermission(currentUser, [UserGroup.ADMIN_SSO, UserGroup.ADMIN_VOLUNTEER])) &&
+        !impersonation?.active &&
+        !!userInfo?.username &&
+        userInfo.username.toLowerCase() !==
+            (impersonation?.realUsername ?? currentUser?.username ?? "").toLowerCase() &&
+        !(userInfo.groups ?? []).includes(UserGroup.ADMIN_SSO)
+
+    const { mutate: startImpersonation, isPending: isStartingImpersonation } = useMutation({
+        mutationFn: async () => {
+            await ImpersonationApiService.start(userInfo!.username)
+            const account = await UserApiService.getCurrentAccount()
+            setUser(account.data)
+            await queryClient.invalidateQueries()
+            return account.data
+        },
+        onSuccess: () => {
+            window.location.assign("/")
+        },
     })
 
     const { mutate: issueWarning, isPending: issuingWarning } = useMutation({
@@ -102,6 +148,42 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                             id="pages.profile.issueWarningDone"
                             values={{ count: result.warningCount }}
                         />
+                    </Text>,
+                    null
+                )
+            )
+        },
+    })
+
+    const { mutate: enqueueDissolution, isPending: enqueueingDissolution } = useMutation({
+        mutationFn: () => UserAccountApiService.enqueueDissolution(userInfo!.id),
+        onSuccess: (updated) => {
+            onUserInfoUpdate?.(updated)
+            queryClient.invalidateQueries({ queryKey: ["getInfo", userInfo?.username] })
+            queryClient.invalidateQueries({ queryKey: ["dissolution-queue"] })
+            queryClient.invalidateQueries({ queryKey: ["report-overdue"] })
+            notifications.show(
+                SuccessNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.dissolutionQueuedDone" />
+                    </Text>,
+                    null
+                )
+            )
+        },
+    })
+
+    const { mutate: dequeueDissolution, isPending: dequeueingDissolution } = useMutation({
+        mutationFn: () => UserAccountApiService.dequeueDissolution(userInfo!.id),
+        onSuccess: (updated) => {
+            onUserInfoUpdate?.(updated)
+            queryClient.invalidateQueries({ queryKey: ["getInfo", userInfo?.username] })
+            queryClient.invalidateQueries({ queryKey: ["dissolution-queue"] })
+            queryClient.invalidateQueries({ queryKey: ["report-overdue"] })
+            notifications.show(
+                SuccessNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.dissolutionDequeuedDone" />
                     </Text>,
                     null
                 )
@@ -274,6 +356,40 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
         },
     })
 
+    const { mutateAsync: transferProgram, isPending: isTransferring } = useMutation({
+        mutationFn: async (values: { toProgramCode: string; reason: string; keepSecondary: boolean }) =>
+            UserAccountApiService.transferProgram(userInfo!.id, {
+                toProgramCode: values.toProgramCode,
+                reason: values.reason || null,
+                keepSecondary: values.keepSecondary,
+            }),
+        onSuccess: async (data) => {
+            setTransferOpen(false)
+            if (userInfo?.username === currentUser?.username) {
+                setUser(data)
+            }
+            onUserInfoUpdate?.(data)
+            queryClient.invalidateQueries({ queryKey: ["program-transfers", userInfo?.id] })
+            notifications.show(
+                SuccessNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.profileUpdated" />
+                    </Text>,
+                    null
+                )
+            )
+        },
+        onError: () => {
+            notifications.show(
+                ErrorNotification(
+                    <Text size="sm">
+                        <FormattedMessage id="pages.profile.updateError" />
+                    </Text>
+                )
+            )
+        },
+    })
+
     const { mutate: updateReportController, isPending: isUpdatingController } = useMutation({
         mutationFn: async (payload: { login: string | null; reason?: string }) =>
             payload.login === null
@@ -423,25 +539,33 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
     const mupLetterSentLabel = mupLetter.mupLetterSentAt
         ? dayjs(mupLetter.mupLetterSentAt).format("DD.MM.YYYY")
         : ""
+    const dissolutionQueue = dissolutionQueueOf(userInfo)
+    const dissolutionQueued = !!dissolutionQueue.dissolutionQueuedAt
+    const dissolutionQueuedLabel = dissolutionQueue.dissolutionQueuedAt
+        ? dayjs(dissolutionQueue.dissolutionQueuedAt).format("DD.MM.YYYY")
+        : ""
     const reportControllerAtLabel = reportControl.reportControllerAt
         ? dayjs(reportControl.reportControllerAt).format("DD.MM.YYYY HH:mm")
         : ""
 
-    // Админы могут редактировать программы всем (включая себя)
-    // Обычные пользователи могут установить программу только если у них ее еще нет
+    // Первичное назначение: админ или свой профиль без программы.
+    // Смена уже назначенной — только через перевод (менеджер / куратор текущей программы).
     const isAdmin = hasPermission(currentUser, [UserGroup.ADMIN_SSO, UserGroup.ADMIN_VOLUNTEER])
+    const isProgramManager = hasPermission(currentUser, [
+        UserGroup.ADMIN,
+        UserGroup.ADMIN_SSO,
+        UserGroup.ADMIN_VOLUNTEER,
+        UserGroup.MAIN_VOLUNTEER,
+    ])
     const isOwnProfile = userInfo?.id === currentUser?.id
+    const canManageDissolution = isProgramManager
     const hasProgram = !!programValue
 
-    const canEditProgram = isAdmin || (isOwnProfile && !hasProgram)
+    const canEditProgram = !hasProgram && (isAdmin || isOwnProfile)
     const canEditSecondary = isAdmin
     const canOpenHeatmap =
-        hasPermission(currentUser, [
-            UserGroup.ADMIN,
-            UserGroup.ADMIN_SSO,
-            UserGroup.ADMIN_VOLUNTEER,
-            UserGroup.MAIN_VOLUNTEER,
-        ]) || !!curatorRows.some((row) => row.username.toLowerCase() === (currentUser?.username || "").toLowerCase())
+        hasPermission(currentUser, HEATMAP_VIEWER_ROLES) ||
+        !!curatorRows.some((row) => row.username.toLowerCase() === (currentUser?.username || "").toLowerCase())
 
     // Пользователи могут редактировать только свой проект или админы
     const canEditProject = isOwnProfile || isAdmin
@@ -456,16 +580,18 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
             !!programValue &&
             row.programCode.toUpperCase() === programValue.toUpperCase()
     )
+    const canTransferProgram = hasProgram && (isProgramManager || isCuratorOfThisProgram)
+    const canViewProgramTransfers = canTransferProgram || isOwnProfile
+    const { data: programTransfers = [] } = useQuery({
+        queryKey: ["program-transfers", userInfo?.id],
+        queryFn: () => UserAccountApiService.listProgramTransfers(userInfo!.id),
+        enabled: !!userInfo?.id && canViewProgramTransfers,
+        staleTime: 60_000,
+    })
     const canManageReportControl =
         !!showSensitiveData &&
         !isOwnProfile &&
-        (hasPermission(currentUser, [
-            UserGroup.ADMIN,
-            UserGroup.ADMIN_SSO,
-            UserGroup.ADMIN_VOLUNTEER,
-            UserGroup.MAIN_VOLUNTEER,
-        ]) ||
-            isCuratorOfThisProgram)
+        (isProgramManager || isCuratorOfThisProgram)
     const mupCitizenship =
         (
             userInfo as UserInfoDto & {
@@ -543,6 +669,31 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                             />
                         </Badge>
                     )}
+                    {dissolutionQueued && !mupLetterSentLabel && canManageDissolution && (
+                        <Badge
+                            color={isAutoDissolution(dissolutionQueue.dissolutionQueuedBy) ? "blue" : "orange"}
+                            radius="md"
+                            variant="light"
+                        >
+                            <FormattedMessage
+                                id={
+                                    isAutoDissolution(dissolutionQueue.dissolutionQueuedBy)
+                                        ? "pages.profile.absencesOverLimit"
+                                        : "pages.profile.dissolutionQueued"
+                                }
+                                values={{ date: dissolutionQueuedLabel }}
+                            />
+                        </Badge>
+                    )}
+                    {dissolutionQueued &&
+                        !mupLetterSentLabel &&
+                        isOwnProfile &&
+                        !canManageDissolution &&
+                        isAutoDissolution(dissolutionQueue.dissolutionQueuedBy) && (
+                        <Badge color="blue" radius="md" variant="light">
+                            <FormattedMessage id="pages.profile.absencesOverLimit" />
+                        </Badge>
+                    )}
                     {warningCount > 0 && (
                         <Tooltip label={<FormattedMessage id="pages.profile.warningsHint" />}>
                             <Badge color={warningCount >= 3 ? "red" : "orange"} radius="md" variant="light">
@@ -607,6 +758,34 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                 </Flex>
             </Flex>
             <Text className={classes.userName}>{userInfo?.fullName}</Text>
+            {showSensitiveData && (
+                <Flex align="center" gap={6} mt={4}>
+                    <IconClock size={16} />
+                    <Text size="sm" fw={600}>
+                        <FormattedMessage id="pages.profile.props.lastSeen" />
+                        {": "}
+                        {lastSeenOf(userInfo)
+                            ? dayjs(lastSeenOf(userInfo)).format("DD MMM YYYY, HH:mm")
+                            : intl.formatMessage({ id: "pages.profile.props.lastSeenNever" })}
+                    </Text>
+                </Flex>
+            )}
+            {((gratitude?.curator ?? 0) > 0 || (gratitude?.manager ?? 0) > 0) && (
+                <Flex gap={6} wrap="wrap" mt={8}>
+                    {(gratitude?.curator ?? 0) > 0 && (
+                        <Badge color="teal" radius="md" variant="light">
+                            <FormattedMessage id="pages.profile.curatorGratitude" />
+                            {(gratitude?.curator ?? 0) > 1 ? ` · ${gratitude?.curator}` : ""}
+                        </Badge>
+                    )}
+                    {(gratitude?.manager ?? 0) > 0 && (
+                        <Badge color="yellow" radius="md" variant="light">
+                            <FormattedMessage id="pages.profile.managerGratitude" />
+                            {(gratitude?.manager ?? 0) > 1 ? ` · ${gratitude?.manager}` : ""}
+                        </Badge>
+                    )}
+                </Flex>
+            )}
             {curatorPrograms.length > 0 && (
                 <Badge color="teal" radius="md" variant="light" mt={6} w="fit-content">
                     <FormattedMessage
@@ -625,6 +804,48 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                 locale={locale}
                 onChange={handleProgramChange}
                 programsOverride={visiblePrograms}
+            />
+            {canTransferProgram && (
+                <Button variant="light" size="xs" mt={6} w="fit-content" onClick={() => setTransferOpen(true)}>
+                    <FormattedMessage id="pages.profile.programTransfer" />
+                </Button>
+            )}
+            {canViewProgramTransfers && (
+                <Flex direction="column" gap={4} mt="xs">
+                    <Text size="sm" fw={500}>
+                        <FormattedMessage id="pages.profile.programTransferHistory" />
+                    </Text>
+                    {programTransfers.length === 0 ? (
+                        <Text size="sm" c="dimmed">
+                            <FormattedMessage id="pages.profile.programTransferEmpty" />
+                        </Text>
+                    ) : (
+                        programTransfers.slice(0, 5).map((item) => (
+                            <Text key={item.id} size="xs" c="dimmed">
+                                {dayjs(item.changedAt).format("DD.MM.YYYY")} ·{" "}
+                                <FormattedMessage
+                                    id="pages.profile.programTransferFromTo"
+                                    values={{
+                                        from: item.fromProgramCode || "—",
+                                        to: item.toProgramCode,
+                                    }}
+                                />
+                                {item.reason ? ` · ${item.reason}` : ""} · {item.changedBy}
+                            </Text>
+                        ))
+                    )}
+                </Flex>
+            )}
+            <ProgramTransferModal
+                opened={transferOpen}
+                onClose={() => setTransferOpen(false)}
+                programs={visiblePrograms}
+                currentProgramCode={selectedProgram}
+                locale={locale}
+                loading={isTransferring}
+                onSubmit={(values) => {
+                    void transferProgram(values)
+                }}
             />
             <Text size="sm" fw={500} mt="xs">
                 <FormattedMessage id="pages.profile.secondaryPrograms" />
@@ -822,6 +1043,17 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                     <FormattedMessage id={"pages.profile.buttons.edit"} />
                 </Button>
             )}
+            {canImpersonateProfile && (
+                <Button
+                    onClick={() => startImpersonation()}
+                    className={classes.button}
+                    variant="outline"
+                    loading={isStartingImpersonation}
+                    rightSection={<IconUserSearch size={14} />}
+                >
+                    <FormattedMessage id="pages.user-list.menu-impersonate" />
+                </Button>
+            )}
             {hasPermission(currentUser, [UserGroup.ADMIN, UserGroup.ADMIN_SSO]) &&
                 userInfo?.username && (
                     <>
@@ -847,6 +1079,36 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                         />
                     </>
                 )}
+            {hasPermission(currentUser, [
+                UserGroup.ADMIN_VOLUNTEER,
+                UserGroup.MAIN_VOLUNTEER,
+                UserGroup.ADMIN,
+                UserGroup.ADMIN_SSO,
+            ]) &&
+                userInfo?.id &&
+                !isOwnProfile &&
+                !mupLetterSentLabel &&
+                (dissolutionQueued ? (
+                    <Button
+                        onClick={() => dequeueDissolution()}
+                        className={classes.button}
+                        variant="outline"
+                        color="gray"
+                        loading={dequeueingDissolution}
+                    >
+                        <FormattedMessage id="pages.profile.dissolutionDequeue" />
+                    </Button>
+                ) : (
+                    <Button
+                        onClick={() => enqueueDissolution()}
+                        className={classes.button}
+                        variant="outline"
+                        color="orange"
+                        loading={enqueueingDissolution}
+                    >
+                        <FormattedMessage id="pages.profile.dissolutionEnqueue" />
+                    </Button>
+                ))}
             {hasPermission(currentUser, [UserGroup.ADMIN_VOLUNTEER, UserGroup.MAIN_VOLUNTEER, UserGroup.ADMIN]) &&
                 userInfo?.username &&
                 !isOwnProfile &&

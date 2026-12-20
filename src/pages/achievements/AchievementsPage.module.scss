@@ -1,0 +1,1208 @@
+@use "../../app/styles/surfaces" as s;
+
+.root {
+    @include s.page;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.heroRow {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1.15fr;
+    gap: 12px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.heroCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    min-height: 112px;
+}
+
+.heroBalance {
+    background: light-dark(
+        linear-gradient(145deg, #0f3d4c 0%, #164e63 55%, #0b7285 100%),
+        linear-gradient(145deg, #0b2e38 0%, #134e5e 100%)
+    );
+    border: none;
+    color: #fff;
+}
+
+.heroIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.heroIconSoft {
+    background: light-dark(#ecfdf5, rgba(16, 185, 129, 0.15));
+    color: light-dark(#0f766e, #6ee7b7);
+}
+
+.heroIconGold {
+    background: light-dark(#fff7ed, rgba(251, 191, 36, 0.15));
+    color: light-dark(#d97706, #fbbf24);
+}
+
+.heroLabel {
+    font-size: 0.82rem;
+    opacity: 0.85;
+    margin-bottom: 2px;
+}
+
+.heroBalance .heroLabel {
+    opacity: 0.8;
+}
+
+.heroValue {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.heroValueDark {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.heroAchievements {
+    min-width: 0;
+    flex: 1;
+}
+
+.heroHint {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.badgeStrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.badgeDot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: light-dark(#ecfeff, rgba(34, 211, 238, 0.2));
+    color: light-dark(#0e7490, #67e8f9);
+}
+
+.badgeDotArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tabs {
+    :global(.mantine-Tabs-list) {
+        gap: 4px;
+        border-bottom: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    }
+
+    :global(.mantine-Tabs-tab) {
+        font-weight: 600;
+        color: light-dark(#64748b, var(--mantine-color-dark-2));
+    }
+
+    :global(.mantine-Tabs-tab[data-active]) {
+        color: light-dark(#0f766e, #5eead4);
+    }
+}
+
+.statsRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+
+    @media (max-width: 720px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.statCard {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.statLabel {
+    font-size: 0.78rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.statValue {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.statHint {
+    font-size: 0.8rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.sectionHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sectionTitle {
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.linkBtn {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: light-dark(#0f766e, #5eead4);
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.missions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 560px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.missionCard {
+    border-radius: 16px;
+    border: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 180px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.missionCover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: light-dark(#f1f5f9, var(--mantine-color-dark-5));
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.missionBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    flex: 1;
+}
+
+.missionHead {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.missionText {
+    min-width: 0;
+    flex: 1;
+}
+
+.missionPts {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: light-dark(#d97706, #fbbf24);
+}
+
+.missionPtsStar {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: light-dark(#f59e0b, #d97706);
+    color: #fff;
+}
+
+.missionActions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.primaryBtn {
+    background: light-dark(#0f766e, #0d9488) !important;
+
+    &:hover {
+        background: light-dark(#0d9488, #14b8a6) !important;
+    }
+}
+
+.outlineBtn {
+    border-color: light-dark(#0f766e, #5eead4) !important;
+    color: light-dark(#0f766e, #5eead4) !important;
+}
+
+.ok {
+    color: light-dark(#15803d, #86efac);
+}
+
+.warn {
+    color: light-dark(#b45309, #fcd34d);
+}
+
+.showcaseBanner {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    background: light-dark(#f0fdfa, rgba(15, 118, 110, 0.12));
+    border: 1px solid light-dark(#99f6e4, rgba(45, 212, 191, 0.25));
+    color: light-dark(#0f766e, #5eead4);
+}
+
+.showcaseGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    @media (max-width: 960px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rewardCard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    min-height: 190px;
+}
+
+.rewardIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: light-dark(#ecfdf5, rgba(15, 118, 110, 0.18));
+    color: light-dark(#0f766e, #5eead4);
+}
+
+.rewardCost {
+    font-weight: 700;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.rewardStock {
+    font-size: 0.78rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    @media (max-width: 560px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 18px;
+    border-radius: 18px;
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    min-height: 168px;
+}
+
+.cardUnlocked {
+    border-color: light-dark(#99f6e4, #0f766e);
+    background: light-dark(#f0fdfa, rgba(15, 118, 110, 0.14));
+}
+
+.cardLocked {
+    opacity: 0.96;
+}
+
+.points {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: light-dark(#0f766e, #5eead4);
+    z-index: 1;
+}
+
+.cardBody {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.artWrap {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: light-dark(#f8fafc, rgba(15, 23, 42, 0.35));
+}
+
+.artUnlocked {
+    background: light-dark(#ecfeff, rgba(15, 118, 110, 0.22));
+}
+
+.artLocked {
+    color: light-dark(#94a3b8, var(--mantine-color-dark-2));
+}
+
+.art {
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.18));
+}
+
+.artLocked .art {
+    filter: grayscale(1) brightness(0.92) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+    opacity: 0.55;
+}
+
+.lockBadge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: light-dark(#fff, var(--mantine-color-dark-6));
+    color: light-dark(#64748b, var(--mantine-color-dark-1));
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+
+.cardText {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.cardTitle {
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.25;
+}
+
+.card .cardTitle {
+    padding-right: 44px;
+}
+
+.cardLocked .cardTitle,
+.cardLocked .cardDesc {
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.cardDesc {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: light-dark(#475569, var(--mantine-color-dark-1));
+}
+
+.progress {
+    margin-top: auto;
+    font-size: 0.78rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.historyRules {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    white-space: pre-line;
+    line-height: 1.45;
+    font-size: 0.9rem;
+    background: light-dark(#f8fafc, var(--mantine-color-dark-6));
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+}
+
+.historySummary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.recent {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 14px;
+    border: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+    overflow: hidden;
+}
+
+.recentRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid light-dark(#f1f5f9, var(--mantine-color-dark-5));
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.recentTitle {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+}
+
+.recentPtsPos {
+    font-weight: 700;
+    color: light-dark(#15803d, #86efac);
+}
+
+.recentPtsNeg {
+    font-weight: 700;
+    color: light-dark(#b91c1c, #fca5a5);
+}
+
+.recentDate {
+    font-size: 0.78rem;
+    color: light-dark(#94a3b8, var(--mantine-color-dark-2));
+    width: 100%;
+}
+
+.footerNote {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.unavailable {
+    padding: 24px;
+    text-align: center;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.leaderboardToolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.leaderboardHint {
+    font-size: 0.9rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+    margin: 0;
+    flex: 1 1 220px;
+}
+
+.podium {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.podiumCard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+}
+
+.podiumGold {
+    border-color: #fbbf24;
+    background: light-dark(#fffbeb, rgba(251, 191, 36, 0.08));
+}
+
+.podiumSilver {
+    border-color: #94a3b8;
+    background: light-dark(#f8fafc, rgba(148, 163, 184, 0.08));
+}
+
+.podiumBronze {
+    border-color: #d97706;
+    background: light-dark(#fff7ed, rgba(217, 119, 6, 0.08));
+}
+
+.podiumPlace {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.podiumName {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.leaderLink {
+    font-weight: inherit;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        color: light-dark(#0f766e, #5eead4);
+        text-decoration: underline;
+    }
+}
+
+.podiumPts {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: light-dark(#0f766e, #5eead4);
+}
+
+.leaderTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.leaderTable th {
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: light-dark(#94a3b8, var(--mantine-color-dark-2));
+    padding: 8px 10px;
+    border-bottom: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+}
+
+.leaderTable td {
+    padding: 10px;
+    border-bottom: 1px solid light-dark(#f1f5f9, var(--mantine-color-dark-5));
+}
+
+.leaderMe {
+    background: light-dark(#ecfdf5, rgba(16, 185, 129, 0.12));
+}
+
+.leaderRank {
+    font-weight: 700;
+    width: 56px;
+}
+
+.leaderPts {
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.meBar {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed light-dark(#99f6e4, #0f766e);
+    background: light-dark(#f0fdfa, rgba(15, 118, 110, 0.12));
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+}
+
+.progressPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid light-dark(#dbeafe, var(--mantine-color-dark-4));
+    background: light-dark(#f8fbff, var(--mantine-color-dark-7));
+}
+
+.progressHead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.progressTitle {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.progressSubtitle {
+    margin-top: 2px;
+    font-size: 0.86rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.progressBoard {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: light-dark(#0f766e, #5eead4);
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: light-dark(#ecfeff, rgba(15, 118, 110, 0.2));
+}
+
+.progressTop {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.1fr;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: light-dark(#fff, var(--mantine-color-dark-6));
+    border: 1px solid light-dark(#e2e8f0, var(--mantine-color-dark-4));
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progressLevel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.levelBadge {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #0f766e, #14b8a6);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.55rem;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
+}
+
+.progressLevelMeta {
+    min-width: 0;
+    flex: 1;
+}
+
+.progressLabel {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+    margin-bottom: 4px;
+}
+
+.progressBarTrack {
+    height: 8px;
+    border-radius: 999px;
+    background: light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f766e, #2dd4bf);
+}
+
+.progressBarCaption {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: light-dark(#0f172a, #e2e8f0);
+}
+
+.progressRankCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.progressRankPill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 6px 18px 6px 58px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.rankTone_bronze {
+    background: linear-gradient(180deg, #f6e7d0 0%, #ead2b0 100%);
+    border-color: #d4a574;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.rankTone_silver {
+    background: linear-gradient(180deg, #eef2f7 0%, #d7dee8 100%);
+    border-color: #9aa8b8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.rankTone_gold {
+    background: linear-gradient(180deg, #fff3cc 0%, #f5d889 100%);
+    border-color: #e0b84d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.rankTone_champion {
+    background: linear-gradient(180deg, #ffe2b8 0%, #f0b45a 100%);
+    border-color: #d4922e;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.progressRankArt {
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(120, 72, 24, 0.28));
+}
+
+.progressRankFallback {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.55);
+    color: #b45309;
+}
+
+.progressRankName {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #5b3a1a;
+    white-space: nowrap;
+}
+
+.rankTone_silver .progressRankName {
+    color: #334155;
+}
+
+.rankTone_gold .progressRankName,
+.rankTone_champion .progressRankName {
+    color: #7c4a05;
+}
+
+.progressStats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+}
+
+.progressStat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: light-dark(#334155, var(--mantine-color-dark-1));
+}
+
+.progressFooter {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.2fr;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #12233f 0%, #1a365d 100%);
+    color: #e2e8f0;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progressFooterCol,
+.progressFooterRecent {
+    min-width: 0;
+}
+
+.progressFooterLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0.75;
+    margin-bottom: 4px;
+}
+
+.progressFooterValue {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.progressFooterRankRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.progressFooterTrophy {
+    flex-shrink: 0;
+    color: #fbbf24;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+}
+
+.rankText_bronze {
+    color: #d6a36a;
+}
+
+.rankText_silver {
+    color: #cbd5e1;
+}
+
+.rankText_gold,
+.rankText_champion {
+    color: #fbbf24;
+}
+
+.progressBarTrackDark {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.progressBarFillTeal {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #14b8a6, #5eead4);
+}
+
+.progressBarFillGold {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.progressFooterHint {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+.progressRecentList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progressRecentList li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+}
+
+.progressRecentList strong {
+    color: #5eead4;
+    white-space: nowrap;
+}
+
+.progressNote {
+    font-size: 0.78rem;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+}
+
+.seasonBanner {
+    position: relative;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 140px;
+    background: #0b3b45;
+}
+
+.seasonBannerImg {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.seasonBannerOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, transparent 20%, rgba(8, 28, 42, 0.72) 100%);
+    flex-wrap: wrap;
+}
+
+.seasonBannerTitle {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.seasonBannerCard {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    max-width: 280px;
+}
+
+.seasonPath {
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#dbeafe, var(--mantine-color-dark-4));
+    background: light-dark(#fff, var(--mantine-color-dark-7));
+}
+
+.seasonPathHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.seasonPathPts {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: light-dark(#0f766e, #5eead4);
+}
+
+.seasonTrack {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: light-dark(#e2e8f0, var(--mantine-color-dark-4));
+    margin: 28px 12px 10px;
+}
+
+.seasonTrackFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f766e, #2dd4bf);
+}
+
+.seasonTrackMedal {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.25));
+}
+
+.seasonTrackMedalBronze {
+    left: 28%;
+}
+
+.seasonTrackMedalSilver {
+    left: 62%;
+}
+
+.seasonTrackMedalGold {
+    left: 100%;
+}
+
+.seasonTrackLabels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: light-dark(#64748b, var(--mantine-color-dark-2));
+    padding: 0 4px;
+}
+
+.podiumMedal {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin: 0 auto 4px;
+    filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.2));
+}
+
+.podiumCard {
+    text-align: center;
+    align-items: center;
+}
+
+.seasonGrid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 14px;
+    align-items: start;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.seasonMain {
+    min-width: 0;
+}
+
+.seasonCta {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid light-dark(#99f6e4, #0f766e);
+    background: light-dark(#f0fdfa, rgba(15, 118, 110, 0.14));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.seasonCtaArt {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(15, 118, 110, 0.25));
+}
+
+.seasonCtaTitle {
+    font-weight: 800;
+    font-size: 1rem;
+    color: light-dark(#0f172a, #f8fafc);
+}
+
+.seasonCtaHint {
+    font-size: 0.84rem;
+    color: light-dark(#475569, var(--mantine-color-dark-2));
+    line-height: 1.4;
+}

@@ -19,6 +19,7 @@ interface Props {
     warningCounts?: Record<string, number>
     canManageActions?: boolean
     canOpenReports?: boolean
+    filterProgramCode?: string | null
 }
 
 export const VolunteerReportHeatmap: React.FC<Props> = ({
@@ -31,6 +32,7 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
     warningCounts = {},
     canManageActions = true,
     canOpenReports = true,
+    filterProgramCode = null,
 }) => {
     const navigate = useNavigate()
     const startDate = dayjs(new Date(year, 1, 1))
@@ -75,7 +77,7 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
                     <Legend color="partialReports" label={locales.partialReports} />
                     <Legend color="fullReports" label={locales.fullReports} />
                     <Legend color="overtimeReports" label={locales.overtimeReports} />
-                    <Legend color="leave" label={locales.leave} />
+                    <Legend color="leave" label={locales.leave} mark="О" />
                     <Legend color="na" label={locales.na} />
                     <Legend color="waiting" label={locales.pending} />
                 </Group>
@@ -118,6 +120,7 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
                             warningCount={warningCounts[v.volunteerInfo.username] ?? 0}
                             canManageActions={canManageActions}
                             canOpenReports={canOpenReports}
+                            filterProgramCode={filterProgramCode}
                         />
                     ))}
                 </div>
@@ -137,9 +140,11 @@ export const VolunteerReportHeatmap: React.FC<Props> = ({
     )
 }
 
-const Legend = ({ color, label }: { color: string; label: string }) => (
+const Legend = ({ color, label, mark }: { color: string; label: string; mark?: string }) => (
     <Flex align="center" gap="xs">
-        <Box className={`${classes.legendSquare} ${classes[color]}`} />
+        <Box className={`${classes.legendSquare} ${classes[color]}`}>
+            {mark ? <span className={classes.legendLeaveMark}>{mark}</span> : null}
+        </Box>
         <Text size="xs">
             <FormattedMessage id={label} />
         </Text>

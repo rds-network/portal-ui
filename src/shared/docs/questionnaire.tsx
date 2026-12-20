@@ -4,25 +4,16 @@ import { ApplicationDto, GenderEnumDto } from "@rds-network/portal-api-axios"
 import dayjs from "dayjs"
 import { saveAs } from "file-saver"
 import { PDFDocument, rgb } from "pdf-lib"
+import { contractDocumentDate } from "src/shared/docs/contract"
 import { DEJAVU_SANS } from "src/shared/docs/fonts/DejaVuSans"
 import { MONTSERRAT_MEDIUM_NORMAL } from "src/shared/docs/fonts/Montserrat-Medium-normal"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
 
-export default async function generateQuestionnairePdf(application: ApplicationDto) {
-    const templateBytes = await fetch("/resources/template.pdf").then((r) => r.arrayBuffer())
-    const pdf = await PDFDocument.load(templateBytes)
-    const fullName = await fillQuestionnairePage(pdf, application)
-    const pdfBytes = await pdf.save()
-    saveAs(
-        new Blob([pdfBytes as BlobPart], { type: "application/pdf" }),
-        `Upitnik_${fullName.replace(/\s+/g, "_")}.pdf`
-    )
-}
-
-/** Fills the first page of `pdf` (loaded from template.pdf) with application data.
- *  Returns the resolved full name so callers can use it for file naming. */
-export async function fillQuestionnairePage(pdf: PDFDocument, application: ApplicationDto): Promise<string> {
+export default async function generateQuestionnairePdf(
+    application: ApplicationDto,
+    options?: { download?: boolean }
+): Promise<File> {
     const fullName = must(application.name, "Name")
     const birthDate = fmt(application.birthDate, "Birth date")
     const passport = must(application.passport, "Passport")
@@ -37,7 +28,9 @@ export async function fillQuestionnairePage(pdf: PDFDocument, application: Appli
     )
     const city = must(application.city, "City")
     const gender = must(application.gender, "Gender") ?? null
-    const currentDate = dayjs().format("DD.MM.YYYY")
+    const currentDate = ((await contractDocumentDate(application)) ?? dayjs()).format("DD.MM.YYYY")
+    const templateBytes = await fetch("/resources/template.pdf").then((r) => r.arrayBuffer())
+    const pdf = await PDFDocument.load(templateBytes)
 
     const GENDER_MALE_BOX = { x: 134, y: 558 }
     const GENDER_FEMALE_BOX = { x: 186, y: 558 }
@@ -87,7 +80,13 @@ export async function fillQuestionnairePage(pdf: PDFDocument, application: Appli
     }
     drawPx(currentDate, 96, 735)
 
-    return fullName
+    const pdfBytes = await pdf.save()
+    const fileName = `Upitnik_${fullName.replace(/\s+/g, "_")}.pdf`
+    const file = new File([pdfBytes as BlobPart], fileName, { type: "application/pdf" })
+    if (options?.download !== false) {
+        saveAs(file, fileName)
+    }
+    return file
 }
 
 function must(value: string | null | undefined, name: string): string {

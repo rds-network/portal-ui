@@ -12,14 +12,16 @@ import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilte
 import { UserInfoDto } from "@rds-network/portal-api-axios"
 import { NavigateFunction } from "react-router"
 import { IDBadge } from "src/shared/ui/badges/IDBadge"
-import { reportBlockOf, reportControllerNameOf } from "src/shared/api/user/UserApiService"
+import { lastSeenOf, reportBlockOf, reportControllerNameOf } from "src/shared/api/user/UserApiService"
 
 type Props = {
     user: UserInfoDto
-    canEditProgram: () => boolean
+    canFirstAssignProgram: boolean
+    canTransferProgram: boolean
     canEditProject: (targetUserId: number) => boolean
     updateUserProgram: (variables: { userId: string; program: string | null }) => Promise<any> | void
     updateUserProject: (variables: { userId: string; project: string | null }) => Promise<any> | void
+    onRequestTransfer: (userId: number, programCode: string) => void
     intl: IntlShape
     navigate: NavigateFunction
     setDrawerOpened: (open: boolean) => void
@@ -28,10 +30,12 @@ type Props = {
 
 export const UserRow = ({
     user,
-    canEditProgram,
+    canFirstAssignProgram,
+    canTransferProgram,
     canEditProject,
     updateUserProgram,
     updateUserProject,
+    onRequestTransfer,
     intl,
     navigate,
     setDrawerOpened,
@@ -135,14 +139,25 @@ export const UserRow = ({
                 </Flex>
             </Table.Td>
             <Table.Td onClick={(e) => e.stopPropagation()}>
-                <ProgramSelectInline
-                    type="button"
-                    value={selectedProgram}
-                    canEdit={canEditProgram()}
-                    locale={intl.locale}
-                    onChange={handleProgramChange}
-                    programsOverride={visiblePrograms}
-                />
+                <Flex direction="column" gap={4} align="flex-start">
+                    <ProgramSelectInline
+                        type="button"
+                        value={selectedProgram}
+                        canEdit={canFirstAssignProgram}
+                        locale={intl.locale}
+                        onChange={handleProgramChange}
+                        programsOverride={visiblePrograms}
+                    />
+                    {canTransferProgram && selectedProgram && (
+                        <Button
+                            variant="light"
+                            size="compact-xs"
+                            onClick={() => onRequestTransfer(user.id, selectedProgram)}
+                        >
+                            <FormattedMessage id="pages.profile.programTransfer" />
+                        </Button>
+                    )}
+                </Flex>
             </Table.Td>
             <Table.Td onClick={(e) => e.stopPropagation()}>
                 <ProjectSelectInline
@@ -153,6 +168,13 @@ export const UserRow = ({
                     onChange={handleProjectChange}
                     projectsOverride={visibleProjects}
                 />
+            </Table.Td>
+            <Table.Td>
+                <Text size="sm">
+                    {lastSeenOf(user)
+                        ? dayjs(lastSeenOf(user)).format("DD MMM YYYY")
+                        : intl.formatMessage({ id: "pages.profile.props.lastSeenNever" })}
+                </Text>
             </Table.Td>
             <Table.Td>
                 <Button

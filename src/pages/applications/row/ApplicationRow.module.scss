@@ -72,6 +72,13 @@
     overflow-wrap: anywhere;
 }
 
+.refuseReason {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: light-dark(#fff7ed, color-mix(in srgb, var(--mantine-color-orange-9) 28%, transparent));
+}
+
 .pauseReason {
     margin-top: 12px;
     line-height: 1.45;

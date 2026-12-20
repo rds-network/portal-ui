@@ -44,6 +44,26 @@ export type MupLetterInfo = {
 
 export const mupLetterOf = (user: unknown): MupLetterInfo => (user as MupLetterInfo | null) ?? {}
 
+/** Последний заход. Поле может прийти раньше обновления сгенерированного клиента. */
+export type LastSeenInfo = {
+    lastSeenAt?: string | null
+}
+
+export const lastSeenOf = (user: unknown): string | null =>
+    (user as LastSeenInfo | null)?.lastSeenAt ?? null
+
+/** Очередь на расторжение — поля могут прийти раньше обновления сгенерированного клиента. */
+export type DissolutionQueueInfo = {
+    dissolutionQueuedAt?: string | null
+    dissolutionQueuedBy?: string | null
+}
+
+export const isAutoDissolution = (queuedBy?: string | null) =>
+    (queuedBy || "").trim().toLowerCase() === "system"
+
+export const dissolutionQueueOf = (user: unknown): DissolutionQueueInfo =>
+    (user as DissolutionQueueInfo | null) ?? {}
+
 const alive = (status: number) => status === 200 || status === 404
 
 const unwrap = <T>(response: { status: number; data: T }): T => {
@@ -104,6 +124,22 @@ export const UserAccountApiService = {
         )
     },
 
+    async enqueueDissolution(id: number, reason?: string | null): Promise<UserInfoDto> {
+        return unwrap(
+            await RequestHttp.post<UserInfoDto>(
+                `/user/account/${id}/dissolution-queue`,
+                { reason: reason?.trim() || null },
+                { validateStatus: alive }
+            )
+        )
+    },
+
+    async dequeueDissolution(id: number): Promise<UserInfoDto> {
+        return unwrap(
+            await RequestHttp.delete<UserInfoDto>(`/user/account/${id}/dissolution-queue`, { validateStatus: alive })
+        )
+    },
+
     async getSecondaryPrograms(id: number): Promise<string[]> {
         return unwrap(
             await RequestHttp.get<string[]>(`/user/account/${id}/secondary-programs`, { validateStatus: alive })
@@ -118,11 +154,42 @@ export const UserAccountApiService = {
         )
     },
 
+    async transferProgram(
+        id: number,
+        body: { toProgramCode: string; reason?: string | null; keepSecondary?: boolean | null }
+    ): Promise<UserInfoDto> {
+        return unwrap(
+            await RequestHttp.post<UserInfoDto>(`/user/account/${id}/program-transfer`, body, {
+                validateStatus: alive,
+            })
+        )
+    },
+
+    async listProgramTransfers(id: number): Promise<ProgramTransferDto[]> {
+        return unwrap(
+            await RequestHttp.get<ProgramTransferDto[]>(`/user/account/${id}/program-transfers`, {
+                validateStatus: alive,
+            })
+        )
+    },
+
     async controlledByMe(): Promise<UserInfoDto[]> {
         return unwrap(
             await RequestHttp.get<UserInfoDto[]>(`/user/account/controlled-by-me`, { validateStatus: alive })
         )
     },
+}
+
+/** История переводов программы — до bump `@rds-network/portal-api-axios`. */
+export type ProgramTransferDto = {
+    id: string
+    accountId: number
+    fromProgramCode?: string | null
+    toProgramCode: string
+    changedBy: string
+    changedAt: string
+    reason?: string | null
+    keepSecondary: boolean
 }
 
 export const resolveUsers = (logins: (string | null | undefined)[]) => {

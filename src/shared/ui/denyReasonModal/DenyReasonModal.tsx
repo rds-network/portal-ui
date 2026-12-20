@@ -1,4 +1,4 @@
-import { Button, Flex, Modal, Textarea } from "@mantine/core"
+import { Button, Flex, Modal, Text, Textarea } from "@mantine/core"
 import { ReactNode, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import classes from "./DenyReasonModal.module.scss"
@@ -35,7 +35,11 @@ export const DenyReasonModal = (props: DenyReasonModalProps) => {
 
     return (
         <Modal centered opened={props.opened} onClose={handleClose} title={props.title}>
-            {props.description}
+            {props.description && (
+                <Text size="sm" c="orange.8">
+                    {props.description}
+                </Text>
+            )}
             <Textarea
                 placeholder={intl.formatMessage({ id: locales.reasonPlaceholder })}
                 value={reason}

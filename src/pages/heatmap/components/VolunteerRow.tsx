@@ -1,20 +1,20 @@
 import { Avatar, Badge, Box, Button, Checkbox, Flex, HoverCard, Text } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
 import { VolunteerHeatMapItem } from "@rds-network/portal-api-axios"
-import { IconBell, IconCheckupList, IconMessage2Exclamation, IconUser, IconUserOff } from "@tabler/icons-react"
+import { IconBell, IconCheckupList, IconUser, IconUserOff } from "@tabler/icons-react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import dayjs, { Dayjs } from "dayjs"
 import React, { useMemo, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useNavigate } from "react-router"
+import { usePrograms } from "src/app/providers/ProgramsProvider"
 import { heatmapReportsPath, rememberHeatmapReturn } from "src/pages/heatmap/lib/openWeekReports"
 import { InboxApiService } from "src/shared/api/InboxApiService"
 import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
-import { getTicketBody } from "src/pages/heatmap/lib/ticket"
-import { TicketGroupTarget } from "src/shared/ui/ticketModal/lib/groupTarget"
-import TicketModal from "src/shared/ui/ticketModal/TicketModal"
+import { secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
+import { weekFullyOnLeave } from "src/shared/utils/leaveWeek"
 import { formatContractEnd, hasActiveAssociatedContract, latestContractEnd } from "src/shared/utils/latestContractEnd"
 import { locales } from "../lib/locales"
 import classes from "./VolunteerReportHeatmap.module.scss"
@@ -35,6 +35,8 @@ interface VolunteerRowProps {
     warningCount?: number
     canManageActions?: boolean
     canOpenReports?: boolean
+    /** Active heatmap program filter — to mark people matched via secondary. */
+    filterProgramCode?: string | null
 }
 
 const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
@@ -48,11 +50,12 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
     warningCount = 0,
     canManageActions = true,
     canOpenReports = true,
+    filterProgramCode = null,
 }) => {
     const intl = useIntl()
     const navigate = useNavigate()
     const queryClient = useQueryClient()
-    const [ticketDrawerOpen, setTicketDrawerOpen] = useState(false)
+    const programs = usePrograms()
 
     // Map weekNumber -> weekInfo
     const weekByNumber = useMemo(() => {
@@ -103,6 +106,22 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
         return ""
     })()
 
+    const secondaryCodes = secondaryProgramCodesOf(volunteer.volunteerInfo)
+    const secondaryLabels = useMemo(
+        () =>
+            secondaryCodes.map((code) => {
+                const program = programs.find((item) => item.code.toUpperCase() === code.toUpperCase())
+                return program ? getLocalizedName(program, intl.locale) : code
+            }),
+        [secondaryCodes, programs, intl.locale]
+    )
+    const primaryCode = volunteer.volunteerInfo.program?.code
+    const matchedViaSecondary =
+        !!filterProgramCode &&
+        filterProgramCode.trim() !== "" &&
+        (!primaryCode || primaryCode.toUpperCase() !== filterProgramCode.toUpperCase()) &&
+        secondaryCodes.some((code) => code.toUpperCase() === filterProgramCode.toUpperCase())
+
     const getVolunteerStatusColor = () => {
         if (volunteer.totalRequired == 0) return "gray"
         if (volunteer.totalWorked!! < volunteer.totalRequired!!) return "red"
@@ -137,7 +156,7 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
         const hasReports = weekData.hoursWorked > 0
         const leaveDays = Number((weekData as { leaveDays?: number }).leaveDays ?? 0)
 
-        if (leaveDays > 0 && weekData.hoursRequired === 0) return "leave"
+        if (weekFullyOnLeave(weekData.weekStart, weekData.weekEnd, leaveDays)) return "leave"
         if (weekData.hoursRequired === 0) return "na"
         if (isCurrentWeek && isCurrentYear && !hasReports) return "waiting"
         if (weekData.hoursWorked === 0) return "noReports"
@@ -177,7 +196,12 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
             week: intl.formatMessage({ id: locales.tooltipWeek }, { num: weekNumber }),
         }
 
-        if (color === "leave") return intl.formatMessage({ id: locales.tooltipLeave }, params)
+        if (color === "leave") {
+            return intl.formatMessage(
+                { id: locales.tooltipLeave },
+                { ...params, hoursRequired: weekData.hoursRequired }
+            )
+        }
         if (color === "na") return intl.formatMessage({ id: locales.tooltipNA }, params)
         if (color === "waiting") return intl.formatMessage({ id: locales.tooltipWaiting }, params)
 
@@ -205,27 +229,8 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
         else navigate(url)
     }
 
-    const ticketBodyHtml = useMemo(() => {
-        return getTicketBody({
-            startDate,
-            required: volunteer.totalRequired ?? 0,
-            worked: volunteer.totalWorked ?? 0,
-        })
-    }, [volunteer.volunteerInfo.fullName, volunteer.totalRequired, volunteer.totalWorked, startDate])
-
     return (
         <div className={classes.volunteerRow}>
-            {canManageActions && (
-                <TicketModal
-                    opened={ticketDrawerOpen}
-                    close={() => setTicketDrawerOpen(false)}
-                    toUser={volunteer.volunteerInfo}
-                    title="Запрос информации по отчётным часам"
-                    body={ticketBodyHtml}
-                    groupTarget={TicketGroupTarget.CURATOR} // по умолчанию назначаем на куратора
-                />
-            )}
-
             <div className={classes.volunteerInfo}>
                 <div className={classes.volunteerHeader}>
                     <Flex align="center" gap="sm" style={{ minWidth: 0 }}>
@@ -295,6 +300,23 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                 </>
                                             )}
                                         </Text>
+                                        {(secondaryLabels.length > 0 || matchedViaSecondary) && (
+                                            <Flex gap={4} wrap="wrap" mt={2} align="center">
+                                                {matchedViaSecondary && (
+                                                    <Badge size="xs" color="teal" variant="filled">
+                                                        <FormattedMessage id={locales.secondaryViaFilter} />
+                                                    </Badge>
+                                                )}
+                                                {secondaryLabels.length > 0 && (
+                                                    <Text size="xs" c="teal">
+                                                        <FormattedMessage
+                                                            id={locales.secondaryPrograms}
+                                                            values={{ programs: secondaryLabels.join(", ") }}
+                                                        />
+                                                    </Text>
+                                                )}
+                                            </Flex>
+                                        )}
                                     </div>
                                 </HoverCard.Target>
 
@@ -309,6 +331,15 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                             <FormattedMessage id={locales.requiredHoursForPeriod} />:{" "}
                                             {volunteer.totalRequired}
                                         </Text>
+
+                                        {secondaryLabels.length > 0 && (
+                                            <Text size="xs" c="teal">
+                                                <FormattedMessage
+                                                    id={locales.secondaryPrograms}
+                                                    values={{ programs: secondaryLabels.join(", ") }}
+                                                />
+                                            </Text>
+                                        )}
 
                                         <Badge size="xs" color={statusColor} variant="light">
                                             {statusText}
@@ -372,14 +403,6 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                 <FormattedMessage id={locales.cancelWarning} />
                                             </Button>
                                         )}
-                                        {canManageActions && (
-                                            <Button
-                                                leftSection={<IconMessage2Exclamation size={16} />}
-                                                onClick={() => setTicketDrawerOpen(true)}
-                                            >
-                                                <FormattedMessage id={locales.ticket} />
-                                            </Button>
-                                        )}
                                     </Flex>
                                 </HoverCard.Dropdown>
                             </HoverCard>
@@ -393,11 +416,23 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
             </div>
 
             <div className={classes.weekSquares}>
-                {weeks.map((week) => (
+                {weeks.map((week) => {
+                    const tone = getSquareColor(week.weekNumber)
+                    const weekData = weekByNumber.get(week.weekNumber)
+                    const hours = weekData?.hoursWorked ?? 0
+                    const mark =
+                        tone === "leave"
+                            ? "О"
+                            : hours > 0
+                              ? Number.isInteger(hours)
+                                  ? String(hours)
+                                  : String(Math.round(hours * 10) / 10)
+                              : ""
+                    return (
                     <HoverCard key={week.weekNumber} position="top" withArrow shadow="md" withinPortal>
                         <HoverCard.Target>
                             <Box
-                                className={`${classes.weekSquare} ${classes[getSquareColor(week.weekNumber)]}`}
+                                className={`${classes.weekSquare} ${classes[tone]}`}
                                 style={{ cursor: canOpenReports ? "pointer" : "default" }}
                                 title={
                                     canOpenReports
@@ -412,7 +447,9 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                     e.stopPropagation()
                                     openWeekReports(week.weekNumber)
                                 }}
-                            />
+                            >
+                                {mark ? <span className={classes.squareMark}>{mark}</span> : null}
+                            </Box>
                         </HoverCard.Target>
 
                         <HoverCard.Dropdown>
@@ -429,7 +466,8 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                             )}
                         </HoverCard.Dropdown>
                     </HoverCard>
-                ))}
+                    )
+                })}
             </div>
         </div>
     )

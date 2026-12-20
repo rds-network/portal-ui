@@ -8,6 +8,7 @@ export const locales = {
 
     notes: "pages.applications.view.notes",
     refuseReason: "pages.applications.view.refuse-reason",
+    refuseReasonInternal: "pages.applications.view.refuse-reason-internal",
 
     name: "pages.applications.view.name",
     patronymic: "pages.applications.view.patronymic",
