@@ -307,12 +307,27 @@ export const UserList = () => {
                 program: selectedProgram === NO_PROGRAM_CODE ? "" : selectedProgram,
                 project,
             }
-            const response = await UserApiService.searchUsers(
+            const pageSize = 1000
+            const firstResponse = await UserApiService.searchUsers(
                 debouncedSearch,
-                { pageNumber: 0, pageSize: 10000, sort: defaultPage.sort },
+                { pageNumber: 0, pageSize, sort: defaultPage.sort },
                 exportFilter
             )
-            const users = response.data.content || []
+            const firstData = firstResponse.data
+            const totalPages = firstData.page?.totalPages ?? 1
+            const users = [...(firstData.content || [])]
+            if (totalPages > 1) {
+                const rest = await Promise.all(
+                    Array.from({ length: totalPages - 1 }, (_, i) =>
+                        UserApiService.searchUsers(
+                            debouncedSearch,
+                            { pageNumber: i + 1, pageSize, sort: defaultPage.sort },
+                            exportFilter
+                        ).then((r) => r.data.content || [])
+                    )
+                )
+                for (const chunk of rest) users.push(...chunk)
+            }
 
             const headers = [
                 intl.formatMessage({ id: locales.exportColFullName }),
@@ -321,7 +336,10 @@ export const UserList = () => {
                 intl.formatMessage({ id: locales.exportColAddress }),
                 intl.formatMessage({ id: locales.exportColEmail }),
             ]
-            const escape = (val: string) => `"${val.replace(/"/g, '""')}"`
+            const escape = (raw: string): string => {
+                const val = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw
+                return `"${val.replace(/"/g, '""')}"`
+            }
             const fmtDate = (d?: string) => (d ? dayjs(d).format("DD.MM.YYYY") : "")
             const csvLines = [
                 headers.map(escape).join(","),
