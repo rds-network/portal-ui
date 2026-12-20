@@ -652,7 +652,9 @@
                 "deactivateOnly": "Deactivate without notification",
                 "deactivateAndDownload": "Deactivate and download notification",
                 "deactivateAndSend": "Deactivate and send notification",
-                "sentSuccess": "Notification sent to MUP"
+                "sentSuccess": "Notification sent to MUP",
+                "pdfError": "Volunteer queued for dissolution, but PDF download failed",
+                "passportMissing": "Passport data is unavailable — please try again"
             },
             "watchlist": "blacklist",
             "curator": "Curator: {programs}",

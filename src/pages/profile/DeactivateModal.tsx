@@ -12,6 +12,7 @@ import { downloadMupApelPdf } from "src/shared/docs/fillMupTemplate"
 import { getCityMupEntry, setCityMupEntry } from "src/shared/cityMupStore"
 import { MUP_OFFICES } from "src/pages/resources/mup/mupOffices"
 import { buildMupLetter } from "./mupLetter"
+import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { getFullAddress } from "src/shared/utils/getFullAddress"
 
@@ -60,7 +61,7 @@ export const DeactivateModal: React.FC<Props> = ({ opened, close, userInfo, onSu
         }
     }
 
-    const { data: draft } = useQuery({
+    const { data: draft, isLoading: draftLoading } = useQuery({
         queryKey: ["mup-draft", userInfo.username, "NON_COMPLIANCE"],
         queryFn: () => MupLetterApiService.draft(userInfo.username, "NON_COMPLIANCE"),
         enabled: opened && !!userInfo.username,
@@ -97,31 +98,45 @@ export const DeactivateModal: React.FC<Props> = ({ opened, close, userInfo, onSu
     const { mutate: enqueueAndDownload, isPending: enqueueingAndDownloading } = useMutation({
         mutationFn: async () => {
             const updated = await UserAccountApiService.enqueueDissolution(userInfo.id)
-            await downloadMupApelPdf({
-                username: userInfo.username,
-                fullName: userInfo.fullName,
-                phone: userInfo.phone,
-                birthDate: userInfo.birthDate,
-                gender: userInfo.gender as string | undefined,
-                postalCode: userInfo.postalCode,
-                city: userInfo.city,
-                address: userInfo.address,
-                passport: draft?.passport,
-            })
-            return updated
+            let pdfError: Error | null = null
+            try {
+                await downloadMupApelPdf({
+                    username: userInfo.username,
+                    fullName: userInfo.fullName,
+                    phone: userInfo.phone,
+                    birthDate: userInfo.birthDate,
+                    gender: userInfo.gender as string | undefined,
+                    postalCode: userInfo.postalCode,
+                    city: userInfo.city,
+                    address: userInfo.address,
+                    passport: draft?.passport,
+                })
+            } catch (e) {
+                pdfError = e as Error
+            }
+            return { updated, pdfError }
         },
-        onSuccess: (updated) => {
+        onSuccess: ({ updated, pdfError }) => {
             persistMupData()
             onSuccess(updated)
             void invalidateAfterAction()
-            notifications.show(
-                SuccessNotification(
-                    <Text size="sm">
-                        <FormattedMessage id="pages.profile.dissolutionQueuedDone" />
-                    </Text>,
-                    null
+            if (pdfError) {
+                notifications.show(
+                    ErrorNotification(
+                        <FormattedMessage id="pages.profile.deactivateModal.pdfError" />,
+                        null
+                    )
                 )
-            )
+            } else {
+                notifications.show(
+                    SuccessNotification(
+                        <Text size="sm">
+                            <FormattedMessage id="pages.profile.dissolutionQueuedDone" />
+                        </Text>,
+                        null
+                    )
+                )
+            }
             close()
         },
     })
@@ -148,19 +163,24 @@ export const DeactivateModal: React.FC<Props> = ({ opened, close, userInfo, onSu
                 reason: "NON_COMPLIANCE",
             })
         },
-        onSuccess: () => {
+        onSuccess: (result) => {
             persistMupData()
             setNotificationSent(true)
+            const messageId = result.deactivated
+                ? "pages.profile.deactivateModal.sentSuccess"
+                : "pages.mup.sentKeepAccess"
             notifications.show(
                 SuccessNotification(
                     <Text size="sm">
-                        <FormattedMessage id="pages.profile.deactivateModal.sentSuccess" />
+                        <FormattedMessage id={messageId} />
                     </Text>,
                     null
                 )
             )
             void queryClient.invalidateQueries({ queryKey: ["getInfo", userInfo.username] })
             void queryClient.invalidateQueries({ queryKey: ["mup-letters"] })
+            void queryClient.invalidateQueries({ queryKey: ["dissolution-queue"] })
+            void queryClient.invalidateQueries({ queryKey: ["report-overdue"] })
         },
     })
 
@@ -211,8 +231,19 @@ export const DeactivateModal: React.FC<Props> = ({ opened, close, userInfo, onSu
                         variant="outline"
                         color="orange"
                         loading={enqueueingAndDownloading}
-                        disabled={!hasMupName || enqueuing || sendingNotification}
-                        onClick={() => enqueueAndDownload()}
+                        disabled={!hasMupName || enqueuing || sendingNotification || draftLoading}
+                        onClick={() => {
+                            if (!draft?.passport) {
+                                notifications.show(
+                                    ErrorNotification(
+                                        <FormattedMessage id="pages.profile.deactivateModal.passportMissing" />,
+                                        null
+                                    )
+                                )
+                                return
+                            }
+                            enqueueAndDownload()
+                        }}
                     >
                         <FormattedMessage id="pages.profile.deactivateModal.deactivateAndDownload" />
                     </Button>

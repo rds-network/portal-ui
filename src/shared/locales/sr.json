@@ -652,7 +652,9 @@
                 "deactivateOnly": "Deaktiviraj bez obaveštenja",
                 "deactivateAndDownload": "Deaktiviraj i preuzmi obaveštenje",
                 "deactivateAndSend": "Deaktiviraj i pošalji obaveštenje",
-                "sentSuccess": "Obaveštenje poslato MUP-u"
+                "sentSuccess": "Obaveštenje poslato MUP-u",
+                "pdfError": "Volonter dodat u red za raskid, ali preuzimanje PDF-a nije uspelo",
+                "passportMissing": "Podaci o pasošu nisu dostupni — pokušajte ponovo"
             },
             "watchlist": "crna lista",
             "curator": "Kustos: {programs}",
