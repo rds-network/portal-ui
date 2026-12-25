@@ -265,7 +265,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 year: Number(filterYear),
                 // OpenAPI 1.50+ — cast until @rds-network/portal-api-axios is bumped
                 contractScope,
-                excludeDissolutionQueued: true,
+                excludeDissolutionQueued: false,
                 // Curators: backend also forces this; send explicitly for roster = primary|secondary
                 includeSecondaryPrograms: isCuratorOnly || undefined,
             } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]).then(

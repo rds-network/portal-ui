@@ -47,6 +47,8 @@ export const locales = {
     contractUntil: "pages.heat-map.contract-until",
     associatedBadge: "pages.heat-map.associated-badge",
     associatedHint: "pages.heat-map.associated-hint",
+    dissolutionQueued: "pages.heat-map.dissolution-queued",
+    dissolutionQueuedAuto: "pages.heat-map.dissolution-queued-auto",
     secondaryPrograms: "pages.heat-map.secondary-programs",
     secondaryViaFilter: "pages.heat-map.secondary-via-filter",
     sortOrder: "pages.heat-map.sort-order",

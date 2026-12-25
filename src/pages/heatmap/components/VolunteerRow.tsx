@@ -11,7 +11,11 @@ import { usePrograms } from "src/app/providers/ProgramsProvider"
 import { heatmapReportsPath, rememberHeatmapReturn } from "src/pages/heatmap/lib/openWeekReports"
 import { InboxApiService } from "src/shared/api/InboxApiService"
 import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
-import { secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
+import {
+    dissolutionQueueOf,
+    isAutoDissolution,
+    secondaryProgramCodesOf,
+} from "src/shared/api/user/UserApiService"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
 import { weekFullyOnLeave } from "src/shared/utils/leaveWeek"
@@ -139,6 +143,9 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
     const statusText = getVolunteerStatusText()
     const contractUntil = formatContractEnd(latestContractEnd(volunteer.volunteerInfo.contracts))
     const isAssociated = hasActiveAssociatedContract(volunteer.volunteerInfo.contracts)
+    const dissolutionQueue = dissolutionQueueOf(volunteer.volunteerInfo)
+    const dissolutionQueued = !!dissolutionQueue.dissolutionQueuedAt
+    const dissolutionAuto = isAutoDissolution(dissolutionQueue.dissolutionQueuedBy)
     const { data: curatorRows = [] } = useQuery({
         queryKey: ["program-curators"],
         queryFn: () => ProgramCuratorApiService.list(),
@@ -277,6 +284,17 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                 <FormattedMessage id={locales.associatedHint} />
                                             </Text>
                                         )}
+                                        {dissolutionQueued && (
+                                            <Text size="xs" c={dissolutionAuto ? "blue" : "orange"}>
+                                                <FormattedMessage
+                                                    id={
+                                                        dissolutionAuto
+                                                            ? locales.dissolutionQueuedAuto
+                                                            : locales.dissolutionQueued
+                                                    }
+                                                />
+                                            </Text>
+                                        )}
                                         {warningCount > 0 && (
                                             <Text size="xs" c={warningCount >= 3 ? "red" : "orange"}>
                                                 <FormattedMessage id={locales.warnings} values={{ count: warningCount }} />
@@ -339,6 +357,22 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                     values={{ programs: secondaryLabels.join(", ") }}
                                                 />
                                             </Text>
+                                        )}
+
+                                        {dissolutionQueued && (
+                                            <Badge
+                                                size="xs"
+                                                color={dissolutionAuto ? "blue" : "orange"}
+                                                variant="light"
+                                            >
+                                                <FormattedMessage
+                                                    id={
+                                                        dissolutionAuto
+                                                            ? locales.dissolutionQueuedAuto
+                                                            : locales.dissolutionQueued
+                                                    }
+                                                />
+                                            </Badge>
                                         )}
 
                                         <Badge size="xs" color={statusColor} variant="light">
