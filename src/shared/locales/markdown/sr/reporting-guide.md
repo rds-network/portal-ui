@@ -80,6 +80,13 @@ Navedite link do rezultata ako je objavljen online:
 - kod — GitHub
 - vizuelni materijali — Canva, Figma, Google Drive
 
+**❗ Projekat „Vodiči“ — samo link do materijala na russian.rs.** Pišite gde želite, ali se računa samo ono što je uneto u karticu materijala u bek-ofisu:
+
+- objavljen vodič — običan link, npr. `https://russian.rs/guides/…`
+- vodič u radu — privremeni link do nacrta iz kartice materijala
+- linkovi do files.russian.rs, Google Docs i drugih fajlova se ne prihvataju
+- rad bez materijala (koordinacija, prijem izveštaja) — ostavite polje prazno i detaljno opišite šta ste uradili
+
 ### 📌 Blok — Broj sati
 
 Navedite koliko vremena ste stvarno potrošili na izvršavanje zadatka.

@@ -4,6 +4,8 @@ export const locales = {
     taskDescription: "pages.edit-report.task-description",
     taskDescriptionDescription: "pages.edit-report.task-description-description",
     result: "pages.edit-report.task-result",
+    resultMaterialDescription: "pages.edit-report.task-result-material-description",
+    resultMaterialOnly: "pages.edit-report.task-result-material-only",
     resultDescription: "pages.edit-report.task-result-description",
     timeSpent: "pages.edit-report.task-time-spent",
     timeSpentDescription: "pages.edit-report.task-time-spent-description",

@@ -39,6 +39,7 @@ import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilter"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
+import { GUIDES_PROJECT } from "src/shared/report/material"
 import { getReportStatusColor, ReportStatus } from "src/shared/report/status"
 import { getSpentTimeFromTasks } from "src/shared/report/timeSpent"
 import { EmailDrawer } from "src/shared/ui/emailModal/EmailDrawer"
@@ -444,6 +445,7 @@ export const ReportPage = () => {
                             users={users}
                             key={task.id}
                             highlightMine={multiCustomer && isMyTask(task.customer)}
+                            showMaterial={report.project === GUIDES_PROJECT}
                             mineLabel={intl.formatMessage({ id: locales.myTask })}
                         />
                     ))}

@@ -15,6 +15,7 @@ import { ImagePreview } from "src/shared/ui/imagePreview/ImagePreview"
 import { LinkifiedText } from "src/shared/ui/linkifiedText/LinkifiedText"
 import { TextPropertyBox } from "src/shared/ui/propertyBox/TextPropertyBox"
 import { locales } from "./constants"
+import { MaterialStatusBox } from "./MaterialStatusBox"
 import classes from "./TaskCard.module.scss"
 
 interface TaskCardProps {
@@ -22,9 +23,11 @@ interface TaskCardProps {
     users: Record<string, UserInfoDto>
     highlightMine?: boolean
     mineLabel?: string
+    /** Отчёт по проекту «Гайды»: показать этап и сроки материала. */
+    showMaterial?: boolean
 }
 
-export const TaskCard = ({ task, users, highlightMine, mineLabel }: TaskCardProps) => {
+export const TaskCard = ({ task, users, highlightMine, mineLabel, showMaterial }: TaskCardProps) => {
     const intl = useIntl()
     const hasSerbianTranslation = hasTaskTranslation(task)
     const defaultName = getTaskDisplayName(task, false)
@@ -99,6 +102,7 @@ export const TaskCard = ({ task, users, highlightMine, mineLabel }: TaskCardProp
                     className={classes.taskResult}
                 />
             )}
+            {showMaterial && <MaterialStatusBox link={task.result} taskDate={task.date} />}
             {task.files?.length !== 0 && (
                 <>
                     <Flex direction="column" gap={4}>
