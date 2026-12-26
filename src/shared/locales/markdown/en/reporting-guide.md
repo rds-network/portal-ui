@@ -80,6 +80,13 @@ Specify a link to the result if it is posted online:
 - code — GitHub
 - visual materials — Canva, Figma, Google Drive
 
+**❗ Guides project — only a link to a material on russian.rs.** Write wherever you like, but only what is in the material card in the back office counts:
+
+- published guide — its regular link, e.g. `https://russian.rs/guides/…`
+- guide still in progress — the temporary draft link from the material card
+- links to files.russian.rs, Google Docs and other files are not accepted
+- work without a material (coordination, report review) — leave the field empty and describe what you did in detail
+
 ### 📌 Block — Number of Hours
 
 Specify how much time you actually spent on completing the task.

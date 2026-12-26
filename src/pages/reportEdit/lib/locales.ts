@@ -1,4 +1,6 @@
 export const locales = {
+    materialTitle: "pages.edit-report.material-title",
+    materialDescription: "pages.edit-report.material-description",
     title: "pages.edit-report.title",
     titleEdit: "pages.edit-report.title-edit",
     description: "pages.edit-report.description",

@@ -6,6 +6,7 @@ import {
     IconArrowLeft,
     IconCircleCheck,
     IconChevronRight,
+    IconLink,
     IconNotes,
     IconDeviceFloppy,
     IconPlus,
@@ -29,6 +30,7 @@ import { setDocumentTitleByLocale, setDocumentTitleByString } from "src/shared/h
 import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilter"
 import { useReportDraft } from "src/shared/hooks/useReportDraft"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
+import { GUIDES_PROJECT } from "src/shared/report/material"
 import { ReportStatus } from "src/shared/report/status"
 import { allTasksInOneWeek } from "src/shared/report/tasks"
 import { ConfirmActionModal } from "src/shared/ui/confirmActionModal/ConfirmActionModal"
@@ -152,6 +154,10 @@ export const EditReport = () => {
     const profileProgram = currentUser?.program?.code ?? null
     const programWillSync =
         editMode && !canAssign && currentUser?.username === report.user && (report.program ?? null) !== profileProgram
+
+    // Бэкенд проверяет ссылки по тому же проекту, с которым сохранит отчёт
+    const isOwnReport = !editMode || (!canAssign && currentUser?.username === report.user)
+    const materialOnly = (isOwnReport ? currentUser?.project?.code : projectCode) === GUIDES_PROJECT
 
     const addAssignment = (title: string) => {
         setTasks((current) => {
@@ -300,6 +306,16 @@ export const EditReport = () => {
                     <FormattedMessage id={locales.controlDescription} values={{ name: controllerName }} />
                 </Alert>
             )}
+            {materialOnly && (
+                <Alert
+                    mb="md"
+                    color="blue"
+                    icon={<IconLink size={18} />}
+                    title={<FormattedMessage id={locales.materialTitle} />}
+                >
+                    <FormattedMessage id={locales.materialDescription} />
+                </Alert>
+            )}
             <div className={classes.workspace}>
                 <div className={classes.taskContainer}>
                     <Flex direction="column" rowGap={24}>
@@ -336,6 +352,7 @@ export const EditReport = () => {
                                         index={index}
                                         deletable={tasks.length > 1}
                                         editMode={editMode}
+                                        materialOnly={materialOnly}
                                         lockedCustomer={controllerLogin}
                                         lockedCustomerName={controllerName}
                                         onChange={handleTaskChange}

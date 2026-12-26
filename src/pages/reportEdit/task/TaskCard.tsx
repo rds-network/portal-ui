@@ -19,6 +19,7 @@ import dayjs from "dayjs"
 import { createRef, forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { locales } from "src/pages/reportEdit/task/lib/locales"
+import { isMaterialLink } from "src/shared/report/material"
 import {
     getTaskDisplayDescription,
     getTaskDisplayName,
@@ -37,6 +38,8 @@ interface TaskCardProps {
     /** Логин принудительного контролёра: заказчик зафиксирован и менять его нельзя. */
     lockedCustomer?: string | null
     lockedCustomerName?: string
+    /** Проект «Гайды»: результатом считается только материал на russian.rs. */
+    materialOnly?: boolean
     onChange: (id: string, updatedTask: TaskDto) => void
     onDelete: (id: string) => void
 }
@@ -65,6 +68,9 @@ export const TaskCard = forwardRef<TaskCardInterface, TaskCardProps>((props, ref
         result: z
             .string()
             .url(intl.formatMessage({ id: locales.invalidUrl }))
+            .refine((link) => !props.materialOnly || isMaterialLink(link), {
+                message: intl.formatMessage({ id: locales.resultMaterialOnly }),
+            })
             .optional()
             .or(z.literal("")),
         timeSpent: z.number(requiredMessage).min(1),
@@ -248,7 +254,11 @@ export const TaskCard = forwardRef<TaskCardInterface, TaskCardProps>((props, ref
                 key={form.key("result")}
                 {...form.getInputProps("result")}
                 label={<FormattedMessage id={locales.result} />}
-                description={<FormattedMessage id={locales.resultDescription} />}
+                description={
+                    <FormattedMessage
+                        id={props.materialOnly ? locales.resultMaterialDescription : locales.resultDescription}
+                    />
+                }
                 leftSection={<IconLink size={18} />}
             />
             {props.lockedCustomer ? (
