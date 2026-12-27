@@ -2,7 +2,7 @@ import { ReportDto, ReportFilter, UserInfoDto } from "@rds-network/portal-api-ax
 import dayjs from "dayjs"
 import { ReportApiService } from "src/shared/api/ReportApiService"
 import { UserApiService } from "src/shared/api/user/UserApiService"
-import { fetchMaterialStatus, isMaterialLink, MaterialStatus } from "src/shared/report/material"
+import { fetchMaterialStatus, isReadableMaterialLink, MaterialStatus } from "src/shared/report/material"
 
 const PAGE_SIZE = 300
 const PARALLEL = 5
@@ -72,7 +72,7 @@ export async function exportReports(
         logins.size
             ? UserApiService.resolveUsers([...logins]).then((r) => r.data)
             : Promise.resolve([] as UserInfoDto[]),
-        loadMaterials(tasks.map((task) => task.result ?? "").filter(isMaterialLink)),
+        loadMaterials(tasks.map((task) => task.result ?? "").filter(isReadableMaterialLink)),
     ])
     const fullName = new Map(users.map((user) => [user.username, user.fullName]))
     const person = (login?: string | null) => (login ? fullName.get(login) || login : "")

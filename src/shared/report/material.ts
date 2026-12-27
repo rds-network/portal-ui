@@ -6,6 +6,10 @@ const MATERIAL_LINK = /^https?:\/\/(www\.)?russian\.rs\/(guides|blog|laws)\/[^/?
 /** Ссылка на материал или работу над ним (?work=…), внесённые в систему russian.rs, а не на файл в облаке. */
 export const isMaterialLink = (link: string): boolean => MATERIAL_LINK.test(link.trim())
 
+/** То же и для прежнего адреса new.russian.rs: в новых отчётах он не принимается, но в сданных раньше статус показываем. */
+export const isReadableMaterialLink = (link: string): boolean =>
+    isMaterialLink(link.trim().replace(/^(https?:\/\/)new\./i, "$1"))
+
 export type MaterialStatus =
     | { found: false; reason: "bad_link" | "closed" | "deleted" | "error" }
     | {
