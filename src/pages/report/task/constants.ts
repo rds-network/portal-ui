@@ -12,6 +12,7 @@ export const locales = {
     materialStale: "pages.report.material.stale",
     materialDays: "pages.report.material.days",
     materialDaysAtLeast: "pages.report.material.days-at-least",
+    materialWork: "pages.report.material.work",
     materialOffice: "pages.report.material.office",
     materialUpdated: "pages.report.material.updated",
     materialPublished: "pages.report.material.published",

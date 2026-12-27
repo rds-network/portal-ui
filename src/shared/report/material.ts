@@ -22,6 +22,8 @@ export type MaterialStatus =
           published: string | null
           chars: number
           due: string | null
+          /** Кто работал за последние 45 дней: роль и объём, без имён */
+          work?: { day: string; role: string; written: number; fixed: number }[]
       }
 
 export const fetchMaterialStatus = async (link: string): Promise<MaterialStatus> => {
