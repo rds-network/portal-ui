@@ -84,7 +84,8 @@ Navedite link do rezultata ako je objavljen online:
 
 - objavljen vodič — običan link, npr. `https://russian.rs/guides/…`
 - vodič u radu — privremeni link do nacrta iz kartice materijala
-- linkovi do files.russian.rs, Google Docs i drugih fajlova se ne prihvataju
+- mišljenje urednika, tabela, fotografija ili drugi fajl uz vodič — odeljak „Работа“ u kartici materijala: dodajte zapis i pritisnite „Ссылка для отчёта“. Tabela se dodaje jednom, link ostaje isti
+- direktni linkovi do files.russian.rs, Google Docs i drugih fajlova se ne prihvataju
 - rad bez materijala (koordinacija, prijem izveštaja) — ostavite polje prazno i detaljno opišite šta ste uradili
 
 ### 📌 Blok — Broj sati

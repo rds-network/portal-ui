@@ -3,7 +3,7 @@ export const GUIDES_PROJECT = "GUIDEBOOK"
 
 const MATERIAL_LINK = /^https?:\/\/(www\.)?russian\.rs\/(guides|blog|laws)\/[^/?#\s]+\/?([?#]\S*)?$/i
 
-/** Ссылка на материал, внесённый в систему russian.rs, а не на файл в облаке. */
+/** Ссылка на материал или работу над ним (?work=…), внесённые в систему russian.rs, а не на файл в облаке. */
 export const isMaterialLink = (link: string): boolean => MATERIAL_LINK.test(link.trim())
 
 export type MaterialStatus =
@@ -22,6 +22,20 @@ export type MaterialStatus =
           published: string | null
           chars: number
           due: string | null
+          /** Кто работал за последние 45 дней: роль и объём, без имён */
+          work?: { day: string; role: string; written: number; fixed: number }[]
+          /** Ссылка вела на заключение редактора или файл из карточки материала */
+          item?: {
+              kind: "review" | "file"
+              title: string
+              link: string
+              author: string
+              verdict: string
+              day: string
+              items: number
+              done: number
+              words: number
+          }
       }
 
 export const fetchMaterialStatus = async (link: string): Promise<MaterialStatus> => {
