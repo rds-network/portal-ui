@@ -3,7 +3,7 @@ import { IconAlertTriangle } from "@tabler/icons-react"
 import { useQuery } from "@tanstack/react-query"
 import dayjs from "dayjs"
 import { FormattedMessage } from "react-intl"
-import { fetchMaterialStatus, isMaterialLink, materialOfficeLink } from "src/shared/report/material"
+import { fetchMaterialStatus, isReadableMaterialLink, materialOfficeLink } from "src/shared/report/material"
 import { locales } from "./constants"
 
 const DATE = "DD MMM YYYY"
@@ -24,7 +24,7 @@ const Warning = ({ id }: { id: string }) => (
 
 /** Этап и сроки материала с russian.rs — чтобы принимающий видел, что с гайдом сейчас, не уходя с отчёта. */
 export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; taskDate: string }) => {
-    const valid = !!link && isMaterialLink(link)
+    const valid = !!link && isReadableMaterialLink(link)
     const { data, isLoading, isError } = useQuery({
         queryKey: ["material-status", link],
         queryFn: () => fetchMaterialStatus(link!),
