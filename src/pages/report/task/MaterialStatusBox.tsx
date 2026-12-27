@@ -41,6 +41,9 @@ export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; ta
         return <Warning id={data.reason === "deleted" ? locales.materialDeleted : locales.materialClosed} />
 
     const overdue = !!data.due && data.status !== "Опубликовано" && dayjs(data.due).isBefore(dayjs(), "day")
+    // Работа за неделю до даты задачи и позже: редактора видно по исправленным словам
+    const from = dayjs(taskDate).subtract(7, "day")
+    const work = (data.work ?? []).filter((row) => !dayjs(row.day).isBefore(from, "day"))
     const facts = [
         { id: locales.materialUpdated, value: data.updated },
         { id: locales.materialPublished, value: data.published },
@@ -76,6 +79,23 @@ export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; ta
                     </Text>
                 ))}
             </Flex>
+            {work.length > 0 && (
+                <Flex direction="column" gap={2}>
+                    {work.map((row) => (
+                        <Text key={row.day + row.role} size="sm">
+                            <FormattedMessage
+                                id={locales.materialWork}
+                                values={{
+                                    date: dayjs(row.day).format(DATE),
+                                    role: row.role,
+                                    written: row.written,
+                                    fixed: row.fixed,
+                                }}
+                            />
+                        </Text>
+                    ))}
+                </Flex>
+            )}
             {data.chars === 0 && <Warning id={locales.materialEmpty} />}
             {data.chars > 0 && !!data.updated && dayjs(data.updated).isBefore(taskDate, "day") && (
                 <Warning id={locales.materialStale} />

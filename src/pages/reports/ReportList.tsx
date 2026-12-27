@@ -32,6 +32,7 @@ import {
 import { locales } from "./lib/locales"
 import { allowedRoles } from "./lib/roles"
 import { heatmapReturnPath } from "src/pages/heatmap/lib/openWeekReports"
+import { ReportTools } from "./ReportTools"
 import { WeekDigest } from "./WeekDigest"
 import classes from "./ReportList.module.scss"
 
@@ -588,6 +589,15 @@ export const ReportList = () => {
                         </Flex>
                     </Flex>
                 )}
+                <ReportTools
+                    filter={{
+                        ...filter,
+                        program: selectedProgram === NO_PROGRAM_CODE ? "" : selectedProgram,
+                        project: selectedProject === NO_PROJECT_CODE ? "" : selectedProject,
+                    }}
+                    programs={programs}
+                    projects={projects}
+                />
                 {weekSelected && digestReports.length > 0 && (
                     <WeekDigest
                         reports={digestReports}
