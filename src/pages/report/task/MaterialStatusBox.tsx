@@ -44,6 +44,7 @@ export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; ta
     // Работа за неделю до даты задачи и позже: редактора видно по исправленным словам
     const from = dayjs(taskDate).subtract(7, "day")
     const work = (data.work ?? []).filter((row) => !dayjs(row.day).isBefore(from, "day"))
+    const { item } = data
     const facts = [
         { id: locales.materialUpdated, value: data.updated },
         { id: locales.materialPublished, value: data.published },
@@ -52,6 +53,36 @@ export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; ta
 
     return (
         <Flex direction="column" gap="xs">
+            {item && (
+                <Flex direction="column" gap={2}>
+                    <Text size="sm" fw={600}>
+                        <FormattedMessage
+                            id={item.kind === "file" ? locales.materialFile : locales.materialReview}
+                            values={{ verdict: item.verdict }}
+                        />
+                        {item.kind === "file" && (
+                            <>
+                                {": "}
+                                <Anchor href={item.link} target="_blank" rel="noopener noreferrer" size="sm">
+                                    {item.title}
+                                </Anchor>
+                            </>
+                        )}
+                    </Text>
+                    <Text size="sm" c="dimmed">
+                        <FormattedMessage
+                            id={item.kind === "file" ? locales.materialFileFacts : locales.materialReviewFacts}
+                            values={{
+                                author: item.author,
+                                date: dayjs(item.day).format(DATE),
+                                words: item.words,
+                                items: item.items,
+                                done: item.done,
+                            }}
+                        />
+                    </Text>
+                </Flex>
+            )}
             <Flex gap="sm" align="center" wrap="wrap">
                 <Badge
                     color={statusColor(data.status, data.status_days)}
@@ -96,8 +127,9 @@ export const MaterialStatusBox = ({ link, taskDate }: { link?: string | null; ta
                     ))}
                 </Flex>
             )}
-            {data.chars === 0 && <Warning id={locales.materialEmpty} />}
-            {data.chars > 0 && !!data.updated && dayjs(data.updated).isBefore(taskDate, "day") && (
+            {/* Заключение и таблица — работа помимо текста: сам текст мог и не меняться */}
+            {!item && data.chars === 0 && <Warning id={locales.materialEmpty} />}
+            {!item && data.chars > 0 && !!data.updated && dayjs(data.updated).isBefore(taskDate, "day") && (
                 <Warning id={locales.materialStale} />
             )}
         </Flex>

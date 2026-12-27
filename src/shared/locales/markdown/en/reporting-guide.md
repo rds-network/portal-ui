@@ -84,7 +84,8 @@ Specify a link to the result if it is posted online:
 
 - published guide — its regular link, e.g. `https://russian.rs/guides/…`
 - guide still in progress — the temporary draft link from the material card
-- links to files.russian.rs, Google Docs and other files are not accepted
+- editor review, spreadsheet, photo or another file for a guide — the “Работа” section of the material card: add a record and press “Ссылка для отчёта”. Add a spreadsheet once, the link stays the same
+- direct links to files.russian.rs, Google Docs and other files are not accepted
 - work without a material (coordination, report review) — leave the field empty and describe what you did in detail
 
 ### 📌 Block — Number of Hours

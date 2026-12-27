@@ -16,7 +16,7 @@ type Names = {
 const HEADERS = [
     "Дата сдачи", "Неделя", "Статус отчёта", "Волонтёр", "Программа", "Проект", "Дата работы", "Задача", "Описание", "Часы",
     "Результат", "Файлов", "Заказчик", "Модератор", "Замечания", "Статус материала", "Дней в статусе", "Срок задания", "Материал изменён",
-    "Отчёт", "ID отчёта",
+    "Вид работы", "Отчёт", "ID отчёта",
 ] // prettier-ignore
 
 /** Ячейка CSV. Апостроф не даёт Excel принять текст волонтёра за формулу. */
@@ -89,6 +89,7 @@ export async function exportReports(
                     names.program(report.program), names.project(report.project), task.date, task.name, task.description,
                     String(Math.round((task.timeSpent / 60) * 10) / 10).replace(".", ","), task.result, task.files?.length ?? 0,
                     person(task.customer), person(report.moderator), notes, found?.status, found?.status_days, found?.due, found?.updated,
+                    found?.item ? (found.item.kind === "file" ? `Файл: ${found.item.title}` : `Заключение редактора, слов: ${found.item.words}`) : "",
                     `${window.location.origin}/report/${report.id}`, report.id,
                 ] // prettier-ignore
                     .map(cell)
