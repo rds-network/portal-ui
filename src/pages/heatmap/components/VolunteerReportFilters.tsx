@@ -9,6 +9,7 @@ import { locales } from "../lib/locales"
 import classes from "./VolunteerReportFilters.module.scss"
 
 export type HeatmapContractScope = "ACTIVE_TODAY" | "YEAR_OVERLAP"
+export type HeatmapQueueFilter = "ALL" | "ONLY" | "HIDE"
 export type HeatmapSortOrder = "MULTI_FIRST" | "HOURS_GAP"
 
 interface VolunteerReportFiltersProps {
@@ -22,6 +23,8 @@ interface VolunteerReportFiltersProps {
     onYearChange: (value: string) => void
     contractScope: HeatmapContractScope
     onContractScopeChange: (value: HeatmapContractScope) => void
+    queueFilter: HeatmapQueueFilter
+    onQueueFilterChange: (value: HeatmapQueueFilter) => void
     sortOrder: HeatmapSortOrder
     onSortOrderChange: (value: HeatmapSortOrder) => void
     onReset: () => void
@@ -42,6 +45,8 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
     onYearChange,
     contractScope,
     onContractScopeChange,
+    queueFilter,
+    onQueueFilterChange,
     sortOrder,
     onSortOrderChange,
     onReset,
@@ -57,6 +62,7 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
         selectedProject ||
         year !== dayjs().year().toString() ||
         contractScope !== "ACTIVE_TODAY" ||
+        queueFilter !== "ALL" ||
         sortOrder !== "MULTI_FIRST"
     const MIN_YEAR = 2024
 
@@ -139,6 +145,22 @@ export const VolunteerReportFilters: React.FC<VolunteerReportFiltersProps> = ({
                                     value: "YEAR_OVERLAP",
                                     label: intl.formatMessage({ id: locales.contractScopeYear }),
                                 },
+                            ]}
+                            allowDeselect={false}
+                            className={classes.yearSelect}
+                        />
+                    </Box>
+                    <Box className={classes.filterItem}>
+                        <Select
+                            label={intl.formatMessage({ id: locales.queueFilter })}
+                            value={queueFilter}
+                            onChange={(value) =>
+                                onQueueFilterChange(value === "ONLY" || value === "HIDE" ? value : "ALL")
+                            }
+                            data={[
+                                { value: "ALL", label: intl.formatMessage({ id: locales.queueFilterAll }) },
+                                { value: "ONLY", label: intl.formatMessage({ id: locales.queueFilterOnly }) },
+                                { value: "HIDE", label: intl.formatMessage({ id: locales.queueFilterHide }) },
                             ]}
                             allowDeselect={false}
                             className={classes.yearSelect}

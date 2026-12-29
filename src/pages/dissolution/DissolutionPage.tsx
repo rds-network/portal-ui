@@ -70,6 +70,8 @@ export const DissolutionPage: React.FC = () => {
             queryClient.invalidateQueries({ queryKey: ["dissolution-queue"] })
             queryClient.invalidateQueries({ queryKey: ["report-overdue-deactivated"] })
             queryClient.invalidateQueries({ queryKey: ["report-overdue"] })
+            // Карта не перезапрашивается при открытии, поэтому убираем её из кеша.
+            queryClient.removeQueries({ queryKey: ["volunteerReports"] })
         },
     })
 
@@ -193,6 +195,11 @@ export const DissolutionPage: React.FC = () => {
                                 item={item}
                                 dequeueing={dequeueing}
                                 onProfile={() => openProfile(item.username)}
+                                onHeatmap={() =>
+                                    navigate(
+                                        `/volunteers/heatmap?contractScope=YEAR_OVERLAP&search=${encodeURIComponent(item.username)}`
+                                    )
+                                }
                                 onMup={() => openMupLetter(item)}
                                 onDequeue={() => dequeue(item.accountId)}
                             />
@@ -248,9 +255,10 @@ const QueueRow: React.FC<{
     item: DissolutionQueueDto
     dequeueing: boolean
     onProfile: () => void
+    onHeatmap: () => void
     onMup: () => void
     onDequeue: () => void
-}> = ({ item, dequeueing, onProfile, onMup, onDequeue }) => {
+}> = ({ item, dequeueing, onProfile, onHeatmap, onMup, onDequeue }) => {
     const auto = isAutoDissolution(item.dissolutionQueuedBy)
     return (
     <div className={`${classes.row} ${auto ? classes.rowAuto : classes.rowManual}`}>
@@ -302,6 +310,11 @@ const QueueRow: React.FC<{
                 <Button size="compact-xs" variant="light" onClick={onProfile}>
                     <FormattedMessage id="pages.dissolution.openProfile" />
                 </Button>
+                {item.active && (
+                    <Button size="compact-xs" variant="light" onClick={onHeatmap}>
+                        <FormattedMessage id="pages.dissolution.openHeatmap" />
+                    </Button>
+                )}
                 <Button size="compact-xs" variant="outline" onClick={onMup}>
                     <FormattedMessage id="pages.dissolution.mupLetter" />
                 </Button>
