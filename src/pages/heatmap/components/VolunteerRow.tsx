@@ -11,7 +11,7 @@ import { usePrograms } from "src/app/providers/ProgramsProvider"
 import { heatmapReportsPath, rememberHeatmapReturn } from "src/pages/heatmap/lib/openWeekReports"
 import { InboxApiService } from "src/shared/api/InboxApiService"
 import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
-import { secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
+import { dissolutionQueueOf, secondaryProgramCodesOf } from "src/shared/api/user/UserApiService"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { getLocalizedName } from "src/shared/utils/getLocalName"
 import { weekFullyOnLeave } from "src/shared/utils/leaveWeek"
@@ -132,6 +132,7 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
         if (volunteer.totalRequired == 0) return "N/A"
         const hoursDiff = volunteer.totalRequired!! - volunteer.totalWorked!!
         if (hoursDiff > 0) return intl.formatMessage({ id: locales.statusMissedWeeks }, { count: hoursDiff })
+        if (hoursDiff < 0) return intl.formatMessage({ id: locales.overtime }, { count: -hoursDiff })
         return intl.formatMessage({ id: locales.statusAllOk })
     }
 
@@ -165,6 +166,10 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
 
         return "fullReports"
     }
+
+    const queuedAt = dissolutionQueueOf(volunteer.volunteerInfo).dissolutionQueuedAt
+    // Прошедшие недели без принятого отчёта: без отпуска и без текущей недели.
+    const missedWeeks = volunteer.weeks.filter((week) => getSquareColor(week.week) === "noReports")
 
     const getSquareTooltip = (weekNumber: number) => {
         const weekData = weekByNumber.get(weekNumber)
@@ -277,6 +282,22 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                                 <FormattedMessage id={locales.associatedHint} />
                                             </Text>
                                         )}
+                                        {queuedAt && (
+                                            <Text size="xs" c="red" fw={500}>
+                                                <FormattedMessage
+                                                    id={locales.queued}
+                                                    values={{ date: dayjs(queuedAt).format("DD.MM.YYYY") }}
+                                                />
+                                            </Text>
+                                        )}
+                                        {missedWeeks.length > 0 && (
+                                            <Text size="xs" c="orange">
+                                                <FormattedMessage
+                                                    id={locales.missedWeeks}
+                                                    values={{ count: missedWeeks.length }}
+                                                />
+                                            </Text>
+                                        )}
                                         {warningCount > 0 && (
                                             <Text size="xs" c={warningCount >= 3 ? "red" : "orange"}>
                                                 <FormattedMessage id={locales.warnings} values={{ count: warningCount }} />
@@ -344,6 +365,36 @@ const VolunteerRowComponent: React.FC<VolunteerRowProps> = ({
                                         <Badge size="xs" color={statusColor} variant="light">
                                             {statusText}
                                         </Badge>
+
+                                        {missedWeeks.length > 0 && (
+                                            <Box maw={320}>
+                                                <Text size="xs" fw={500} mb={4}>
+                                                    <FormattedMessage
+                                                        id={locales.missedWeeks}
+                                                        values={{ count: missedWeeks.length }}
+                                                    />
+                                                </Text>
+                                                <Flex
+                                                    gap={4}
+                                                    wrap="wrap"
+                                                    style={{ maxHeight: 160, overflowY: "auto" }}
+                                                >
+                                                    {missedWeeks.map((week) => (
+                                                        <Button
+                                                            key={week.week}
+                                                            size="compact-xs"
+                                                            variant="light"
+                                                            color="red"
+                                                            disabled={!canOpenReports}
+                                                            onClick={() => openWeekReports(week.week, true)}
+                                                        >
+                                                            {dayjs(week.weekStart).format("DD.MM")}–
+                                                            {dayjs(week.weekEnd).format("DD.MM")}
+                                                        </Button>
+                                                    ))}
+                                                </Flex>
+                                            </Box>
+                                        )}
 
                                         <Flex gap="xs">
                                             <Button

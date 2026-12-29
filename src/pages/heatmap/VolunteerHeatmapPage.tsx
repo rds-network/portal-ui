@@ -17,6 +17,7 @@ import { InboxNotifyModal } from "src/shared/ui/inbox/InboxNotifyModal"
 import { EmailDrawer } from "src/shared/ui/emailModal/EmailDrawer"
 import {
     HeatmapContractScope,
+    HeatmapQueueFilter,
     HeatmapSortOrder,
     VolunteerReportFilters,
 } from "./components/VolunteerReportFilters"
@@ -35,6 +36,7 @@ type SavedHeatmapFilter = {
     project?: string | null
     year?: string
     contractScope?: HeatmapContractScope
+    queueFilter?: HeatmapQueueFilter
     page?: string
     pageSize?: string
 }
@@ -106,6 +108,11 @@ export const VolunteerHeatmapPage: React.FC = () => {
         if (fromUrl === "YEAR_OVERLAP" || fromUrl === "ACTIVE_TODAY") return fromUrl
         if (savedFilters?.contractScope === "YEAR_OVERLAP") return "YEAR_OVERLAP"
         return "ACTIVE_TODAY"
+    })
+    // Очередь на расторжение видна по умолчанию: договор у этих людей ещё действует.
+    const [queueFilter, setQueueFilter] = useState<HeatmapQueueFilter>(() => {
+        const value = searchParams.get("queue") || savedFilters?.queueFilter
+        return value === "ONLY" || value === "HIDE" ? value : "ALL"
     })
     const [sortOrder, setSortOrder] = useState<HeatmapSortOrder>(() => {
         const fromUrl = searchParams.get("sort")
@@ -209,6 +216,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         if (selectedProject) params.set("project", selectedProject)
         if (filterYear) params.set("year", filterYear)
         if (contractScope !== "ACTIVE_TODAY") params.set("contractScope", contractScope)
+        if (queueFilter !== "ALL") params.set("queue", queueFilter)
         if (sortOrder !== "MULTI_FIRST") params.set("sort", sortOrder)
         if (pageRequest.pageNumber > 0) {
             params.set("page", String(pageRequest.pageNumber + 1))
@@ -223,6 +231,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 project: selectedProject,
                 year: filterYear,
                 contractScope,
+                queueFilter,
                 page: params.get("page") || "1",
                 pageSize: String(pageRequest.pageSize),
             })
@@ -235,6 +244,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         selectedProject,
         filterYear,
         contractScope,
+        queueFilter,
         sortOrder,
         pageRequest.pageNumber,
         pageRequest.pageSize,
@@ -255,6 +265,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
             selectedProject,
             filterYear,
             contractScope,
+            queueFilter,
             isCuratorOnly,
         ],
         enabled: heatmapReady,
@@ -265,7 +276,8 @@ export const VolunteerHeatmapPage: React.FC = () => {
                 year: Number(filterYear),
                 // OpenAPI 1.50+ — cast until @rds-network/portal-api-axios is bumped
                 contractScope,
-                excludeDissolutionQueued: true,
+                excludeDissolutionQueued: queueFilter === "HIDE",
+                onlyDissolutionQueued: queueFilter === "ONLY" || undefined,
                 // Curators: backend also forces this; send explicitly for roster = primary|secondary
                 includeSecondaryPrograms: isCuratorOnly || undefined,
             } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]).then(
@@ -325,6 +337,7 @@ export const VolunteerHeatmapPage: React.FC = () => {
         setSelectedProject(null)
         setFilterYear(dayjs().year().toString())
         setContractScope("ACTIVE_TODAY")
+        setQueueFilter("ALL")
         setSortOrder("MULTI_FIRST")
         setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
     }, [isCuratorOnly, curatorPrograms])
@@ -394,6 +407,11 @@ export const VolunteerHeatmapPage: React.FC = () => {
                     contractScope={contractScope}
                     onContractScopeChange={(value) => {
                         setContractScope(value)
+                        setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
+                    }}
+                    queueFilter={queueFilter}
+                    onQueueFilterChange={(value) => {
+                        setQueueFilter(value)
                         setPageRequest((prev) => ({ ...prev, pageNumber: 0 }))
                     }}
                     sortOrder={sortOrder}
