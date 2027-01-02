@@ -128,7 +128,7 @@ export const guide: GuideContent = {
                 {
                     id: "chasy",
                     question: "Možemo li se dogovoriti o obimu posla umesto o satima?",
-                    answer: "Da, obim se može odrediti u rezultatima: video, članci, dorada sajta. Zadatke dogovarate sa koordinatorom. Ali izveštaj se i dalje računa u satima: najmanje 10 nedeljno. Navedite šta ste uradili i koliko je to zaista trajalo i priložite dokaz.\n\nAko zadatak nije vezan za određeno vreme, možete ga raditi uveče i vikendom. Ako znate da ćete propustiti nedelju, javite unapred: sate možete nadoknaditi pre ili posle.",
+                    answer: "Da, obim se može odrediti u rezultatima: video, članci, dorada sajta. Zadatke dogovarate sa koordinatorom. Ali izveštaj se i dalje računa u satima: najmanje 10 nedeljno. Navedite šta ste uradili i koliko je to zaista trajalo i priložite dokaz.\n\nAko zadatak nije vezan za određeno vreme, možete ga raditi uveče i vikendom. Ako znate da ćete propustiti nedelju, javite unapred i uzmite odmor. Sate možete nadoknaditi.",
                 },
                 {
                     id: "ne-v-serbii",

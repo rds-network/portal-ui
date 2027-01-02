@@ -125,7 +125,7 @@ export const guide: GuideContent = {
                 {
                     id: "chasy",
                     question: "Can we agree on an amount of work instead of hours?",
-                    answer: "Yes, the amount can be set in results: videos, articles, a website improvement. You agree your tasks with a coordinator. But the report is still counted in hours: at least 10 a week. Say what you did and how long it actually took, and attach proof.\n\nIf a task is not tied to a time, you can do it in the evening or at the weekend. If you know you will miss a week, tell us in advance: you can make up the hours before or after.",
+                    answer: "Yes, the amount can be set in results: videos, articles, a website improvement. You agree your tasks with a coordinator. But the report is still counted in hours: at least 10 a week. Say what you did and how long it actually took, and attach proof.\n\nIf a task is not tied to a time, you can do it in the evening or at the weekend. If you know you will miss a week, tell us in advance and take leave. You can make up the hours.",
                 },
                 {
                     id: "ne-v-serbii",
