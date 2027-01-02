@@ -64,3 +64,11 @@
 .hint {
     color: light-dark(#64748b, var(--mantine-color-dark-2));
 }
+
+.shortage {
+    align-self: flex-start;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: light-dark(#fff4d6, #4a3a10);
+    color: light-dark(#6b4700, #ffe2a0);
+}

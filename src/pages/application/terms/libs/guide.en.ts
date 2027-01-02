@@ -41,7 +41,7 @@ export const guide: GuideContent = {
                 {
                     title: "Sign the contract",
                     term: "14 + 14 days",
-                    text: "We send the set of documents within 14 days. You return the signed copies by post within the next 14 days.",
+                    text: "Within 14 days we email you the contract and questionnaire. Check your details, print two copies, sign them in blue ink and post both to us within 14 days. We sign them and send you a scan, which is enough for the online permit application.",
                 },
                 { title: "Start working", text: "We add you to the Telegram chat and train you if needed." },
                 {
@@ -100,7 +100,6 @@ export const guide: GuideContent = {
         { title: "Information and media", text: "Guides and articles, research, social media, events." },
         { title: "Law", text: "Translating laws, letters to institutions, claims. For lawyers." },
         { title: "Education", text: "Serbian and English courses, volunteer training." },
-        { title: "Psychological support", text: "Materials, seminars, help for emigrants. For psychologists." },
     ],
     faqHeading: "Common questions",
     faqLead: "Answers to what people most often ask us by email.",
@@ -114,44 +113,89 @@ export const guide: GuideContent = {
                     answer: "Places depend on the program, and their number changes. Fill in the form, list your skills and add a link to your portfolio if you have one. If the program you chose is full, you can try another one.",
                 },
                 {
+                    id: "kto",
+                    question: "Who can join? Do I need a degree or Serbian?",
+                    answer: "Any Russian-speaking adult who is in Serbia legally can join. Citizenship does not matter: we accept citizens of Russia, Kazakhstan, Kyrgyzstan and other countries.\n\nA degree is needed only for the Law program, which is for lawyers. Elsewhere skills and experience count more. The form sets no required level of Serbian. But the contract is in Serbian, and you need to understand what you sign.",
+                },
+                {
                     id: "udalenno",
-                    question: "Can I work remotely?",
-                    answer: "Yes, if the task allows it: websites, texts, design, translation. Cleanups and playground monitoring happen on site. The contract names your place of residence in Serbia as the place of volunteering.",
+                    question: "Can I work remotely or from another city?",
+                    answer: "Yes, if the task allows it: websites, texts, design, translation. Cleanups and playground monitoring happen on site, in cities where we have groups.\n\nYou do not have to live in Novi Sad: the contract names your place of residence in Serbia as the place of volunteering.",
                 },
                 {
                     id: "chasy",
                     question: "Can we agree on an amount of work instead of hours?",
-                    answer: "You agree your tasks with a coordinator, and a task can be a specific result: videos, an article, a website improvement. But we count hours: at least 10 a week.\n\nIn the report, say what you did and how long it actually took, and attach proof. If you know you will miss a week, tell us in advance: you can make up the hours before or after.",
+                    answer: "Yes, the amount can be set in results: videos, articles, a website improvement. You agree your tasks with a coordinator. But the report is still counted in hours: at least 10 a week. Say what you did and how long it actually took, and attach proof.\n\nIf a task is not tied to a time, you can do it in the evening or at the weekend. If you know you will miss a week, tell us in advance and take leave. Leave requires overtime: work more than 10 hours in other weeks, and those hours cover it. Hours for leave are not simply written off.",
                 },
+                {
+                    id: "ne-v-serbii",
+                    question: "I am not in Serbia yet. Can I apply?",
+                    answer: "We can meet online and discuss the program in advance. But we sign contracts for a residence permit only with people who are already in Serbia legally: a valid white card is required.\n\nThe organization does not issue invitations or guarantee letters for visa D. We do not help with relocation money or housing.",
+                },
+                {
+                    id: "srok",
+                    question: "How long does it take? Can it be urgent?",
+                    answer: "A contract cannot be done in a day or two: the signed originals reach us by post, and only then do we send the scan. Allow several weeks and apply early, not in the last days of your legal stay.\n\nIf you are in a hurry, send the documents by express post or arrange to bring them to Novi Sad in person.",
+                },
+            ],
+        },
+        {
+            title: "Money and documents",
+            items: [
                 {
                     id: "vznos",
                     question: "Do I pay the fee before or after approval?",
                     answer: "After. First we review your form. If the decision is positive and there is a place, we send the application and payment slip.\n\nThe fee is 6,000 RSD a year (500 RSD a month, paid for the whole year at once). It pays for membership in the organization, not for volunteering. It is not refunded if you leave.",
                 },
                 {
-                    id: "ne-v-serbii",
-                    question: "I am not in Serbia yet. Can I apply?",
-                    answer: "We sign contracts for a residence permit only with people who are already in Serbia legally: a valid white card is required. The organization does not issue invitations or guarantee letters for visa D.",
+                    id: "rashody",
+                    question: "What other costs are there besides the fee?",
+                    answer: "We have no other mandatory payments: only the membership fee of 6,000 RSD once a year. When you apply for the permit, you pay yourself:\n\n- the state fee, about 24,400 RSD. The portal shows the exact amount when you pay;\n- postage for your documents;\n- the bank statement, if your bank charges for it.",
+                },
+                {
+                    id: "bank",
+                    question: "Do I need money in an account and insurance?",
+                    answer: "By law, no, but we recommend preparing both. Article 8 of the Rulebook on approving temporary residence (Official Gazette of RS, No. 6/2024) does not include a bank statement or insurance in the list of documents for volunteers. In practice some MUP offices still ask for them.\n\nTo save time, attach an official stamped bank statement. No amount is set. In our volunteers' experience, 1,000 euros or more was enough. If no bank will open an account for you, write to us before you apply.\n\nThe organization does not give money for living costs or act as a sponsor.",
+                },
+                {
+                    id: "dokumenty",
+                    question: "Which documents do you provide, and what do I need?",
+                    answer: "**From the organization:** the volunteering contract, proof of registration with the Ministry of Labour, the APR certificate and the volunteering program.\n\n**From you:** a passport (valid at least 3 months longer than the permit), a white card no older than 30 days, documents from your landlord, a photo and a card to pay the state fee. We also recommend [a bank statement](#bank).\n\nYou apply yourself, online. [Step-by-step guide in Russian](https://russian.rs/guides/vnzh-po-volonterstvu-v-serbii)",
                 },
             ],
         },
         {
-            title: "Permit, work and family",
+            title: "Permit and family",
             items: [
                 {
                     id: "vnzh",
-                    question: "Does the contract guarantee a residence permit?",
-                    answer: "No. By law, a long-term volunteering contract is a basis for temporary residence, but the decision on the permit and its renewal is made by the Ministry of the Interior (MUP), not by us.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
-                },
-                {
-                    id: "zarabotok",
-                    question: "Can I earn from my own projects with this permit?",
-                    answer: "A permit based on volunteering gives the right to work only under the volunteering contract. To be employed in Serbia you need a [single permit for residence and work](https://russian.rs/kak-poluchit-razreshenie-na-rabotu-s-vnzh-volontyora).\n\nThere is no general answer about remote income from your own projects or foreign clients. Check your situation with MUP or a lawyer before you apply.",
+                    question: "Does the contract guarantee a permit? Have people received one?",
+                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe have more than 100 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
                 },
                 {
                     id: "semya",
                     question: "Can my spouse get a permit through family reunification?",
                     answer: "Yes. The spouse and family members of a foreigner temporarily residing in Serbia can apply for a permit [through family reunification](https://welcometoserbia.gov.rs/воссоединение-семьи). Adults with this permit get the right to work automatically.\n\nThe application is made online at welcometoserbia.gov.rs, which also lists the documents. MUP makes the decision.",
+                },
+                {
+                    id: "oba",
+                    question: "Can my spouse or adult child join as well?",
+                    answer: "Yes. Each adult fills in their own form, pays their own fee and gets a separate contract. Each has their own 10 hours a week and their own reports.\n\nAnother option: one person volunteers and the others apply [for family reunification](#semya). Most families do this.",
+                },
+                {
+                    id: "prodlenie",
+                    question: "Can I renew the contract and permit? Does the time count towards permanent residence?",
+                    answer: "Yes. A volunteering permit is usually issued for a year and then renewed. In the second year the contract can be for 1 or 2 years, and the fee is paid for each year of the contract.\n\nTo renew, press “Extend” in your account, pay the fee and send the receipt, your passport and both sides of your permit card. You must have no overdue reports. You can apply to renew the permit 3 months before it expires. Renewal does not interrupt the period required for permanent residence.",
+                },
+                {
+                    id: "smena",
+                    question: "I have a permit on another basis. Can I switch to volunteering?",
+                    answer: "Yes, people often come to us after a “talent” permit. It is better not to give up your current permit but to apply for renewal and state the new basis: volunteering. The period required for permanent residence is then not interrupted.\n\nYou need our contract before you apply, so fill in the form 3–4 months before your permit expires. If the basis has already ended (for example, you left your job), write to us right away.",
+                },
+                {
+                    id: "zarabotok",
+                    question: "Can I earn money remotely with this permit?",
+                    answer: "Yes, you can work remotely and earn from your own projects. You cannot take a job in a Serbian company on this permit: the card states the right to work in accordance with its basis, that is, volunteering. Employment requires a [single permit](https://russian.rs/kak-poluchit-razreshenie-na-rabotu-s-vnzh-volontyora).\n\nThe law does not specifically describe remote work for foreign clients. Check taxes and your own situation with an adviser.",
                 },
             ],
         },
@@ -161,12 +205,12 @@ export const guide: GuideContent = {
                 {
                     id: "dogovor",
                     question: "Can I read the contract in advance?",
-                    answer: "There is no ready template on the site: the contract includes your details, program, place, term and conditions. Before signing you receive the full text with annexes and have time to read it and ask questions. The contract is in Serbian.\n\nVolunteering is governed by the [Law on Volunteering](https://russian.rs/laws/zakon-o-volonterstve) (Official Gazette of RS, No. 36/2010).",
+                    answer: "There is no ready template on the site: the contract includes your details, program, place, term and conditions. Before signing you receive the full text with annexes and have time to read it and ask questions. The contract is in Serbian.\n\nYou can bring the signed copies to Novi Sad in person if you arrange a time in advance.\n\nVolunteering is governed by the [Law on Volunteering](https://russian.rs/laws/zakon-o-volonterstve) (Official Gazette of RS, No. 36/2010).",
                 },
                 {
                     id: "prava",
                     question: "What rights does a volunteer have?",
-                    answer: "You can refuse a task if it breaks the law or the contract, could harm you or others, or is morally unacceptable to you.\n\nThe organization insures volunteers against injury and occupational disease at its own expense. On request we issue a confirmation of the period and content of your work, based on our records.",
+                    answer: "You can refuse a task if it breaks the law or the contract, could harm you or others, or is morally unacceptable to you.",
                 },
                 {
                     id: "obyazannosti",
@@ -177,6 +221,21 @@ export const guide: GuideContent = {
                     id: "prekrashchenie",
                     question: "Can I stop volunteering early?",
                     answer: "Yes, at any time. Send a written notice; you do not have to give a reason. The fee is not refunded.\n\nThe organization may end the contract if the program is over, it cannot continue, the volunteer does not fulfil their duties (for example, stops reporting and responding) or endangers others.",
+                },
+            ],
+        },
+        {
+            title: "If you need help",
+            items: [
+                {
+                    id: "status",
+                    question: "I sent the form but have no reply. What should I do?",
+                    answer: "Check your spam folder and Telegram messages: a coordinator may write there too. A common reason for silence is a mistake in the username or someone else's email in the form.\n\nIf you saw an error when sending the form or have waited a long time, write to [apply@russian.rs](mailto:apply@russian.rs). Give your name, the date of the form and a correct contact.",
+                },
+                {
+                    id: "rabota",
+                    question: "Do you help find a job or housing?",
+                    answer: "No. We do not arrange employment, pay volunteers or provide housing. Volunteering does not replace a job, so think ahead about what you will live on.",
                 },
             ],
         },

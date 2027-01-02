@@ -1657,7 +1657,7 @@
         },
         "leave": {
             "title": "Odmor",
-            "description": "Zatražite odmor: odobreni dani ne ulaze u normu sati i ne povećavaju kašnjenje izveštaja.",
+            "description": "Odmor se koristi na račun viška sati: sate za te dane treba odraditi. Odobren odmor ne povećava kašnjenje izveštaja.",
             "requestTitle": "Novi zahtev",
             "startDate": "Od",
             "endDate": "Do",
@@ -1666,7 +1666,11 @@
             "created": "Zahtev za odmor je poslat",
             "requiredDates": "Unesite datume",
             "endBeforeStart": "Datum završetka ne može biti pre početka",
-            "overtimeHint": "Banka prekovremenog rada za godinu: +{hours} h (informativno, ne blokira zahtev)",
+            "overtimeHint": "Višak sati: +{hours} h, uključujući prošlu godinu",
+            "coverageEnough": "Viška sati ima dovoljno: za odmor je potrebno {needed} h, na raspolaganju je {available} h.",
+            "coverageFormShort": "Nedostaje {shortage} h viška: za odmor je potrebno {needed} h, {debt, plural, =0 {na raspolaganju je {available} h} other {a trenutni dug je {debt} h}}. Zahtev možete poslati, a odluku donosi administracija.",
+            "coverageDecisionShort": "Nedostaje {shortage} h viška: potrebno je {needed} h, {debt, plural, =0 {na raspolaganju je {available} h} other {a trenutni dug je {debt} h}}.",
+            "coverageUnknown": "Višak sati nije moguće izračunati: proverite sate na toplotnoj mapi.",
             "mineTitle": "Moji zahtevi",
             "mineEmpty": "Još nema zahteva",
             "pendingTitle": "Na odobrenju",
@@ -2398,7 +2402,7 @@
         },
         "leave": {
             "title": "Odmor — zašto i kako",
-            "body": "Odobreni dani ne ulaze u satnu normu i ne uvećavaju kašnjenje izveštaja. Unesite datume, po želji razlog — posle odobrenja odmor se vidi u istoriji sati na stolu."
+            "body": "Odmor se koristi na račun viška sati: sate za te dane treba odraditi. Odobren odmor ne uvećava kašnjenje izveštaja. Unesite datume, po želji razlog — posle odobrenja odmor se vidi u istoriji sati na stolu."
         },
         "achievements": {
             "title": "Bodovi i nagrade",

@@ -13,7 +13,8 @@ const Markdown = ({ children }: { children: string }) => (
     <ReactMarkdown
         components={{
             a: ({ href, children: label }: { href?: string; children?: ReactNode }) => (
-                <a href={href} target="_blank" rel="noopener noreferrer">
+                // "#semya" links to another answer on this page, everything else opens in a new tab.
+                <a href={href} {...(href?.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
                     {label}
                 </a>
             ),
