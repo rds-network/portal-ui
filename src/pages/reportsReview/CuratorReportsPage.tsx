@@ -1,5 +1,5 @@
-import { Badge, Flex, Pagination, Text, Title } from "@mantine/core"
-import { useQuery } from "@tanstack/react-query"
+import { Badge, Flex, Pagination, SegmentedControl, Text, Title } from "@mantine/core"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import React, { useContext, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { useNavigate } from "react-router"
@@ -20,13 +20,16 @@ export const CuratorReportsPage: React.FC = () => {
     const { user } = useContext(UserContext)
     const [status, setStatus] = useState<string | null>("CREATED")
     const [page, setPage] = useState(0)
+    const [curators, setCurators] = useState(false)
     const { programs, projects } = useProgramProjectFilter(null, null)
 
     setDocumentTitleByLocale("pages.review-reports.title")
 
     const { data } = useQuery({
-        queryKey: ["customer-reports", status, page],
-        queryFn: () => CustomerReportApiService.list(status, page, 20),
+        queryKey: ["customer-reports", status, page, curators],
+        queryFn: () => CustomerReportApiService.list(status, page, 20, curators),
+        // Без прежних данных переключатель пропадал бы на время загрузки
+        placeholderData: keepPreviousData,
     })
     const reports = data?.content ?? []
     const total = data?.total ?? 0
@@ -86,6 +89,25 @@ export const CuratorReportsPage: React.FC = () => {
                             {total}
                         </Badge>
                     </Flex>
+                    {data?.curatorReports && (
+                        <SegmentedControl
+                            w="fit-content"
+                            value={curators ? "curators" : "queue"}
+                            onChange={(value) => {
+                                setCurators(value === "curators")
+                                // Отчёт куратора мог принять другой заказчик, поэтому сразу показываем все статусы
+                                setStatus(value === "curators" ? null : "CREATED")
+                                setPage(0)
+                            }}
+                            data={[
+                                { value: "queue", label: intl.formatMessage({ id: "pages.review-reports.tabQueue" }) },
+                                {
+                                    value: "curators",
+                                    label: intl.formatMessage({ id: "pages.review-reports.tabCurators" }),
+                                },
+                            ]}
+                        />
+                    )}
                     <Flex className={classes.filterArea}>
                         <ReportStatusSelect
                             onChange={(value) => {
@@ -102,7 +124,9 @@ export const CuratorReportsPage: React.FC = () => {
                                 id={
                                     status
                                         ? "pages.review-reports.emptyFiltered"
-                                        : "pages.review-reports.empty"
+                                        : curators
+                                          ? "pages.review-reports.emptyCurators"
+                                          : "pages.review-reports.empty"
                                 }
                                 defaultMessage={
                                     status

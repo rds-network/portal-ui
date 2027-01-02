@@ -23,7 +23,7 @@ interface TaskCardProps {
     users: Record<string, UserInfoDto>
     highlightMine?: boolean
     mineLabel?: string
-    /** Отчёт по проекту «Гайды»: показать этап и сроки материала. */
+    /** Результат должен быть материалом в системе: показать его этап и сроки. */
     showMaterial?: boolean
 }
 

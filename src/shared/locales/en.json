@@ -706,6 +706,7 @@
                 }
             },
             "buttons": {
+                "reports": "View reports",
                 "edit": "Edit",
                 "editTooltip": "This functionality is under development, please contact support for editing",
                 "save": "Save"
@@ -790,7 +791,7 @@
             "task-customer": "Customer",
             "material": {
                 "no-link": "No link to a material. Check whether this work should be in the system.",
-                "wrong-link": "The link does not lead to the system. Ask to add the file to the guide card (“Работа”, “Таблица или файл”) and send the link from there.",
+                "wrong-link": "The link does not lead to the system. Ask to add the work to the material card (“Работа”, “Таблица или файл”) and send the link from there.",
                 "review": "Editor review: {verdict, select, ready {ready to publish} minor {small fixes needed} major {needs more work} other {no verdict}}",
                 "review-facts": "{author}, {date}. {words, plural, one {# word} other {# words}}, remarks: {items}, fixed: {done}",
                 "file": "File for the material",
@@ -857,10 +858,10 @@
             "task-description-description": "A brief description of what you did",
             "task-result": "Result",
             "task-result-description": "Link to article, post, Google Docs, GitHub, etc.",
-            "task-result-material-description": "Link to the material on russian.rs. Leave empty if the work had no material",
-            "task-result-material-only": "A russian.rs link is needed. Add the spreadsheet or file to the material card (“Работа”) and copy “Ссылка для отчёта”",
-            "material-title": "Guides: only materials in the system count",
-            "material-description": "Write wherever you like, but add the work to the material card in the russian.rs back office before reporting and take the link from there. Published guide: its regular link. Draft: the temporary link. Editor review, spreadsheet, photo or another file: the “Работа” section of the card, “Ссылка для отчёта” button. Direct links to files.russian.rs and Google Docs are not accepted.",
+            "task-result-material-description": "Link to the material on russian.rs, uglavnom.rs or academy.russian.rs. Leave empty if the work had no material",
+            "task-result-material-only": "A link to a material on russian.rs, uglavnom.rs or academy.russian.rs is needed. Add the spreadsheet or file to the material card (“Работа”) and copy “Ссылка для отчёта”",
+            "material-title": "Guides, laws, Uglavnom, Academy: only materials in the system count",
+            "material-description": "Write wherever you like, but add the work to the material card in the russian.rs back office before reporting and take the link from there. Published guide: its regular link. Draft: the temporary link. Editor review, spreadsheet, photo or another file: the “Работа” section of the card, “Ссылка для отчёта” button. Uglavnom article: its uglavnom.rs link. Course: its academy.russian.rs link. Direct links to files.russian.rs and Google Docs are not accepted. Exception: tasks for IT, design and urbanism curators may have any link.",
             "task-time-spent": "Time spent",
             "task-time-spent-description": "How much time was spent",
             "task-time-spent-suffix": " h.",
@@ -965,7 +966,7 @@
                 "kind": {
                     "WAITING": "Waiting for review for over a week",
                     "NOT_FIXED": "Rejected and not fixed for over a week",
-                    "WRONG_LINK": "Guides: link is not to a material",
+                    "WRONG_LINK": "Link is not to a material in the system",
                     "NO_PROOF": "No link and no files",
                     "REPEATED": "Description repeats an earlier report"
                 }
@@ -1454,6 +1455,9 @@
             "list": "Reports to accept",
             "empty": "No reports where you are the customer yet",
             "emptyFiltered": "No reports with this status. Clear the filter — the report may already be accepted or returned.",
+            "tabQueue": "For review",
+            "tabCurators": "Curators’ reports",
+            "emptyCurators": "Curators have not submitted any reports yet",
             "open": "Open report"
         },
         "curators": {

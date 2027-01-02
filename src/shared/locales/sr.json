@@ -706,6 +706,7 @@
                 }
             },
             "buttons": {
+                "reports": "Pogledaj izveštaje",
                 "edit": "Uredi",
                 "editTooltip": "Ova funkcionalnost je u razvoju, za uređivanje pogledajte podršku",
                 "save": "Sačuvaj"
@@ -790,7 +791,7 @@
             "task-customer": "Kupac",
             "material": {
                 "no-link": "Nema linka do materijala. Proverite da li ovaj rad treba da bude u sistemu.",
-                "wrong-link": "Link ne vodi u sistem. Zatražite da se fajl doda u karticu vodiča („Работа“, „Таблица или файл“) i da se pošalje link odatle.",
+                "wrong-link": "Link ne vodi u sistem. Zatražite da se rad unese u karticu materijala („Работа“, „Таблица или файл“) i da se pošalje link odatle.",
                 "review": "Mišljenje urednika: {verdict, select, ready {spremno za objavu} minor {potrebne su manje ispravke} major {potrebna je dorada} other {bez zaključka}}",
                 "review-facts": "{author}, {date}. {words, plural, one {# reč} few {# reči} other {# reči}}, primedbi: {items}, ispravljeno: {done}",
                 "file": "Fajl uz materijal",
@@ -857,10 +858,10 @@
             "task-description-description": "Kratak opis onoga što ste uradili",
             "task-result": "Rezultat",
             "task-result-description": "Link do članka, post, Google Docs, GitHub i još mnogo toga",
-            "task-result-material-description": "Link do materijala na russian.rs. Ostavite prazno ako rad nije imao materijal",
-            "task-result-material-only": "Potreban je link sa russian.rs. Dodajte tabelu ili fajl u karticu materijala („Работа“) i kopirajte „Ссылка для отчёта“",
-            "material-title": "Vodiči: računa se samo materijal u sistemu",
-            "material-description": "Pišite gde vam odgovara, ali pre izveštaja unesite rad u karticu materijala u bek-ofisu russian.rs i uzmite link odatle. Objavljen vodič: običan link sa sajta. Nacrt: privremeni link. Mišljenje urednika, tabela, fotografija ili drugi fajl: odeljak „Работа“ u kartici, dugme „Ссылка для отчёта“. Direktni linkovi do files.russian.rs i Google Docs se ne prihvataju.",
+            "task-result-material-description": "Link do materijala na russian.rs, uglavnom.rs ili academy.russian.rs. Ostavite prazno ako rad nije imao materijal",
+            "task-result-material-only": "Potreban je link do materijala na russian.rs, uglavnom.rs ili academy.russian.rs. Dodajte tabelu ili fajl u karticu materijala („Работа“) i kopirajte „Ссылка для отчёта“",
+            "material-title": "Vodiči, zakoni, Uglavnom, Akademija: računa se samo materijal u sistemu",
+            "material-description": "Pišite gde vam odgovara, ali pre izveštaja unesite rad u karticu materijala u bek-ofisu russian.rs i uzmite link odatle. Objavljen vodič: običan link sa sajta. Nacrt: privremeni link. Mišljenje urednika, tabela, fotografija ili drugi fajl: odeljak „Работа“ u kartici, dugme „Ссылка для отчёта“. Članak „Uglavnom“: link sa uglavnom.rs, kurs: link sa academy.russian.rs. Direktni linkovi do files.russian.rs i Google Docs se ne prihvataju. Izuzetak su zadaci za kuratore IT-a, dizajna i urbanizma: tu može bilo koji link.",
             "task-time-spent": "Broj sati",
             "task-time-spent-description": "Koliko je vremena potrošeno",
             "task-time-spent-suffix": " sat.",
@@ -965,7 +966,7 @@
                 "kind": {
                     "WAITING": "Čekaju prijem duže od nedelju dana",
                     "NOT_FIXED": "Odbijeni i neispravljeni duže od nedelju dana",
-                    "WRONG_LINK": "Vodiči: link ne vodi do materijala",
+                    "WRONG_LINK": "Link ne vodi do materijala u sistemu",
                     "NO_PROOF": "Nema ni linka ni fajlova",
                     "REPEATED": "Opis ponavlja raniji izveštaj"
                 }
@@ -1454,6 +1455,9 @@
             "list": "Izveštaji za prijem",
             "empty": "Još nema izveštaja gde ste naručilac",
             "emptyFiltered": "Nema izveštaja sa ovim statusom. Resetujte filter — izveštaj je možda već prihvaćen ili vraćen.",
+            "tabQueue": "Za prijem",
+            "tabCurators": "Izveštaji kuratora",
+            "emptyCurators": "Kuratori još nisu predali izveštaje",
             "open": "Otvori izveštaj"
         },
         "curators": {
