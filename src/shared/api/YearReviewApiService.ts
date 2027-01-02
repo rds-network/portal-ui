@@ -135,3 +135,13 @@ export const yearReviewDefaultYear = () => {
     const now = new Date()
     return now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1
 }
+
+/** Последний день января, когда об итогах ещё напоминаем. */
+const PROMO_LAST_JANUARY_DAY = 2
+
+/**
+ * Напоминание об итогах на главной и в меню: с ноября по 2 января.
+ * Сами итоги и захвалница остаются в «Баллы и награды».
+ */
+export const isYearReviewPromoted = (now = new Date()) =>
+    now.getMonth() >= 10 || (now.getMonth() === 0 && now.getDate() <= PROMO_LAST_JANUARY_DAY)

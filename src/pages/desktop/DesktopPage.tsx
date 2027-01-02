@@ -14,6 +14,7 @@ import { defaultFilter, defaultPage, defaultPageResponse } from "src/pages/repor
 import { defaultUser } from "src/pages/reports/lib/defaults"
 import { AchievementsApiService } from "src/shared/api/AchievementsApiService"
 import {
+    isYearReviewPromoted,
     yearReviewDefaultYear,
     YearReviewApiService,
 } from "src/shared/api/YearReviewApiService"
@@ -163,7 +164,7 @@ export const DesktopPage: React.FC = () => {
         staleTime: 60_000,
         enabled: !!user,
     })
-    const yearReviewReady = !!yearReview?.ready
+    const yearReviewReady = isYearReviewPromoted() && !!yearReview?.ready
 
     const monthEarned = useMemo(() => {
         if (!achievements?.recent?.length) return 0
