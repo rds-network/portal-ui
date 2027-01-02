@@ -80,12 +80,17 @@ Navedite link do rezultata ako je objavljen online:
 - kod — GitHub
 - vizuelni materijali — Canva, Figma, Google Drive
 
-**❗ Projekat „Vodiči“ — samo link do materijala na russian.rs.** Pišite gde želite, ali se računa samo ono što je uneto u karticu materijala u bek-ofisu:
+U većini programa odgovara svaki link na kome se vidi rad: fajl na disku dijaspore (files.russian.rs), Miro tabla, GitHub, Figma, objava na društvenim mrežama. Tako izveštavaju SMM, „Čist grad“, IT, dizajn i svi ostali programi, osim dole navedenih.
+
+**❗ Vodiči, zakoni, „Uglavnom“ i Akademija — samo link do materijala u našem sistemu.** Pišite gde želite, ali se računa samo ono što je uneto u karticu materijala u bek-ofisu:
 
 - objavljen vodič — običan link, npr. `https://russian.rs/guides/…`
 - vodič u radu — privremeni link do nacrta iz kartice materijala
 - mišljenje urednika, tabela, fotografija ili drugi fajl uz vodič — odeljak „Работа“ u kartici materijala: dodajte zapis i pritisnite „Ссылка для отчёта“. Tabela se dodaje jednom, link ostaje isti
+- članak „Uglavnom“ — link sa uglavnom.rs, za nacrt privremeni
+- kurs ili lekcija Akademije — link sa academy.russian.rs
 - direktni linkovi do files.russian.rs, Google Docs i drugih fajlova se ne prihvataju
+- izuzetak: zadatak za kuratora IT-a, dizajna ili urbanizma može imati bilo koji link
 - rad bez materijala (koordinacija, prijem izveštaja) — ostavite polje prazno i detaljno opišite šta ste uradili
 
 ### 📌 Blok — Broj sati

@@ -1,14 +1,55 @@
-/** Код проекта «Гайды (new.russian.rs)». Та же проверка на бэкенде — MaterialLinkPolicy. */
-export const GUIDES_PROJECT = "GUIDEBOOK"
+import { useQuery } from "@tanstack/react-query"
+import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiService"
 
-const MATERIAL_LINK = /^https?:\/\/(www\.)?russian\.rs\/(guides|blog|laws)\/[^/?#\s]+\/?([?#]\S*)?$/i
+/**
+ * Проекты, где результат — материал в нашей системе: гайды, законы, «Углавном» (ARTICLES) и Академия.
+ * Та же проверка на бэкенде — MaterialLinkPolicy.
+ */
+const MATERIAL_PROJECTS = ["GUIDEBOOK", "LAWS", "ARTICLES", "TRAINING", "COURSE_UPLOAD", "LANGUAGE_COURSES"]
 
-/** Ссылка на материал или работу над ним (?work=…), внесённые в систему russian.rs, а не на файл в облаке. */
-export const isMaterialLink = (link: string): boolean => MATERIAL_LINK.test(link.trim())
+/** Программы без материалов в системе: работа для их кураторов проверяется по любым ссылкам. */
+const FREE_LINK_PROGRAMS = ["IT", "DESIGN", "URBANISM"]
 
-/** То же и для прежнего адреса new.russian.rs: в новых отчётах он не принимается, но в сданных раньше статус показываем. */
-export const isReadableMaterialLink = (link: string): boolean =>
-    isMaterialLink(link.trim().replace(/^(https?:\/\/)new\./i, "$1"))
+const RUSSIAN_RS_LINK = /^https?:\/\/(www\.)?russian\.rs\/(guides|blog|laws)\/[^/?#\s]+\/?([?#]\S*)?$/i
+
+const MATERIAL_LINKS = [
+    RUSSIAN_RS_LINK,
+    /^https?:\/\/(www\.)?russian\.rs\/obuchenie(\/\S*|[?#]\S*)?$/i,
+    /^https?:\/\/(www\.)?uglavnom\.rs\/[^?#\s]+([?#]\S*)?$/i,
+    /^https?:\/\/academy\.russian\.rs\/[^?#\s]+([?#]\S*)?$/i,
+]
+
+export const isMaterialProject = (code?: string | null): boolean => !!code && MATERIAL_PROJECTS.includes(code)
+
+/** Ссылка на материал или работу над ним (?work=…), внесённые в нашу систему, а не на файл в облаке. */
+export const isMaterialLink = (link: string): boolean => MATERIAL_LINKS.some((pattern) => pattern.test(link.trim()))
+
+const withoutNew = (link: string) => link.trim().replace(/^(https?:\/\/)new\./i, "$1")
+
+/** То же и для прежнего адреса new.russian.rs: в новых отчётах он не принимается, но в сданных раньше годится. */
+export const isReadableMaterialLink = (link: string): boolean => isMaterialLink(withoutNew(link))
+
+/** Этап и сроки отдаёт только russian.rs, у «Углавном» и Академии такого сервиса нет. */
+export const hasMaterialStatus = (link: string): boolean => RUSSIAN_RS_LINK.test(withoutNew(link))
+
+/** Заказчики, которым можно сдать любую ссылку: все их программы — из FREE_LINK_PROGRAMS. */
+export const useFreeLinkCustomers = (enabled: boolean) => {
+    const { data, isSuccess } = useQuery({
+        queryKey: ["program-curators", "approvers"],
+        queryFn: () => ProgramCuratorApiService.approvers(),
+        enabled,
+    })
+    const programs = new Map<string, string[]>()
+    data?.forEach((row) => {
+        const login = row.username.toLowerCase()
+        programs.set(login, [...(programs.get(login) ?? []), row.programCode ?? ""])
+    })
+    const isFree = (customer?: string | null): boolean => {
+        const codes = programs.get((customer ?? "").toLowerCase())
+        return !!codes && codes.every((code) => FREE_LINK_PROGRAMS.includes(code))
+    }
+    return { ready: !enabled || isSuccess, isFree }
+}
 
 export type MaterialStatus =
     | { found: false; reason: "bad_link" | "closed" | "deleted" | "error" }

@@ -1,6 +1,6 @@
 import { Avatar, Button, Card, Flex, Select, Text, Title, UnstyledButton } from "@mantine/core"
 import { notifications } from "@mantine/notifications"
-import { IconTrash, IconUserPlus } from "@tabler/icons-react"
+import { IconReport, IconTrash, IconUserPlus } from "@tabler/icons-react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import React, { useContext, useEffect, useMemo, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
@@ -310,6 +310,18 @@ export const CuratorsPage: React.FC = () => {
                                                 </Button>
                                             )}
                                         </div>
+                                        {hasPermission(user, [UserGroup.ADMIN_VOLUNTEER]) && (
+                                            <Button
+                                                component={Link}
+                                                to={`/reports?login=${encodeURIComponent(curator.username)}`}
+                                                size="compact-xs"
+                                                variant="light"
+                                                w="fit-content"
+                                                leftSection={<IconReport size={14} />}
+                                            >
+                                                <FormattedMessage id="pages.profile.buttons.reports" />
+                                            </Button>
+                                        )}
                                         <Text size="xs" c="dimmed" mt={4}>
                                             <FormattedMessage id="pages.curators.delegates" />
                                         </Text>

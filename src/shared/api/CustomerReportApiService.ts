@@ -6,14 +6,16 @@ export type CustomerReportPageDto = {
     page: number
     size: number
     content: ReportDto[]
+    /** Руководителю доступен раздел с отчётами всех кураторов */
+    curatorReports?: boolean
 }
 
 const alive = (status: number) => status === 200 || status === 201 || status === 404 || status >= 500
 
 export const CustomerReportApiService = {
-    async list(status?: string | null, page = 0, size = 20): Promise<CustomerReportPageDto> {
+    async list(status?: string | null, page = 0, size = 20, curators = false): Promise<CustomerReportPageDto> {
         const response = await RequestHttp.get<CustomerReportPageDto>("/customer-reports", {
-            params: { status: status || undefined, page, size },
+            params: { status: status || undefined, page, size, curators: curators || undefined },
             validateStatus: alive,
         })
         if (response.status !== 200) return { total: 0, page, size, content: [] }

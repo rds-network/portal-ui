@@ -18,6 +18,7 @@ import {
     IconMap,
     IconPencil,
     IconPhone,
+    IconReport,
     IconUserSearch,
 } from "@tabler/icons-react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -1041,6 +1042,17 @@ export const ProfileInfo = ({ userInfo, onUserInfoUpdate, showSensitiveData }: P
                     rightSection={<IconPencil size={14} />}
                 >
                     <FormattedMessage id={"pages.profile.buttons.edit"} />
+                </Button>
+            )}
+            {hasPermission(currentUser, [UserGroup.ADMIN_VOLUNTEER]) && !!userInfo?.username && (
+                <Button
+                    component={Link}
+                    to={`/reports?login=${encodeURIComponent(userInfo.username)}`}
+                    className={classes.button}
+                    variant="outline"
+                    rightSection={<IconReport size={14} />}
+                >
+                    <FormattedMessage id="pages.profile.buttons.reports" />
                 </Button>
             )}
             {canImpersonateProfile && (

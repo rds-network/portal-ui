@@ -30,7 +30,7 @@ import { setDocumentTitleByLocale, setDocumentTitleByString } from "src/shared/h
 import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilter"
 import { useReportDraft } from "src/shared/hooks/useReportDraft"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
-import { GUIDES_PROJECT } from "src/shared/report/material"
+import { isMaterialProject, useFreeLinkCustomers } from "src/shared/report/material"
 import { ReportStatus } from "src/shared/report/status"
 import { allTasksInOneWeek } from "src/shared/report/tasks"
 import { ConfirmActionModal } from "src/shared/ui/confirmActionModal/ConfirmActionModal"
@@ -157,7 +157,8 @@ export const EditReport = () => {
 
     // Бэкенд проверяет ссылки по тому же проекту, с которым сохранит отчёт
     const isOwnReport = !editMode || (!canAssign && currentUser?.username === report.user)
-    const materialOnly = (isOwnReport ? currentUser?.project?.code : projectCode) === GUIDES_PROJECT
+    const materialOnly = isMaterialProject(isOwnReport ? currentUser?.project?.code : projectCode)
+    const freeLinks = useFreeLinkCustomers(materialOnly)
 
     const addAssignment = (title: string) => {
         setTasks((current) => {
@@ -353,6 +354,7 @@ export const EditReport = () => {
                                         deletable={tasks.length > 1}
                                         editMode={editMode}
                                         materialOnly={materialOnly}
+                                        isFreeLinkCustomer={freeLinks.isFree}
                                         lockedCustomer={controllerLogin}
                                         lockedCustomerName={controllerName}
                                         onChange={handleTaskChange}

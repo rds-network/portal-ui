@@ -39,7 +39,7 @@ import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { useProgramProjectFilter } from "src/shared/hooks/useProgramProjectFilter"
 import { ErrorNotification } from "src/shared/notifications/ErrorNotification"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
-import { GUIDES_PROJECT } from "src/shared/report/material"
+import { isMaterialProject, useFreeLinkCustomers } from "src/shared/report/material"
 import { getReportStatusColor, ReportStatus } from "src/shared/report/status"
 import { getSpentTimeFromTasks } from "src/shared/report/timeSpent"
 import { EmailDrawer } from "src/shared/ui/emailModal/EmailDrawer"
@@ -115,6 +115,9 @@ export const ReportPage = () => {
     const program = useMemo(() => programs.find((p) => p.code === report.program), [programs, report.program])
     const project = useMemo(() => projects.find((p) => p.code === report.project), [projects, report.project])
     const { visibleProjects } = useProgramProjectFilter(report.program ?? null, report.project ?? null)
+
+    const materialProject = isMaterialProject(report.project)
+    const freeLinks = useFreeLinkCustomers(materialProject)
 
     const isCustomer = (report.tasks ?? []).some((task) => task.customer === currentUser?.username)
     const { data: delegates = [] } = useQuery({
@@ -445,7 +448,7 @@ export const ReportPage = () => {
                             users={users}
                             key={task.id}
                             highlightMine={multiCustomer && isMyTask(task.customer)}
-                            showMaterial={report.project === GUIDES_PROJECT}
+                            showMaterial={materialProject && freeLinks.ready && !freeLinks.isFree(task.customer)}
                             mineLabel={intl.formatMessage({ id: locales.myTask })}
                         />
                     ))}

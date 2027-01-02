@@ -38,8 +38,10 @@ interface TaskCardProps {
     /** Логин принудительного контролёра: заказчик зафиксирован и менять его нельзя. */
     lockedCustomer?: string | null
     lockedCustomerName?: string
-    /** Проект «Гайды»: результатом считается только материал на russian.rs. */
+    /** Гайды, законы, «Углавном», Академия: результатом считается только материал в системе. */
     materialOnly?: boolean
+    /** Исключение из materialOnly: работа для куратора программы, где материалов не бывает. */
+    isFreeLinkCustomer?: (customer?: string | null) => boolean
     onChange: (id: string, updatedTask: TaskDto) => void
     onDelete: (id: string) => void
 }
@@ -68,9 +70,15 @@ export const TaskCard = forwardRef<TaskCardInterface, TaskCardProps>((props, ref
         result: z
             .string()
             .url(intl.formatMessage({ id: locales.invalidUrl }))
-            .refine((link) => !props.materialOnly || isMaterialLink(link), {
-                message: intl.formatMessage({ id: locales.resultMaterialOnly }),
-            })
+            .refine(
+                (link) =>
+                    !props.materialOnly ||
+                    isMaterialLink(link) ||
+                    props.isFreeLinkCustomer?.(form.getValues().customer),
+                {
+                    message: intl.formatMessage({ id: locales.resultMaterialOnly }),
+                }
+            )
             .optional()
             .or(z.literal("")),
         timeSpent: z.number(requiredMessage).min(1),

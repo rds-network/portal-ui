@@ -80,12 +80,17 @@ Specify a link to the result if it is posted online:
 - code — GitHub
 - visual materials — Canva, Figma, Google Drive
 
-**❗ Guides project — only a link to a material on russian.rs.** Write wherever you like, but only what is in the material card in the back office counts:
+In most programs any link that shows the work is fine: a file on the diaspora drive (files.russian.rs), a Miro board, GitHub, Figma, a social media post. This is how SMM, Clean City, IT, design and all other programs report, except those listed below.
+
+**❗ Guides, laws, Uglavnom and the Academy — only a link to a material in our system.** Write wherever you like, but only what is in the material card in the back office counts:
 
 - published guide — its regular link, e.g. `https://russian.rs/guides/…`
 - guide still in progress — the temporary draft link from the material card
 - editor review, spreadsheet, photo or another file for a guide — the “Работа” section of the material card: add a record and press “Ссылка для отчёта”. Add a spreadsheet once, the link stays the same
+- Uglavnom article — its uglavnom.rs link, a temporary one for a draft
+- Academy course or lesson — its academy.russian.rs link
 - direct links to files.russian.rs, Google Docs and other files are not accepted
+- exception: a task for an IT, design or urbanism curator may have any link
 - work without a material (coordination, report review) — leave the field empty and describe what you did in detail
 
 ### 📌 Block — Number of Hours
