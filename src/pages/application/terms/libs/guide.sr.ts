@@ -203,7 +203,7 @@ export const guide: GuideContent = {
             },
             {
                 label: "Ako ne stižete",
-                value: "Javite kuratoru unapred. Ako ne predajete izveštaje i ne javljate se, ugovor može biti raskinut i MUP obavešten",
+                value: "Javite kuratoru unapred. Ako dve nedelje nema izveštaja, a to niste dogovorili, ugovor može biti raskinut i MUP obavešten",
             },
         ],
     },

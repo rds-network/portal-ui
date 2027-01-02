@@ -192,7 +192,7 @@ export const guide: GuideContent = {
             },
             {
                 label: "If you cannot make it",
-                value: "Tell your coordinator in advance. If you stop reporting and do not get in touch, the contract may be terminated and MUP informed",
+                value: "Tell your coordinator in advance. If there is no report for two weeks and you have not agreed on this, the contract may be terminated and MUP informed",
             },
         ],
     },
