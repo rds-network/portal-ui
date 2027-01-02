@@ -28,6 +28,7 @@ import {
 import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { VotingResults } from "./components/VotingResults"
+import { VotingSummary } from "./components/VotingSummary"
 import classes from "./VotingAdminPage.module.scss"
 
 type OptionForm = {
@@ -235,8 +236,13 @@ const VotingAdminPage: React.FC = () => {
                 <div className={classes.list}>
                     {items.map((topic) => (
                         <div key={topic.id} className={classes.row}>
-                            <div>
+                            <div className={classes.about}>
                                 <Text fw={600}>{topic.title}</Text>
+                                {topic.description && (
+                                    <Text size="sm" c="dimmed">
+                                        {topic.description}
+                                    </Text>
+                                )}
                                 <Flex gap={6} mt={4} wrap="wrap">
                                     <Badge color={topic.open ? "teal" : "gray"} size="sm">
                                         <FormattedMessage
@@ -302,6 +308,14 @@ const VotingAdminPage: React.FC = () => {
                                 </Button>
                             </Flex>
                             <div className={classes.results}>
+                                <div>
+                                    <Text fw={600}>
+                                        <FormattedMessage
+                                            id={topic.open ? "pages.voting.resultsNow" : "pages.voting.results"}
+                                        />
+                                    </Text>
+                                    <VotingSummary topic={topic} />
+                                </div>
                                 <VotingResults topic={topic} />
                             </div>
                         </div>

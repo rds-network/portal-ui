@@ -24,6 +24,14 @@
     gap: 12px;
 }
 
+.state {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: light-dark(#f1f5f9, var(--mantine-color-dark-6));
+}
+
 .optionsGrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

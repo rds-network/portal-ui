@@ -26,7 +26,14 @@
     background: light-dark(#fff, var(--mantine-color-dark-7));
 }
 
+.about {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
 .results {
+    display: grid;
+    gap: 16px;
     flex-basis: 100%;
     padding-top: 12px;
     border-top: 1px solid light-dark(#e5e7eb, var(--mantine-color-dark-4));
