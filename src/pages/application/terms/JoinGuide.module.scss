@@ -305,6 +305,7 @@
     padding: 0 8px 20px;
 
     p + p,
+    p + ul,
     ul + p {
         padding-top: 12px;
     }
