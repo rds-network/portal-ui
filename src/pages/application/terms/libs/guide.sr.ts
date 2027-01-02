@@ -173,7 +173,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Da li ugovor garantuje boravak? Ima li uspešnih slučajeva?",
-                    answer: "Ugovor je zakonski osnov za privremeni boravak, ali odluku donosi MUP, zato ne možemo obećati rezultat.\n\nImamo više od 100 volontera i za sve vreme bilo je samo jedno odbijanje. Volonter je podneo nepotpunu dokumentaciju, nije je dopunio uprkos zahtevima MUP-a i nije nas obavestio. Ako MUP nešto zatraži, odmah nam pišite.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se rad zaista obavlja.",
+                    answer: "Ugovor je zakonski osnov za privremeni boravak, ali odluku donosi MUP, zato ne možemo obećati rezultat.\n\nImamo više od 100 volontera i za sve vreme bilo je samo jedno odbijanje. Volonter je podneo nepotpunu dokumentaciju, nije je dopunio uprkos zahtevima MUP-a i nije nas obavestio. Ako MUP nešto zatraži, odmah nam pišite.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se aktivnost obavlja u utvrđenom obimu i da se izveštaji o njoj svake nedelje šalju preko portala. [Kako se predaju izveštaji](#otchety)",
                 },
                 {
                     id: "semya",
@@ -199,6 +199,26 @@ export const guide: GuideContent = {
                     id: "zarabotok",
                     question: "Mogu li sa takvim boravkom da zarađujem na daljinu?",
                     answer: "Da, možete raditi na daljinu i zarađivati na svojim projektima. Ne možete se zaposliti u srpskoj firmi: na kartici piše da imate pravo na rad u skladu sa osnovom boravka, to jest volontiranjem. Za zaposlenje je potrebna [jedinstvena dozvola](https://russian.rs/kak-poluchit-razreshenie-na-rabotu-s-vnzh-volontyora).\n\nZakon posebno ne opisuje rad na daljinu za strane klijente. Poreze i svoju situaciju proverite sa savetnikom.",
+                },
+            ],
+        },
+        {
+            title: "Izveštaji i resursi",
+            items: [
+                {
+                    id: "otchety",
+                    question: "Kako se predaju izveštaji na portalu?",
+                    answer: "Izveštaj se predaje svake nedelje na ličnom nalogu, u odeljku „Novi izveštaj“. Ukupno je potrebno najmanje 10 sati nedeljno. Rad podelite na zadatke i za svaki navedite:\n\n- naziv i detaljan opis: šta ste tačno uradili;\n- datum i koliko je sati to zaista trajalo;\n- rezultat: link ili fajlove;\n- naručioca: kuratora programa koji će prihvatiti izveštaj.\n\nAko ste radili različitih dana, podelite rad na posebne zadatke. Ako nastavljate zadatak od prošle nedelje, pokažite šta je novo urađeno.\n\nKurator prihvata izveštaj ili ga vraća sa komentarom. Tada ga ispravite i ponovo pošaljite.\n\n[Uputstvo za izveštavanje](https://portal.russian.rs/reporting-guide) sa primerima i slikama otvara se nakon prijave na portal.",
+                },
+                {
+                    id: "podtverzhdenie",
+                    question: "Čime se potvrđuje rad u izveštaju?",
+                    answer: "Linkom na kome se vidi rad ili fajlovima: fotografijom, snimkom ekrana, dokumentom. Uz zadatak se može priložiti do 15 fajlova, svaki do 5 MB.\n\n- **Vodiči, članci, zakoni, „Uglavnom“, kursevi Akademije:** link do materijala u našem sistemu. Može i nacrt: za njega postoji privremeni link.\n- **IT, dizajn, društvene mreže:** GitHub, Figma, Miro, objavljena objava.\n- **Čišćenje i praćenje stanja igrališta:** fotografije sa lica mesta.\n- **Časovi:** fotografija časa ili plan časa.\n\nAko je opis kratak, a potvrde nema, izveštaj može biti vraćen.",
+                },
+                {
+                    id: "resursy",
+                    question: "Koje resurse mogu da koristim?",
+                    answer: "Nakon učlanjenja dobijate pristup portalu. U odeljku [„Naši resursi“](https://portal.russian.rs/resources) nalaze se radni linkovi:\n\n- foto-banka i video-banka dijaspore;\n- sajtovi [russian.rs](https://russian.rs) i [„Uglavnom“](https://uglavnom.rs) i ulaz u njihove redakcije;\n- [Ekomapa](https://ekomapa.rs): mapa čišćenja programa „Čist grad“;\n- kursevi [Akademije dijaspore](https://academy.russian.rs);\n- imenik MUP-a: adrese, telefoni i mejlovi odeljenja za strance.\n\nSajtovi, Ekomapa i Akademija otvoreni su za sve. Ostalo je dostupno nakon prijave na portal.",
                 },
             ],
         },

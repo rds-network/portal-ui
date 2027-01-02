@@ -2190,6 +2190,10 @@
             "optionTitle": "Naslov opcije",
             "optionDescription": "Opis",
             "upload": "Foto",
+            "noVotes": "Još niko nije glasao",
+            "result": "{count} ({percent}%)",
+            "badgeLive": "rezultati vidljivi svima",
+            "badgeAfterClose": "rezultati za volontere posle zatvaranja",
             "optionsCount": "opcija: {count}"
         },
         "pointMissionsAdmin": {

@@ -27,6 +27,7 @@ import {
 } from "src/shared/api/VotingApiService"
 import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
+import { VotingResults } from "./components/VotingResults"
 import classes from "./VotingAdminPage.module.scss"
 
 type OptionForm = {
@@ -243,10 +244,22 @@ const VotingAdminPage: React.FC = () => {
                                         />
                                     </Badge>
                                     <Badge size="sm" variant="light">
-                                        {topic.voteMode}
+                                        <FormattedMessage
+                                            id={
+                                                topic.voteMode === "MULTI"
+                                                    ? "pages.voting.modeMulti"
+                                                    : "pages.voting.modeSingle"
+                                            }
+                                        />
                                     </Badge>
                                     <Badge size="sm" variant="outline">
-                                        {topic.resultsVisibility}
+                                        <FormattedMessage
+                                            id={
+                                                topic.resultsVisibility === "LIVE"
+                                                    ? "pages.votingAdmin.badgeLive"
+                                                    : "pages.votingAdmin.badgeAfterClose"
+                                            }
+                                        />
                                     </Badge>
                                     <Badge size="sm" variant="dot">
                                         <FormattedMessage
@@ -288,6 +301,9 @@ const VotingAdminPage: React.FC = () => {
                                     <FormattedMessage id="pages.votingAdmin.delete" />
                                 </Button>
                             </Flex>
+                            <div className={classes.results}>
+                                <VotingResults topic={topic} />
+                            </div>
                         </div>
                     ))}
                 </div>

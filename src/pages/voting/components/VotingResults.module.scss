@@ -1,0 +1,48 @@
+.results {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+
+    li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+    }
+}
+
+.name {
+    overflow-wrap: anywhere;
+}
+
+.count {
+    color: var(--mantine-color-dimmed);
+    font-variant-numeric: tabular-nums;
+}
+
+.leader .name,
+.leader .count {
+    color: inherit;
+    font-weight: 600;
+}
+
+.bar {
+    grid-column: 1 / -1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: light-dark(#e2e8f0, var(--mantine-color-dark-4));
+
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: light-dark(#94a3b8, var(--mantine-color-dark-2));
+    }
+}
+
+.leader .bar span {
+    background: light-dark(#0f766e, #2dd4bf);
+}
