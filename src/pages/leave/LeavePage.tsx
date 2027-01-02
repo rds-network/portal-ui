@@ -3,11 +3,13 @@ import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import { notifications } from "@mantine/notifications"
 import { IconBeach } from "@tabler/icons-react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query"
 import dayjs from "dayjs"
+import customParseFormat from "dayjs/plugin/customParseFormat"
 import React, { useContext, useMemo, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { UserContext } from "src/app/providers/UserContext"
+import { getLeaveCoverage, LeaveCoverage } from "src/pages/leave/libs/leaveCoverage"
 import {
     LeaveRequestApiService,
     LeaveRequestDto,
@@ -17,6 +19,9 @@ import { ReportHeatMapApiService } from "src/shared/api/ReportHeatMapApiService"
 import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import classes from "./LeavePage.module.scss"
+
+// Without it a typed 01.02.2027 is read as 2 January.
+dayjs.extend(customParseFormat)
 
 const STATUS_COLOR: Record<LeaveRequestStatus, string> = {
     PENDING: "yellow",
@@ -96,6 +101,68 @@ export const LeavePage: React.FC = () => {
         return delta > 0 ? delta : null
     }, [heatmapByYear])
 
+    const currentYear = dayjs().year()
+
+    const formCoverage = useMemo(() => {
+        const { startDate, endDate } = form.values
+        const heatmap = heatmapByYear?.[String(currentYear)]
+        if (!heatmap || !startDate || !endDate || dayjs(endDate).isBefore(startDate, "day")) return null
+        return getLeaveCoverage(
+            { startDate, endDate },
+            heatmap,
+            mine.filter((item) => item.status === "ACCEPTED")
+        )
+    }, [form.values, heatmapByYear, mine, currentYear])
+
+    // Whoever decides sees the same calculation for each applicant.
+    const applicants = useMemo(() => [...new Set(pending.map((item) => item.username))], [pending])
+    const applicantTotals = useQueries({
+        queries: applicants.map((username) => ({
+            queryKey: ["leave-requests", "overtime", username, currentYear],
+            queryFn: async () => {
+                const { data } = await ReportHeatMapApiService.getVolunteerHeatMap(
+                    username,
+                    { pageNumber: 0, pageSize: 20 },
+                    {
+                        year: currentYear,
+                        contractScope: "YEAR_OVERLAP",
+                        excludeDissolutionQueued: false,
+                    } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]
+                )
+                // The search is fuzzy: take only this volunteer.
+                return (
+                    data.content?.find(
+                        (item) => item.volunteerInfo.username.toLowerCase() === username.toLowerCase()
+                    ) ?? null
+                )
+            },
+            staleTime: 5 * 60 * 1000,
+        })),
+    })
+
+    const renderCoverage = (coverage: LeaveCoverage, id: "coverageForm" | "coverageDecision") => (
+        <Text size="sm" className={coverage.shortage > 0 ? classes.shortage : classes.hint} role="status">
+            <FormattedMessage
+                id={coverage.shortage > 0 ? `pages.leave.${id}Short` : "pages.leave.coverageEnough"}
+                values={coverage}
+            />
+        </Text>
+    )
+
+    const renderApplicantCoverage = (item: LeaveRequestDto) => {
+        const query = applicantTotals[applicants.indexOf(item.username)]
+        if (!query || query.isLoading) return null
+        if (!query.data) {
+            return (
+                <Text size="sm" className={classes.hint}>
+                    <FormattedMessage id="pages.leave.coverageUnknown" />
+                </Text>
+            )
+        }
+        const accepted = history.filter((row) => row.username === item.username && row.status === "ACCEPTED")
+        return renderCoverage(getLeaveCoverage(item, query.data, accepted), "coverageDecision")
+    }
+
     const invalidate = () => {
         queryClient.invalidateQueries({ queryKey: ["leave-requests"] })
     }
@@ -169,6 +236,7 @@ export const LeavePage: React.FC = () => {
                         {item.reason}
                     </Text>
                 )}
+                {decide && item.status === "PENDING" && renderApplicantCoverage(item)}
                 <Text size="xs" className={classes.hint}>
                     {dayjs(item.createdAt).format("DD.MM.YYYY HH:mm")}
                 </Text>
@@ -270,6 +338,7 @@ export const LeavePage: React.FC = () => {
                         minRows={2}
                         {...form.getInputProps("reason")}
                     />
+                    {formCoverage && renderCoverage(formCoverage, "coverageForm")}
                     <Button type="submit" loading={creating} w="fit-content">
                         <FormattedMessage id="pages.leave.submit" />
                     </Button>
