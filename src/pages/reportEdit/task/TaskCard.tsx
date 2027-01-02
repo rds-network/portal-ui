@@ -71,10 +71,11 @@ export const TaskCard = forwardRef<TaskCardInterface, TaskCardProps>((props, ref
             .string()
             .url(intl.formatMessage({ id: locales.invalidUrl }))
             .refine(
-                (link) =>
+                // Тип результата указан явно: иначе схема и форма выводят типы друг из друга (TS7022)
+                (link): boolean =>
                     !props.materialOnly ||
                     isMaterialLink(link) ||
-                    props.isFreeLinkCustomer?.(form.getValues().customer),
+                    !!props.isFreeLinkCustomer?.(form.getValues().customer),
                 {
                     message: intl.formatMessage({ id: locales.resultMaterialOnly }),
                 }
