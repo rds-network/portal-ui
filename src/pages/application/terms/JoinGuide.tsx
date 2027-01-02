@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown"
 import { LocaleContext } from "src/app/providers/LocaleContext"
 import classes from "./JoinGuide.module.scss"
 import { guides } from "./libs/guide"
+import type { GuideRow } from "./libs/types"
 
 type PathKey = "contract" | "member"
 const PATHS: PathKey[] = ["contract", "member"]
@@ -22,6 +23,19 @@ const Markdown = ({ children }: { children: string }) => (
     >
         {children}
     </ReactMarkdown>
+)
+
+const Rows = ({ rows }: { rows: GuideRow[] }) => (
+    <dl className={classes.rows}>
+        {rows.map((row) => (
+            <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                    <Markdown>{row.value}</Markdown>
+                </dd>
+            </div>
+        ))}
+    </dl>
 )
 
 interface JoinGuideProps {
@@ -81,6 +95,7 @@ export const JoinGuide = ({ title, children }: JoinGuideProps) => {
                 <a href="#usloviya">{guide.nav.terms}</a>
                 <a href="#kak-vstupit">{guide.nav.steps}</a>
                 <a href="#programmy">{guide.nav.programs}</a>
+                {pathKey === "contract" && <a href="#otchetnost">{guide.nav.reporting}</a>}
                 <a href="#voprosy">{guide.nav.faq}</a>
                 <a href="#anketa">{guide.nav.form}</a>
             </nav>
@@ -88,16 +103,7 @@ export const JoinGuide = ({ title, children }: JoinGuideProps) => {
             <section id="usloviya" aria-live="polite">
                 <h2>{path.heading}</h2>
                 <p>{path.lead}</p>
-                <dl className={classes.rows}>
-                    {path.rows.map((row) => (
-                        <div key={row.label}>
-                            <dt>{row.label}</dt>
-                            <dd>
-                                <Markdown>{row.value}</Markdown>
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
+                <Rows rows={path.rows} />
             </section>
 
             <section id="kak-vstupit">
@@ -123,10 +129,23 @@ export const JoinGuide = ({ title, children }: JoinGuideProps) => {
                         <li key={program.title}>
                             <h3>{program.title}</h3>
                             <p>{program.text}</p>
+                            <ul>
+                                {program.tasks.map((task) => (
+                                    <li key={task}>{task}</li>
+                                ))}
+                            </ul>
                         </li>
                     ))}
                 </ul>
             </section>
+
+            {pathKey === "contract" && (
+                <section id="otchetnost">
+                    <h2>{guide.reporting.heading}</h2>
+                    <p>{guide.reporting.lead}</p>
+                    <Rows rows={guide.reporting.rows} />
+                </section>
+            )}
 
             <section id="voprosy">
                 <h2>{guide.faqHeading}</h2>

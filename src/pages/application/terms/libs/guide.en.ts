@@ -4,7 +4,14 @@ export const guide: GuideContent = {
     title: "Volunteering and membership in the Russian Diaspora",
     lead: "Terms, fee, how to join and answers to common questions. Please read this before the form: it takes a few minutes.",
     choose: "Do you need a residence permit through volunteering?",
-    nav: { terms: "Terms", steps: "How to join", programs: "What you can do", faq: "Questions", form: "Form" },
+    nav: {
+        terms: "Terms",
+        steps: "How to join",
+        programs: "What you can do",
+        reporting: "Reporting",
+        faq: "Questions",
+        form: "Form",
+    },
     paths: {
         contract: {
             option: "Yes, I need one",
@@ -14,7 +21,7 @@ export const guide: GuideContent = {
             rows: [
                 { label: "Contract term", value: "Usually **1 year** at first, then 1 or 2 years by agreement" },
                 { label: "Workload", value: "**At least 10 hours a week**" },
-                { label: "Report", value: "**Every week**, through this portal" },
+                { label: "Report", value: "**Every week**, through this portal. [Details](#otchetnost)" },
                 { label: "Format", value: "On site in Serbia, remote or mixed" },
                 { label: "Pay", value: "None: this is neither employment nor a paid internship" },
                 { label: "Membership fee", value: "**6,000 RSD a year**, in one payment after your form is approved" },
@@ -91,16 +98,104 @@ export const guide: GuideContent = {
             ],
         },
     },
-    programsHeading: "What you can do",
+    programsHeading: "What volunteers do",
     programsLead:
-        "We choose a direction based on your experience and interests. A coordinator will tell you which programs are open to you. [More about the programs](https://russian.rs/participation/#programs)",
+        "We summed up the reports for 2026: more than 5,200 reports and 53,000 hours of work. We choose a direction based on your experience and interests. A coordinator will tell you which programs are open to you. [More about the programs](https://russian.rs/participation/#programs)",
     programs: [
-        { title: "City and environment", text: "Cleanups and landscaping, playground monitoring and design." },
-        { title: "IT and design", text: "Websites, forms, portal modules, record keeping, graphics." },
-        { title: "Information and media", text: "Guides and articles, research, social media, events." },
-        { title: "Law", text: "Translating laws, letters to institutions, claims. For lawyers." },
-        { title: "Education", text: "Serbian and English courses, volunteer training." },
+        {
+            title: "City and environment",
+            text: "The largest program: almost half of the volunteers work here.",
+            tasks: [
+                "clean yards, parks, riverbanks and roadsides and mark cleanups on Ekomapa",
+                "organize joint cleanups and buy supplies",
+                "measure playgrounds, make drawings and 3D designs of yards",
+                "write and check articles about the environment, film videos",
+            ],
+        },
+        {
+            title: "Media and Uglavnom",
+            text: "Texts, filming and social media.",
+            tasks: [
+                "write, edit and fact-check articles, do interviews",
+                "run the Telegram channel and social media",
+                "edit videos and reels",
+                "take and process photos for the photo bank",
+            ],
+        },
+        {
+            title: "Information and guides",
+            text: "Guides to life in Serbia for russian.rs.",
+            tasks: [
+                "collect and check information",
+                "write new guides and update old ones",
+                "edit texts and prepare them for publication",
+                "fill in cards of craftsmen and services on Radimo",
+            ],
+        },
+        {
+            title: "Education",
+            text: "Classes and learning materials.",
+            tasks: [
+                "teach Serbian, English and Spanish",
+                "run the conversation and book clubs",
+                "write online courses for the Academy",
+                "help with CVs and interview preparation",
+            ],
+        },
+        {
+            title: "Law",
+            text: "Serbian laws in Russian. The program is meant for lawyers.",
+            tasks: [
+                "translate laws from Serbian",
+                "check terms and edit translations",
+                "fill in law cards and publish them on the site",
+            ],
+        },
+        {
+            title: "IT",
+            text: "Diaspora websites and services: the portal, Radimo, forms.",
+            tasks: ["build and fix features", "review code and test", "look after security and data protection"],
+        },
+        {
+            title: "Design",
+            text: "Graphics and interfaces.",
+            tasks: ["design websites and apps", "design posts, posters and merch", "make illustrations and typefaces"],
+        },
+        {
+            title: "Coordination",
+            text: "Help for the team and new volunteers.",
+            tasks: ["answer applicants and help with documents", "prepare contracts", "check reports"],
+        },
     ],
+    reporting: {
+        heading: "Reporting",
+        lead: "Reports are for those with a volunteer contract. They confirm that you really do the work, including for the Ministry of the Interior (MUP).",
+        rows: [
+            {
+                label: "Where",
+                value: "In your account on this portal, under “New report”. We give you access after the contract is signed",
+            },
+            { label: "How often", value: "**One report a week** with all the tasks of that week" },
+            { label: "Deadline", value: "No later than **Monday** of the following week" },
+            { label: "Hours", value: "**At least 10 hours** a week. Overtime is kept and can cover leave" },
+            {
+                label: "What to include",
+                value: "For each task: what you did, the date, the hours, the result and the coordinator who will accept the work. [How to fill it in](#otchety)",
+            },
+            {
+                label: "Proof",
+                value: "A link or files. [What counts](#podtverzhdenie). Mark a cleanup on [Ekomapa](https://ekomapa.rs) first: the report is accepted once the point is approved there",
+            },
+            {
+                label: "Review",
+                value: "Up to 7 days. If a report is returned with a comment, correct it and send it again",
+            },
+            {
+                label: "If you cannot make it",
+                value: "Tell your coordinator in advance. If there is no report for two weeks and you have not agreed on this, the contract may be terminated and MUP informed",
+            },
+        ],
+    },
     faqHeading: "Common questions",
     faqLead: "Answers to what people most often ask us by email.",
     faq: [
@@ -205,7 +300,7 @@ export const guide: GuideContent = {
                 {
                     id: "otchety",
                     question: "How do I submit reports on the portal?",
-                    answer: "You submit a report every week in your account, under “New report”. It must add up to at least 10 hours a week. Split the work into tasks and for each one give:\n\n- a name and a detailed description of what you did;\n- the date and how many hours it actually took;\n- the result: a link or files;\n- the customer: the program coordinator who will accept the report.\n\nIf you worked on different days, split the work into separate tasks. If you are continuing a task from last week, show what is new.\n\nThe coordinator accepts the report or returns it with a comment. In that case correct it and send it again.\n\nThe [reporting guide](https://portal.russian.rs/reporting-guide) with examples and pictures opens after you log in to the portal.",
+                    answer: "Submit the report for each week no later than Monday of the following week, in your account under “New report”. It must add up to at least 10 hours a week. Split the work into tasks and for each one give:\n\n- a name and a detailed description of what you did;\n- the date and how many hours it actually took;\n- the result: a link or files;\n- the customer: the program coordinator who will accept the report.\n\nIf you worked on different days, split the work into separate tasks. If you are continuing a task from last week, show what is new.\n\nThe coordinator accepts the report or returns it with a comment. In that case correct it and send it again.\n\nThe [reporting guide](https://portal.russian.rs/reporting-guide) with examples and pictures opens after you log in to the portal.",
                 },
                 {
                     id: "podtverzhdenie",

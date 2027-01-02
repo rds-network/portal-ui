@@ -4,7 +4,14 @@ export const guide: GuideContent = {
     title: "Volontiranje i članstvo u Ruskoj dijaspori",
     lead: "Uslovi, članarina, način pristupanja i odgovori na česta pitanja. Pročitajte pre upitnika: potrebno je nekoliko minuta.",
     choose: "Da li vam je potreban boravak po osnovu volontiranja?",
-    nav: { terms: "Uslovi", steps: "Kako pristupiti", programs: "Čime se baviti", faq: "Pitanja", form: "Upitnik" },
+    nav: {
+        terms: "Uslovi",
+        steps: "Kako pristupiti",
+        programs: "Čime se baviti",
+        reporting: "Izveštavanje",
+        faq: "Pitanja",
+        form: "Upitnik",
+    },
     paths: {
         contract: {
             option: "Da, potreban je",
@@ -17,7 +24,7 @@ export const guide: GuideContent = {
                     value: "Prve godine obično **1 godina**, zatim 1 ili 2 godine po dogovoru",
                 },
                 { label: "Obim rada", value: "**Najmanje 10 sati nedeljno**" },
-                { label: "Izveštaj", value: "**Svake nedelje**, preko ovog portala" },
+                { label: "Izveštaj", value: "**Svake nedelje**, preko ovog portala. [Detaljnije](#otchetnost)" },
                 { label: "Način rada", value: "Na licu mesta u Srbiji, na daljinu ili kombinovano" },
                 { label: "Zarada", value: "Ne isplaćuje se: ovo nije zaposlenje ni plaćena praksa" },
                 { label: "Članarina", value: "**6000 dinara godišnje**, jednom uplatom nakon odobrenja upitnika" },
@@ -94,16 +101,112 @@ export const guide: GuideContent = {
             ],
         },
     },
-    programsHeading: "Čime se možete baviti",
+    programsHeading: "Čime se bave volonteri",
     programsLead:
-        "Pravac biramo prema vašem iskustvu i interesovanjima. Koji su programi otvoreni za vas, reći će vam koordinator. [Više o programima](https://russian.rs/participation/#programs)",
+        "Sažeto iz izveštaja za 2026. godinu: više od 5200 izveštaja i 53 hiljade sati rada. Pravac biramo prema vašem iskustvu i interesovanjima. Koji su programi otvoreni za vas, reći će vam koordinator. [Više o programima](https://russian.rs/participation/#programs)",
     programs: [
-        { title: "Grad i ekologija", text: "Čišćenje i uređenje, praćenje stanja i projekti dečjih igrališta." },
-        { title: "IT i dizajn", text: "Sajtovi, obrasci, moduli portala, evidencija, grafika." },
-        { title: "Informacije i mediji", text: "Vodiči i članci, istraživanje, društvene mreže, događaji." },
-        { title: "Pravo", text: "Prevod zakona, dopisi institucijama, prigovori. Za pravnike." },
-        { title: "Obuka", text: "Kursevi srpskog i engleskog, obuka volontera." },
+        {
+            title: "Grad i ekologija",
+            text: "Najveći program: ovde radi skoro polovina volontera.",
+            tasks: [
+                "čiste dvorišta, parkove, obale i pored puteva i beleže čišćenja na Ekomapi",
+                "pripremaju zajedničke akcije i kupuju opremu",
+                "mere dečja igrališta, izrađuju crteže i 3D projekte dvorišta",
+                "pišu i proveravaju članke o ekologiji, snimaju video",
+            ],
+        },
+        {
+            title: "Mediji i „Uglavnom“",
+            text: "Tekstovi, snimanje i društvene mreže.",
+            tasks: [
+                "pišu, uređuju i proveravaju članke, rade intervjue",
+                "vode Telegram kanal i društvene mreže",
+                "montiraju video i rilsove",
+                "fotografišu i obrađuju slike za foto-banku",
+            ],
+        },
+        {
+            title: "Informacije i vodiči",
+            text: "Uputstva za život u Srbiji za sajt russian.rs.",
+            tasks: [
+                "prikupljaju i proveravaju informacije",
+                "pišu nove vodiče i ažuriraju stare",
+                "uređuju tekstove i pripremaju ih za objavu",
+                "popunjavaju kartice majstora i usluga na Radimu",
+            ],
+        },
+        {
+            title: "Obrazovanje",
+            text: "Časovi i nastavni materijali.",
+            tasks: [
+                "drže časove srpskog, engleskog i španskog",
+                "vode konverzacijski i čitalački klub",
+                "pišu onlajn kurseve za Akademiju",
+                "pomažu oko biografije i pripreme za razgovor za posao",
+            ],
+        },
+        {
+            title: "Pravo",
+            text: "Zakoni Srbije na ruskom. Program je namenjen pravnicima.",
+            tasks: [
+                "prevode zakone sa srpskog",
+                "proveravaju termine i uređuju prevod",
+                "popunjavaju kartice zakona i objavljuju ih na sajtu",
+            ],
+        },
+        {
+            title: "IT",
+            text: "Sajtovi i servisi dijaspore: portal, Radimo, obrasci.",
+            tasks: [
+                "razvijaju i ispravljaju funkcije",
+                "pregledaju kod i testiraju",
+                "brinu o bezbednosti i zaštiti podataka",
+            ],
+        },
+        {
+            title: "Dizajn",
+            text: "Grafika i interfejsi.",
+            tasks: [
+                "izrađuju makete sajtova i aplikacija",
+                "oblikuju objave, plakate i promo materijal",
+                "rade ilustracije i fontove",
+            ],
+        },
+        {
+            title: "Koordinacija",
+            text: "Pomoć timu i novim volonterima.",
+            tasks: ["odgovaraju kandidatima i pomažu oko dokumenata", "pripremaju ugovore", "proveravaju izveštaje"],
+        },
     ],
+    reporting: {
+        heading: "Izveštavanje",
+        lead: "Izveštaji su potrebni onima koji imaju ugovor o volontiranju. Oni potvrđuju da zaista radite, između ostalog i za MUP.",
+        rows: [
+            {
+                label: "Gde",
+                value: "Na ličnom nalogu na ovom portalu, odeljak „Novi izveštaj“. Pristup dajemo nakon potpisivanja ugovora",
+            },
+            { label: "Koliko često", value: "**Jedan izveštaj nedeljno**, sa svim zadacima te nedelje" },
+            { label: "Rok", value: "Najkasnije u **ponedeljak** naredne nedelje" },
+            { label: "Norma", value: "**Najmanje 10 sati** nedeljno. Višak sati se čuva i može da pokrije odmor" },
+            {
+                label: "Šta navesti",
+                value: "Za svaki zadatak: šta ste uradili, datum, sate, rezultat i kuratora koji će prihvatiti rad. [Kako popuniti](#otchety)",
+            },
+            {
+                label: "Potvrda",
+                value: "Link ili fajlovi. [Šta se prihvata](#podtverzhdenie). Čišćenje prvo zabeležite na [Ekomapi](https://ekomapa.rs): izveštaj se prihvata kada tamo odobre tačku",
+            },
+            {
+                label: "Provera",
+                value: "Do 7 dana. Ako je izveštaj vraćen sa primedbom, ispravite ga i ponovo pošaljite",
+            },
+            {
+                label: "Ako ne stižete",
+                value: "Javite kuratoru unapred. Ako dve nedelje nema izveštaja, a to niste dogovorili, ugovor može biti raskinut i MUP obavešten",
+            },
+        ],
+    },
     faqHeading: "Česta pitanja",
     faqLead: "Odgovori na ono što nas najčešće pitate u porukama.",
     faq: [
@@ -208,7 +311,7 @@ export const guide: GuideContent = {
                 {
                     id: "otchety",
                     question: "Kako se predaju izveštaji na portalu?",
-                    answer: "Izveštaj se predaje svake nedelje na ličnom nalogu, u odeljku „Novi izveštaj“. Ukupno je potrebno najmanje 10 sati nedeljno. Rad podelite na zadatke i za svaki navedite:\n\n- naziv i detaljan opis: šta ste tačno uradili;\n- datum i koliko je sati to zaista trajalo;\n- rezultat: link ili fajlove;\n- naručioca: kuratora programa koji će prihvatiti izveštaj.\n\nAko ste radili različitih dana, podelite rad na posebne zadatke. Ako nastavljate zadatak od prošle nedelje, pokažite šta je novo urađeno.\n\nKurator prihvata izveštaj ili ga vraća sa komentarom. Tada ga ispravite i ponovo pošaljite.\n\n[Uputstvo za izveštavanje](https://portal.russian.rs/reporting-guide) sa primerima i slikama otvara se nakon prijave na portal.",
+                    answer: "Izveštaj za nedelju predaje se najkasnije u ponedeljak naredne nedelje, na ličnom nalogu, u odeljku „Novi izveštaj“. Ukupno je potrebno najmanje 10 sati nedeljno. Rad podelite na zadatke i za svaki navedite:\n\n- naziv i detaljan opis: šta ste tačno uradili;\n- datum i koliko je sati to zaista trajalo;\n- rezultat: link ili fajlove;\n- naručioca: kuratora programa koji će prihvatiti izveštaj.\n\nAko ste radili različitih dana, podelite rad na posebne zadatke. Ako nastavljate zadatak od prošle nedelje, pokažite šta je novo urađeno.\n\nKurator prihvata izveštaj ili ga vraća sa komentarom. Tada ga ispravite i ponovo pošaljite.\n\n[Uputstvo za izveštavanje](https://portal.russian.rs/reporting-guide) sa primerima i slikama otvara se nakon prijave na portal.",
                 },
                 {
                     id: "podtverzhdenie",
