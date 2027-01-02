@@ -103,7 +103,6 @@ export const guide: GuideContent = {
         { title: "Informacije i mediji", text: "Vodiči i članci, istraživanje, društvene mreže, događaji." },
         { title: "Pravo", text: "Prevod zakona, dopisi institucijama, prigovori. Za pravnike." },
         { title: "Obuka", text: "Kursevi srpskog i engleskog, obuka volontera." },
-        { title: "Psihološka podrška", text: "Materijali, seminari, pomoć emigrantima. Za psihologe." },
     ],
     faqHeading: "Česta pitanja",
     faqLead: "Odgovori na ono što nas najčešće pitate u porukama.",
@@ -119,7 +118,7 @@ export const guide: GuideContent = {
                 {
                     id: "kto",
                     question: "Ko može da pristupi? Da li su potrebni diploma i srpski?",
-                    answer: "Može da pristupi svaka punoletna osoba koja govori ruski i živi u Srbiji. Diploma je važna samo tamo gde posao to zahteva: program „Pravo“ je za pravnike, psihološka podrška za psihologe. U ostalim programima važniji su veštine i iskustvo.\n\nU upitniku nema uslova o nivou srpskog. Ali ugovor je na srpskom i treba da razumete šta potpisujete.",
+                    answer: "Može da pristupi svaka punoletna osoba koja govori ruski i zakonito boravi u Srbiji. Državljanstvo nije važno: primamo državljane Rusije, Kazahstana, Kirgistana i drugih zemalja.\n\nDiploma je potrebna samo za program „Pravo“, koji je za pravnike. U ostalim programima važniji su veštine i iskustvo. U upitniku nema uslova o nivou srpskog. Ali ugovor je na srpskom i treba da razumete šta potpisujete.",
                 },
                 {
                     id: "udalenno",
@@ -154,17 +153,17 @@ export const guide: GuideContent = {
                 {
                     id: "rashody",
                     question: "Koji su troškovi osim članarine?",
-                    answer: "Organizacija nema drugih obaveznih uplata. Kada podnosite zahtev za boravak, sami plaćate:\n\n- državnu taksu, oko 24.400 dinara. Tačan iznos prikazuje portal pri plaćanju;\n- slanje dokumenata poštom;\n- potvrdu iz banke, ako je banka naplaćuje.",
+                    answer: "Nemamo drugih obaveznih uplata: samo članarina od 6000 dinara jednom godišnje. Kada podnosite zahtev za boravak, sami plaćate:\n\n- državnu taksu, oko 24.400 dinara. Tačan iznos prikazuje portal pri plaćanju;\n- slanje dokumenata poštom;\n- potvrdu iz banke, ako je banka naplaćuje.",
                 },
                 {
                     id: "bank",
                     question: "Da li su potrebni novac na računu i osiguranje?",
-                    answer: "MUP proverava da li imate sredstva za život. Obično se prilaže zvanična potvrda banke sa pečatom. Iznos nije zvanično propisan. Po iskustvu naših volontera, bilo je dovoljno 1000 evra ili više i tada zdravstveno osiguranje nije traženo. Odlučuje MUP, zato budite spremni da ga sami ugovorite.\n\nOrganizacija ne daje novac za život i nije sponzor. Ako banka neće da vam otvori račun, pišite nam pre podnošenja.",
+                    answer: "Po zakonu ne, ali preporučujemo da pripremite oba dokumenta. U članu 8 Pravilnika o odobrenju privremenog boravka („Službeni glasnik RS“, br. 6/2024) potvrda iz banke i osiguranje nisu na spisku dokumenata za volontere. U praksi ih pojedine policijske uprave ipak traže.\n\nDa ne biste gubili vreme, priložite zvaničnu potvrdu banke sa pečatom. Iznos nije propisan. Po iskustvu naših volontera, bilo je dovoljno 1000 evra ili više. Ako banka neće da vam otvori račun, pišite nam pre podnošenja.\n\nOrganizacija ne daje novac za život i nije sponzor.",
                 },
                 {
                     id: "dokumenty",
                     question: "Koja dokumenta dajete za boravak, a šta treba od mene?",
-                    answer: "**Od organizacije:** ugovor o volontiranju, potvrda o upisu u evidenciju Ministarstva rada, potvrda iz APR-a i program volontiranja.\n\n**Od vas:** pasoš (važi najmanje 3 meseca duže od boravka), beli karton ne stariji od 30 dana, dokumenta od stanodavca, potvrda iz banke, fotografija i kartica za plaćanje takse.\n\nZahtev podnosite sami, onlajn. [Detaljno uputstvo na ruskom](https://russian.rs/guides/vnzh-po-volonterstvu-v-serbii)",
+                    answer: "**Od organizacije:** ugovor o volontiranju, potvrda o upisu u evidenciju Ministarstva rada, potvrda iz APR-a i program volontiranja.\n\n**Od vas:** pasoš (važi najmanje 3 meseca duže od boravka), beli karton ne stariji od 30 dana, dokumenta od stanodavca, fotografija i kartica za plaćanje takse. Preporučujemo i [potvrdu iz banke](#bank).\n\nZahtev podnosite sami, onlajn. [Detaljno uputstvo na ruskom](https://russian.rs/guides/vnzh-po-volonterstvu-v-serbii)",
                 },
             ],
         },
@@ -174,7 +173,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Da li ugovor garantuje boravak? Ima li uspešnih slučajeva?",
-                    answer: "Da, uspešnih slučajeva ima: boravak je dobilo više od 100 naših volontera. Ali ugovor nije garancija. On je zakonski osnov za privremeni boravak, a odluku donosi MUP.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se rad zaista obavlja.",
+                    answer: "Ugovor je zakonski osnov za privremeni boravak, ali odluku donosi MUP, zato ne možemo obećati rezultat.\n\nObično imamo 150–200 volontera i za sve vreme bilo je samo jedno odbijanje. Volonter je podneo nepotpunu dokumentaciju, nije je dopunio uprkos zahtevima MUP-a i nije nas obavestio. Ako MUP nešto zatraži, odmah nam pišite.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se rad zaista obavlja.",
                 },
                 {
                     id: "semya",
@@ -189,7 +188,7 @@ export const guide: GuideContent = {
                 {
                     id: "prodlenie",
                     question: "Mogu li da produžim ugovor i boravak? Da li se vreme računa za stalno nastanjenje?",
-                    answer: "Da. Boravak po osnovu volontiranja obično se izdaje na godinu dana, a zatim se produžava. Druge godine ugovor može biti na 1 ili 2 godine, a članarina se plaća za ceo period.\n\nZa produženje pritisnite „Produži“ u svom nalogu, uplatite članarinu i pošaljite uplatnicu, pasoš i obe strane kartice boravka. Ne smete imati dugovanja u izveštajima. Zahtev za produženje boravka možete podneti 3 meseca pre isteka. Produženjem se period za stalno nastanjenje ne prekida.",
+                    answer: "Da. Boravak po osnovu volontiranja obično se izdaje na godinu dana, a zatim se produžava. Druge godine ugovor može biti na 1 ili 2 godine, a članarina se plaća za svaku godinu ugovora.\n\nZa produženje pritisnite „Produži“ u svom nalogu, uplatite članarinu i pošaljite uplatnicu, pasoš i obe strane kartice boravka. Ne smete imati dugovanja u izveštajima. Zahtev za produženje boravka možete podneti 3 meseca pre isteka. Produženjem se period za stalno nastanjenje ne prekida.",
                 },
                 {
                     id: "smena",
@@ -214,7 +213,7 @@ export const guide: GuideContent = {
                 {
                     id: "prava",
                     question: "Koja prava ima volonter?",
-                    answer: "Možete odbiti zadatak ako je protivan zakonu ili ugovoru, može naneti štetu vama ili drugima ili je za vas moralno neprihvatljiv.\n\nOrganizacija o svom trošku osigurava volontera od povreda i profesionalnih bolesti. Na zahtev izdajemo potvrdu o periodu i sadržaju vašeg rada, na osnovu evidencije.",
+                    answer: "Možete odbiti zadatak ako je protivan zakonu ili ugovoru, može naneti štetu vama ili drugima ili je za vas moralno neprihvatljiv.",
                 },
                 {
                     id: "obyazannosti",

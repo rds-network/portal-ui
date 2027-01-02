@@ -100,7 +100,6 @@ export const guide: GuideContent = {
         { title: "Information and media", text: "Guides and articles, research, social media, events." },
         { title: "Law", text: "Translating laws, letters to institutions, claims. For lawyers." },
         { title: "Education", text: "Serbian and English courses, volunteer training." },
-        { title: "Psychological support", text: "Materials, seminars, help for emigrants. For psychologists." },
     ],
     faqHeading: "Common questions",
     faqLead: "Answers to what people most often ask us by email.",
@@ -116,7 +115,7 @@ export const guide: GuideContent = {
                 {
                     id: "kto",
                     question: "Who can join? Do I need a degree or Serbian?",
-                    answer: "Any Russian-speaking adult living in Serbia can join. A degree matters only where the work requires it: the Law program is for lawyers, psychological support is for psychologists. Elsewhere skills and experience count more.\n\nThe form sets no required level of Serbian. But the contract is in Serbian, and you need to understand what you sign.",
+                    answer: "Any Russian-speaking adult who is in Serbia legally can join. Citizenship does not matter: we accept citizens of Russia, Kazakhstan, Kyrgyzstan and other countries.\n\nA degree is needed only for the Law program, which is for lawyers. Elsewhere skills and experience count more. The form sets no required level of Serbian. But the contract is in Serbian, and you need to understand what you sign.",
                 },
                 {
                     id: "udalenno",
@@ -151,17 +150,17 @@ export const guide: GuideContent = {
                 {
                     id: "rashody",
                     question: "What other costs are there besides the fee?",
-                    answer: "The organization has no other mandatory payments. When you apply for the permit, you pay yourself:\n\n- the state fee, about 24,400 RSD. The portal shows the exact amount when you pay;\n- postage for your documents;\n- the bank statement, if your bank charges for it.",
+                    answer: "We have no other mandatory payments: only the membership fee of 6,000 RSD once a year. When you apply for the permit, you pay yourself:\n\n- the state fee, about 24,400 RSD. The portal shows the exact amount when you pay;\n- postage for your documents;\n- the bank statement, if your bank charges for it.",
                 },
                 {
                     id: "bank",
                     question: "Do I need money in an account and insurance?",
-                    answer: "MUP checks that you have means to live on. People usually attach an official stamped bank statement. No amount is officially set. In our volunteers' experience 1,000 euros or more was enough, and health insurance was then not requested. MUP decides, so be ready to take out insurance yourself.\n\nThe organization does not give money for living costs or act as a sponsor. If no bank will open an account for you, write to us before you apply.",
+                    answer: "By law, no, but we recommend preparing both. Article 8 of the Rulebook on approving temporary residence (Official Gazette of RS, No. 6/2024) does not include a bank statement or insurance in the list of documents for volunteers. In practice some MUP offices still ask for them.\n\nTo save time, attach an official stamped bank statement. No amount is set. In our volunteers' experience, 1,000 euros or more was enough. If no bank will open an account for you, write to us before you apply.\n\nThe organization does not give money for living costs or act as a sponsor.",
                 },
                 {
                     id: "dokumenty",
                     question: "Which documents do you provide, and what do I need?",
-                    answer: "**From the organization:** the volunteering contract, proof of registration with the Ministry of Labour, the APR certificate and the volunteering program.\n\n**From you:** a passport (valid at least 3 months longer than the permit), a white card no older than 30 days, documents from your landlord, a bank statement, a photo and a card to pay the state fee.\n\nYou apply yourself, online. [Step-by-step guide in Russian](https://russian.rs/guides/vnzh-po-volonterstvu-v-serbii)",
+                    answer: "**From the organization:** the volunteering contract, proof of registration with the Ministry of Labour, the APR certificate and the volunteering program.\n\n**From you:** a passport (valid at least 3 months longer than the permit), a white card no older than 30 days, documents from your landlord, a photo and a card to pay the state fee. We also recommend [a bank statement](#bank).\n\nYou apply yourself, online. [Step-by-step guide in Russian](https://russian.rs/guides/vnzh-po-volonterstvu-v-serbii)",
                 },
             ],
         },
@@ -171,7 +170,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Does the contract guarantee a permit? Have people received one?",
-                    answer: "Yes, people have: more than 100 of our volunteers have received a permit. But the contract is not a guarantee. It is a legal basis for temporary residence, and the Ministry of the Interior (MUP) makes the decision.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
+                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe usually have 150–200 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
                 },
                 {
                     id: "semya",
@@ -186,7 +185,7 @@ export const guide: GuideContent = {
                 {
                     id: "prodlenie",
                     question: "Can I renew the contract and permit? Does the time count towards permanent residence?",
-                    answer: "Yes. A volunteering permit is usually issued for a year and then renewed. In the second year the contract can be for 1 or 2 years, and the fee is paid for the whole term.\n\nTo renew, press “Extend” in your account, pay the fee and send the receipt, your passport and both sides of your permit card. You must have no overdue reports. You can apply to renew the permit 3 months before it expires. Renewal does not interrupt the period required for permanent residence.",
+                    answer: "Yes. A volunteering permit is usually issued for a year and then renewed. In the second year the contract can be for 1 or 2 years, and the fee is paid for each year of the contract.\n\nTo renew, press “Extend” in your account, pay the fee and send the receipt, your passport and both sides of your permit card. You must have no overdue reports. You can apply to renew the permit 3 months before it expires. Renewal does not interrupt the period required for permanent residence.",
                 },
                 {
                     id: "smena",
@@ -211,7 +210,7 @@ export const guide: GuideContent = {
                 {
                     id: "prava",
                     question: "What rights does a volunteer have?",
-                    answer: "You can refuse a task if it breaks the law or the contract, could harm you or others, or is morally unacceptable to you.\n\nThe organization insures volunteers against injury and occupational disease at its own expense. On request we issue a confirmation of the period and content of your work, based on our records.",
+                    answer: "You can refuse a task if it breaks the law or the contract, could harm you or others, or is morally unacceptable to you.",
                 },
                 {
                     id: "obyazannosti",
