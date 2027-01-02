@@ -170,7 +170,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Does the contract guarantee a permit? Have people received one?",
-                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe have more than 100 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
+                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe have more than 100 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why it is important to volunteer for the agreed number of hours and to submit your reports on the portal every week. [How to submit reports](#otchety)",
                 },
                 {
                     id: "semya",
@@ -196,6 +196,26 @@ export const guide: GuideContent = {
                     id: "zarabotok",
                     question: "Can I earn money remotely with this permit?",
                     answer: "Yes, you can work remotely and earn from your own projects. You cannot take a job in a Serbian company on this permit: the card states the right to work in accordance with its basis, that is, volunteering. Employment requires a [single permit](https://russian.rs/kak-poluchit-razreshenie-na-rabotu-s-vnzh-volontyora).\n\nThe law does not specifically describe remote work for foreign clients. Check taxes and your own situation with an adviser.",
+                },
+            ],
+        },
+        {
+            title: "Reports and resources",
+            items: [
+                {
+                    id: "otchety",
+                    question: "How do I submit reports on the portal?",
+                    answer: "You submit a report every week in your account, under “New report”. It must add up to at least 10 hours a week. Split the work into tasks and for each one give:\n\n- a name and a detailed description of what you did;\n- the date and how many hours it actually took;\n- the result: a link or files;\n- the customer: the program coordinator who will accept the report.\n\nIf you worked on different days, split the work into separate tasks. If you are continuing a task from last week, show what is new.\n\nThe coordinator accepts the report or returns it with a comment. In that case correct it and send it again.\n\nThe [reporting guide](https://portal.russian.rs/reporting-guide) with examples and pictures opens after you log in to the portal.",
+                },
+                {
+                    id: "podtverzhdenie",
+                    question: "How do I prove the work in a report?",
+                    answer: "With a link that shows the work, or with files: a photo, a screenshot, a document. You can attach up to 15 files to a task, up to 5 MB each.\n\n- **Guides, articles, laws, Uglavnom, Academy courses:** a link to the material in our system. A draft is fine too: it has a temporary link.\n- **IT, design, social media:** GitHub, Figma, Miro, a published post.\n- **Cleanups and playground monitoring:** photos from the site.\n- **Classes:** a photo of the class or a lesson plan.\n\nIf the description is short and there is no proof, the report may be returned.",
+                },
+                {
+                    id: "resursy",
+                    question: "What resources can I use?",
+                    answer: "After you join, you get access to the portal. The [“Our resources”](https://portal.russian.rs/resources) section collects working links:\n\n- the diaspora photo and video banks;\n- the [russian.rs](https://russian.rs) and [Uglavnom](https://uglavnom.rs) websites and the login to their editorial offices;\n- [Ekomapa](https://ekomapa.rs): the map of Clean City cleanups;\n- [Diaspora Academy](https://academy.russian.rs) courses;\n- the MUP directory: addresses, phone numbers and emails of the departments for foreigners.\n\nThe websites, Ekomapa and the Academy are open to everyone. The rest is available after you log in to the portal.",
                 },
             ],
         },

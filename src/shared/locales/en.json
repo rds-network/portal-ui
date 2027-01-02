@@ -2194,6 +2194,10 @@
             "optionTitle": "Option title",
             "optionDescription": "Description",
             "upload": "Photo",
+            "noVotes": "No votes yet",
+            "result": "{count} ({percent}%)",
+            "badgeLive": "results visible to all",
+            "badgeAfterClose": "results for volunteers after closing",
             "optionsCount": "options: {count}"
         },
         "pointMissionsAdmin": {
