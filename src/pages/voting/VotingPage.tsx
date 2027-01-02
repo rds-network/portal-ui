@@ -8,6 +8,7 @@ import { VotingApiService, VotingTopicDto } from "src/shared/api/VotingApiServic
 import { setDocumentTitleByLocale } from "src/shared/hooks/useDocumentTitle"
 import { SuccessNotification } from "src/shared/notifications/SuccessNotification"
 import { ImageCarousel } from "./components/ImageCarousel"
+import { VotingSummary } from "./components/VotingSummary"
 import classes from "./VotingPage.module.scss"
 
 const TopicCard: React.FC<{ topic: VotingTopicDto; compact?: boolean }> = ({ topic, compact }) => {
@@ -20,6 +21,9 @@ const TopicCard: React.FC<{ topic: VotingTopicDto; compact?: boolean }> = ({ top
     }, [topic.id, topic.myOptionIds])
 
     const multi = topic.voteMode === "MULTI"
+    const myVotes = topic.options
+        .filter((option) => topic.myOptionIds?.includes(option.id))
+        .map((option) => `«${option.title}»`)
     const maxCount = useMemo(
         () => Math.max(1, ...(topic.options.map((o) => o.voteCount ?? 0) || [1])),
         [topic.options]
@@ -88,6 +92,35 @@ const TopicCard: React.FC<{ topic: VotingTopicDto; compact?: boolean }> = ({ top
                 </Flex>
             </Flex>
 
+            <div className={classes.state}>
+                {myVotes.length > 0 ? (
+                    <Text size="sm">
+                        <FormattedMessage
+                            id={topic.open ? "pages.voting.myVoteOpen" : "pages.voting.myVote"}
+                            values={{ name: myVotes.join(", ") }}
+                        />
+                    </Text>
+                ) : (
+                    topic.open && (
+                        <Text size="sm">
+                            <FormattedMessage id={multi ? "pages.voting.howToMulti" : "pages.voting.howTo"} />
+                        </Text>
+                    )
+                )}
+                {topic.resultsVisible ? (
+                    <div>
+                        <Text fw={600}>
+                            <FormattedMessage id={topic.open ? "pages.voting.resultsNow" : "pages.voting.results"} />
+                        </Text>
+                        <VotingSummary topic={topic} />
+                    </div>
+                ) : (
+                    <Text size="sm" c="dimmed">
+                        <FormattedMessage id="pages.voting.resultsHidden" />
+                    </Text>
+                )}
+            </div>
+
             {compact ? (
                 <Button component={Link} to={`/voting/${topic.id}`} variant="light">
                     <FormattedMessage id="pages.voting.openTopic" />
@@ -148,11 +181,6 @@ const TopicCard: React.FC<{ topic: VotingTopicDto; compact?: boolean }> = ({ top
                                 <FormattedMessage id="pages.voting.submit" />
                             </Button>
                         </Flex>
-                    )}
-                    {!topic.open && !topic.resultsVisible && (
-                        <Text size="sm" c="dimmed">
-                            <FormattedMessage id="pages.voting.resultsHidden" />
-                        </Text>
                     )}
                 </>
             )}
