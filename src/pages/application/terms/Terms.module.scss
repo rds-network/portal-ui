@@ -15,7 +15,20 @@
     @include s.title;
 }
 
+.consent {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+}
+
 .button {
-    margin-top: 1rem;
-    width: fit-content;
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+@media (max-width: 40em) {
+    .button {
+        align-self: stretch;
+    }
 }

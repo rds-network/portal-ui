@@ -565,7 +565,7 @@
             "hint": "Javni tekst na /application. Prazna polja koriste i18n / markdown iz jezika.",
             "fieldTitle": "Naslov",
             "fieldBody": "Tekst (markdown)",
-            "bodyHelp": "Ostavi prazno da se koristi podrazumevani markdown iz jezika",
+            "bodyHelp": "Ostavi prazno da se prikaže stranica sa uslovima, koracima i čestim pitanjima. Tvoj tekst je zamenjuje u celini",
             "agree1": "Polje 1 (HTML)",
             "agree2": "Polje 2 (HTML)",
             "agreeHelp": "Možete ubaciti linkove: <a href='…' target='_blank'>…</a>",

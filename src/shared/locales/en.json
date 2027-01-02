@@ -565,7 +565,7 @@
             "hint": "Public copy on /application. Blank fields fall back to i18n / markdown locales.",
             "fieldTitle": "Title",
             "fieldBody": "Body (markdown)",
-            "bodyHelp": "Leave empty to use the default markdown from locales",
+            "bodyHelp": "Leave empty to show the page with terms, steps and common questions. Your text replaces it entirely",
             "agree1": "Checkbox 1 (HTML)",
             "agree2": "Checkbox 2 (HTML)",
             "agreeHelp": "You can insert links: <a href='…' target='_blank'>…</a>",
