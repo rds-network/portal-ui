@@ -19,6 +19,7 @@ import { ProgramCuratorApiService } from "src/shared/api/ProgramCuratorApiServic
 import { UserAccountApiService } from "src/shared/api/user/UserApiService"
 import { WorkAssignmentApiService } from "src/shared/api/WorkAssignmentApiService"
 import {
+    isYearReviewPromoted,
     yearReviewDefaultYear,
     YearReviewApiService,
 } from "src/shared/api/YearReviewApiService"
@@ -127,7 +128,7 @@ export function NavItem({
         enabled: !!showYearReviewReady && !!user,
         staleTime: 60_000,
     })
-    const yearReviewReady = !!yearReview?.ready
+    const yearReviewReady = isYearReviewPromoted() && !!yearReview?.ready
 
     if (curatorInbox) {
         const ok =
