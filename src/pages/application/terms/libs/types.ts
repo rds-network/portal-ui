@@ -19,11 +19,13 @@ export type GuideContent = {
     title: string
     lead: string
     choose: string
-    nav: { terms: string; steps: string; programs: string; faq: string; form: string }
+    nav: { terms: string; steps: string; programs: string; reporting: string; faq: string; form: string }
     paths: { contract: GuidePath; member: GuidePath }
     programsHeading: string
     programsLead: string
-    programs: { title: string; text: string }[]
+    programs: { title: string; text: string; tasks: string[] }[]
+    /** Shown only on the contract path: members do not report. */
+    reporting: { heading: string; lead: string; rows: GuideRow[] }
     faqHeading: string
     faqLead: string
     faq: { title: string; items: GuideQuestion[] }[]
