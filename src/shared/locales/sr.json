@@ -1657,7 +1657,7 @@
         },
         "leave": {
             "title": "Odmor",
-            "description": "Zatražite odmor: odobreni dani ne ulaze u normu sati i ne povećavaju kašnjenje izveštaja.",
+            "description": "Odmor se koristi na račun viška sati: sate za te dane treba odraditi. Odobren odmor ne povećava kašnjenje izveštaja.",
             "requestTitle": "Novi zahtev",
             "startDate": "Od",
             "endDate": "Do",
@@ -2398,7 +2398,7 @@
         },
         "leave": {
             "title": "Odmor — zašto i kako",
-            "body": "Odobreni dani ne ulaze u satnu normu i ne uvećavaju kašnjenje izveštaja. Unesite datume, po želji razlog — posle odobrenja odmor se vidi u istoriji sati na stolu."
+            "body": "Odmor se koristi na račun viška sati: sate za te dane treba odraditi. Odobren odmor ne uvećava kašnjenje izveštaja. Unesite datume, po želji razlog — posle odobrenja odmor se vidi u istoriji sati na stolu."
         },
         "achievements": {
             "title": "Bodovi i nagrade",

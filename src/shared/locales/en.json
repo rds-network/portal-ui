@@ -1657,7 +1657,7 @@
         },
         "leave": {
             "title": "Leave",
-            "description": "Request leave: accepted days do not count toward hour norms and do not increase report overdue streaks.",
+            "description": "Leave is covered by overtime: the hours for these days must be worked. Accepted leave does not increase report overdue streaks.",
             "requestTitle": "New request",
             "startDate": "From",
             "endDate": "To",
@@ -2398,7 +2398,7 @@
         },
         "leave": {
             "title": "Leave — why and how",
-            "body": "Approved days do not count toward the hour quota and do not increase report delay. Pick dates, optional reason — after approval, leave shows in the hours history on the desktop."
+            "body": "Leave is covered by overtime: the hours for these days must be worked. Approved leave does not increase report delay. Pick dates, optional reason — after approval, leave shows in the hours history on the desktop."
         },
         "achievements": {
             "title": "Points and rewards",
