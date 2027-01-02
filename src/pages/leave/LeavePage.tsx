@@ -9,7 +9,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat"
 import React, { useContext, useMemo, useState } from "react"
 import { FormattedMessage, useIntl } from "react-intl"
 import { UserContext } from "src/app/providers/UserContext"
-import { getLeaveCoverage, LeaveCoverage } from "src/pages/leave/libs/leaveCoverage"
+import { getLeaveCoverage, getOvertimeBalance, LeaveCoverage } from "src/pages/leave/libs/leaveCoverage"
 import {
     LeaveRequestApiService,
     LeaveRequestDto,
@@ -91,50 +91,46 @@ export const LeavePage: React.FC = () => {
         staleTime: 5 * 60 * 1000,
     })
 
-    const overtimeSurplus = useMemo(() => {
-        const yearKey = String(dayjs().year())
-        const heatmap = heatmapByYear?.[yearKey]
-        if (!heatmap) return null
-        const worked = heatmap.totalWorked ?? 0
-        const required = heatmap.totalRequired ?? 0
-        const delta = Math.round((worked - required) * 10) / 10
-        return delta > 0 ? delta : null
-    }, [heatmapByYear])
-
     const currentYear = dayjs().year()
+
+    const overtimeBalance = useMemo(() => {
+        const heatmap = heatmapByYear?.[String(currentYear)]
+        return heatmap ? getOvertimeBalance(heatmap, heatmapByYear?.[String(currentYear - 1)]) : null
+    }, [heatmapByYear, currentYear])
 
     const formCoverage = useMemo(() => {
         const { startDate, endDate } = form.values
-        const heatmap = heatmapByYear?.[String(currentYear)]
-        if (!heatmap || !startDate || !endDate || dayjs(endDate).isBefore(startDate, "day")) return null
+        if (overtimeBalance == null || !startDate || !endDate || dayjs(endDate).isBefore(startDate, "day")) return null
         return getLeaveCoverage(
             { startDate, endDate },
-            heatmap,
+            overtimeBalance,
             mine.filter((item) => item.status === "ACCEPTED")
         )
-    }, [form.values, heatmapByYear, mine, currentYear])
+    }, [form.values, overtimeBalance, mine])
 
     // Whoever decides sees the same calculation for each applicant.
     const applicants = useMemo(() => [...new Set(pending.map((item) => item.username))], [pending])
-    const applicantTotals = useQueries({
+    const applicantBalances = useQueries({
         queries: applicants.map((username) => ({
             queryKey: ["leave-requests", "overtime", username, currentYear],
             queryFn: async () => {
-                const { data } = await ReportHeatMapApiService.getVolunteerHeatMap(
-                    username,
-                    { pageNumber: 0, pageSize: 20 },
-                    {
-                        year: currentYear,
-                        contractScope: "YEAR_OVERLAP",
-                        excludeDissolutionQueued: false,
-                    } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]
-                )
-                // The search is fuzzy: take only this volunteer.
-                return (
-                    data.content?.find(
+                const loadYear = async (year: number) => {
+                    const { data } = await ReportHeatMapApiService.getVolunteerHeatMap(
+                        username,
+                        { pageNumber: 0, pageSize: 20 },
+                        {
+                            year,
+                            contractScope: "YEAR_OVERLAP",
+                            excludeDissolutionQueued: false,
+                        } as Parameters<typeof ReportHeatMapApiService.getVolunteerHeatMap>[2]
+                    )
+                    // The search is fuzzy: take only this volunteer.
+                    return data.content?.find(
                         (item) => item.volunteerInfo.username.toLowerCase() === username.toLowerCase()
-                    ) ?? null
-                )
+                    )
+                }
+                const [current, previous] = await Promise.all([loadYear(currentYear), loadYear(currentYear - 1)])
+                return current ? getOvertimeBalance(current, previous) : null
             },
             staleTime: 5 * 60 * 1000,
         })),
@@ -150,9 +146,9 @@ export const LeavePage: React.FC = () => {
     )
 
     const renderApplicantCoverage = (item: LeaveRequestDto) => {
-        const query = applicantTotals[applicants.indexOf(item.username)]
+        const query = applicantBalances[applicants.indexOf(item.username)]
         if (!query || query.isLoading) return null
-        if (!query.data) {
+        if (query.data == null) {
             return (
                 <Text size="sm" className={classes.hint}>
                     <FormattedMessage id="pages.leave.coverageUnknown" />
@@ -312,9 +308,9 @@ export const LeavePage: React.FC = () => {
                 <Title order={4}>
                     <FormattedMessage id="pages.leave.requestTitle" />
                 </Title>
-                {overtimeSurplus != null && (
+                {overtimeBalance != null && overtimeBalance > 0 && (
                     <Text size="sm" className={classes.hint}>
-                        <FormattedMessage id="pages.leave.overtimeHint" values={{ hours: overtimeSurplus }} />
+                        <FormattedMessage id="pages.leave.overtimeHint" values={{ hours: overtimeBalance }} />
                     </Text>
                 )}
                 <form
