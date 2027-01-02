@@ -170,7 +170,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Does the contract guarantee a permit? Have people received one?",
-                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe usually have 150–200 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
+                    answer: "The contract is a legal basis for temporary residence, but the Ministry of the Interior (MUP) makes the decision, so we cannot promise a result.\n\nWe have more than 100 volunteers, and there has been only one refusal in all this time. The volunteer submitted an incomplete set of documents, did not add to it despite MUP's requests and did not tell us. If MUP asks you for anything, write to us right away.\n\nAfter you apply, MUP officers may visit and ask why you became a volunteer, what you do and how you report. That is why the work has to be real.",
                 },
                 {
                     id: "semya",

@@ -9,8 +9,10 @@ type YearTotals = { totalWorked?: number | null; totalRequired?: number | null }
 export type LeaveCoverage = {
     /** Hours the leave has to be covered with. */
     needed: number
-    /** Overtime that is still free for it. */
+    /** Overtime that is still free for it, 0 when there is a debt. */
     available: number
+    /** Hours owed already, before the leave. They are part of the shortage. */
+    debt: number
     shortage: number
 }
 
@@ -19,12 +21,11 @@ const daysBetween = (from: dayjs.Dayjs, to: dayjs.Dayjs) => Math.max(0, to.diff(
 const toHours = (days: number) => (days / 7) * HOURS_PER_WEEK
 
 /**
- * Overtime that can pay for leave: this year's balance plus last year's surplus.
- * A debt from last year is not carried over.
+ * Overtime that can pay for leave: this year's balance plus last year's, be it a surplus or a debt.
  */
 export const getOvertimeBalance = (currentYear: YearTotals, previousYear?: YearTotals | null) => {
     const difference = (year?: YearTotals | null) => (year?.totalWorked ?? 0) - (year?.totalRequired ?? 0)
-    return round(difference(currentYear) + Math.max(0, difference(previousYear)))
+    return round(difference(currentYear) + difference(previousYear))
 }
 
 /**
@@ -41,16 +42,25 @@ export const getLeaveCoverage = (
     const today = dayjs(now).startOf("day")
     const start = dayjs(leave.startDate).startOf("day")
     const end = dayjs(leave.endDate).startOf("day")
-    const yearStart = today.startOf("year")
+    // The balance covers two years, so leave that began last year is charged from there.
+    const balanceStart = today.startOf("year").subtract(1, "year")
 
-    const chargedDays = daysBetween(start.isBefore(yearStart) ? yearStart : start, end.isAfter(today) ? today : end)
+    const chargedDays = daysBetween(
+        start.isBefore(balanceStart) ? balanceStart : start,
+        end.isAfter(today) ? today : end
+    )
     const reservedDays = acceptedLeaves.reduce((sum, item) => {
         const from = dayjs(item.startDate).startOf("day")
         return sum + daysBetween(from.isAfter(today) ? from : today.add(1, "day"), dayjs(item.endDate).startOf("day"))
     }, 0)
 
     const needed = toHours(daysBetween(start, end))
-    const available = Math.max(0, balance + toHours(chargedDays) - toHours(reservedDays))
+    const free = balance + toHours(chargedDays) - toHours(reservedDays)
 
-    return { needed: round(needed), available: round(available), shortage: round(Math.max(0, needed - available)) }
+    return {
+        needed: round(needed),
+        available: round(Math.max(0, free)),
+        debt: round(Math.max(0, -free)),
+        shortage: round(Math.max(0, needed - free)),
+    }
 }

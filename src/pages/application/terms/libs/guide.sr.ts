@@ -173,7 +173,7 @@ export const guide: GuideContent = {
                 {
                     id: "vnzh",
                     question: "Da li ugovor garantuje boravak? Ima li uspešnih slučajeva?",
-                    answer: "Ugovor je zakonski osnov za privremeni boravak, ali odluku donosi MUP, zato ne možemo obećati rezultat.\n\nObično imamo 150–200 volontera i za sve vreme bilo je samo jedno odbijanje. Volonter je podneo nepotpunu dokumentaciju, nije je dopunio uprkos zahtevima MUP-a i nije nas obavestio. Ako MUP nešto zatraži, odmah nam pišite.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se rad zaista obavlja.",
+                    answer: "Ugovor je zakonski osnov za privremeni boravak, ali odluku donosi MUP, zato ne možemo obećati rezultat.\n\nImamo više od 100 volontera i za sve vreme bilo je samo jedno odbijanje. Volonter je podneo nepotpunu dokumentaciju, nije je dopunio uprkos zahtevima MUP-a i nije nas obavestio. Ako MUP nešto zatraži, odmah nam pišite.\n\nNakon podnošenja zahteva službenici MUP-a mogu doći i pitati zašto ste postali volonter, čime se bavite i kako podnosite izveštaje. Zato je važno da se rad zaista obavlja.",
                 },
                 {
                     id: "semya",
